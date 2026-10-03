@@ -9,7 +9,7 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    // url: env("DIRECT_URL"),
-    url: env("DATABASE_URL")!,
+    // Prisma schema operations need a direct/session connection, not the pooled runtime URL.
+    url: env("DIRECT_URL"),
   },
 });

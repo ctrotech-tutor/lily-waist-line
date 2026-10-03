@@ -1,0 +1,44 @@
+-- Run only after the first account has signed up and its email is verified.
+-- Replace the placeholder below with exactly one email you control.
+-- This updates the Prisma-backed role and Supabase Auth app_metadata together.
+-- The DO block rolls back both updates if the matching user is not unique.
+
+DO $$
+DECLARE
+  target_email TEXT := lower('REPLACE_WITH_YOUR_VERIFIED_SIGNUP_EMAIL');
+  app_user_id TEXT;
+  changed_users INTEGER;
+  changed_auth_users INTEGER;
+BEGIN
+  IF target_email = ''
+     OR target_email LIKE '%REPLACE_WITH_YOUR_VERIFIED_SIGNUP_EMAIL%' THEN
+    RAISE EXCEPTION 'Replace the email placeholder before running this script.';
+  END IF;
+
+  SELECT "id" INTO app_user_id
+  FROM public."User"
+  WHERE lower("email") = target_email;
+
+  IF app_user_id IS NULL THEN
+    RAISE EXCEPTION 'No matching row exists in public.User. Sign up and verify the account first.';
+  END IF;
+
+  UPDATE public."User"
+  SET "role" = 'ADMIN',
+      "updatedAt" = CURRENT_TIMESTAMP
+  WHERE "id" = app_user_id;
+  GET DIAGNOSTICS changed_users = ROW_COUNT;
+
+  UPDATE auth.users AS auth_user
+  SET raw_app_meta_data = COALESCE(auth_user.raw_app_meta_data, '{}'::jsonb)
+      || jsonb_build_object('role', 'ADMIN')
+  WHERE auth_user.id::text = app_user_id;
+  GET DIAGNOSTICS changed_auth_users = ROW_COUNT;
+
+  IF changed_users <> 1 OR changed_auth_users <> 1 THEN
+    RAISE EXCEPTION
+      'Admin promotion was not unique in both tables (public.User: %, auth.users: %). No changes committed.',
+      changed_users,
+      changed_auth_users;
+  END IF;
+END $$;

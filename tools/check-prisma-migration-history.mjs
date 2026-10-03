@@ -40,7 +40,7 @@ function main() {
   if (!readiness.ready) {
     console.error('Refusing to run Prisma Migrate: this repository has no verified Prisma migration baseline.')
     for (const issue of readiness.issues) console.error(`- ${issue}`)
-    console.error('The loose root-level SQL files are not standard Prisma migrations.')
+    console.error('Archived or loose SQL files are not treated as deployable Prisma migration folders.')
     console.error('Reconcile the deployed schema and migration history, then follow docs/database-migrations.md before enabling this workflow.')
     process.exitCode = 1
   }
