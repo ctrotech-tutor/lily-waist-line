@@ -207,3 +207,18 @@ circular text badge, and a floating trust card carrying the real
 store facts (flat $10 tracked shipping, 30-day returns, Cash App and
 PayPal checkout, fit quiz link). Hero section only; everything below
 kept its current design.
+
+### Navbar refresh (same day)
+
+The storefront header lost its bottom border and became transparent
+at rest: a slim dark-bronze announcement bar scrolls away, and the
+sticky bar turns frosted porcelain glass with a soft shadow and
+slightly tighter padding once the page scrolls. Desktop nav links
+carry a growing gold underline, and Collections gained a hover and
+focus dropdown listing the three goal collections plus a shop-all
+row. The mobile menu is now a slide-in drawer (blurred backdrop,
+serif links with gold index numerals, a dark fit-finder card, and
+the account action pinned at the bottom with safe-area padding)
+while keeping the existing Escape, outside-click, focus-return, and
+active-route behavior. Cart badge, live search suggestions, and
+account wiring are unchanged.
