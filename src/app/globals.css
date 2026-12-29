@@ -192,3 +192,28 @@
 .animate-fade-in {
   animation: fade-in 0.24s ease-out;
 }
+
+/* Homepage hero pull-up offset: mirrors the unscrolled sticky header
+   height per breakpoint so the hero photo slides under the transparent
+   bar. Values bias a few px tall so the photo tucks under, never gaps. */
+:root {
+  --hero-under-header: 8.5rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --hero-under-header: 9.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hero-under-header: 5.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hero-under-header: 6.13rem;
+  }
+}
