@@ -37,8 +37,8 @@ stars, thin dividers) so it stays precious.
   detail shots, rosewood selected pills, sheen fit panel), shop and
   collection listings (image cards, split collection hero), cart, checkout
   heading and summary polish, confirmation gold-kissed success moment.
-- Supporting and account pages shipped in Phases 2 and 3 below. Next:
-  the admin console pass.
+- Supporting, account, and admin pages shipped in Phases 2, 3, and 4
+  below. Next: the motion, accessibility, and performance proof pass.
 
 ## Phase 2: storefront supporting pages (done)
 
@@ -85,14 +85,38 @@ stars, thin dividers) so it stays precious.
 - Logic guardrail held: every server action, schema, redirect, cookie,
   and tracking call is unchanged.
 
-## Phase 4: admin console (designed as its own product)
+## Phase 4: admin console (done)
 
-Admin rules differ: density, scannability, tables, status clarity. Planned
-pass over dashboard/action queue, orders + detail (payment verification and
-fulfillment panels), product editor, customers + loyalty panel, analytics
-(including the Tier 5A health panel), bundles, posts, photos, reviews,
-audit logs, settings. Shared primitives and tokens from Phase 0 carry over;
-layout density and table patterns get dedicated components.
+Admin rules differ from the storefront: density, scannability, tables, and
+status clarity come first, with the same rosewood and porcelain language in
+a more compact register.
+
+- Shell: porcelain ground, frosted white header with the gold logo and a
+  rosewood Admin pill, and a new icon navigation with solid active pills
+  and exact dashboard matching. The loading skeleton uses rose and blush
+  blocks to match the console.
+- Shared kit (`admin-kit.tsx`): eyebrow page headers with gold rules,
+  brand-sheen empty states, and stat cards with circled icons and optional
+  links. Every admin list, detail, and form page now uses this system.
+- Lists: orders, products, and customers get framed filter toolbars,
+  unified pill selects, initials avatars, serif money values, rose dividers,
+  and pill pagination labels. Reviews, photos, bundles, posts, audit logs,
+  and analytics share the same card rhythm and status pills.
+- Dashboard and action queue: eyebrow header, linked KPI stat cards, a
+  softer amber attention strip, circled card icons, and bolder severity
+  labels with serif counts.
+- Order detail: pill back link, serif order number, circled payment,
+  fulfillment, customer, item, audit, and shipping card headers; mono
+  action chips in the audit trail. Payment proof rows, rejection notes,
+  shipment rows, and tracking states were restyled without changing any
+  verification or fulfillment behavior.
+- Editors and settings: product form sections, bundle and post fields,
+  loyalty adjustments, payment fieldsets, and the danger zone all use the
+  unified rounded controls, rose focus rings, blush surfaces, and stronger
+  status contrast.
+- Logic guardrail held: queries, server actions, schemas, pagination,
+  moderation, payment verification, fulfillment, and export behavior are
+  unchanged. Only presentation, labels, and focus/hover styling moved.
 
 ## Phase 5: motion, accessibility, performance proof
 

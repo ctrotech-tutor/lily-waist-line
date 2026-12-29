@@ -76,7 +76,7 @@ export function ProductRowActions({
         value={currentStatus}
         disabled={pending}
         onChange={(event) => void handleStatus(event.target.value)}
-        className="h-9 rounded-lg border border-neutral-300 bg-white px-2 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
+        className="h-9 rounded-full border border-neutral-300 bg-white px-3 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
       >
         {PRODUCT_STATUSES.map((option) => (
           <option key={option} value={option}>
@@ -85,7 +85,7 @@ export function ProductRowActions({
         ))}
       </select>
       {hasOrderHistory ? (
-        <span className="text-xs text-neutral-400" title="Has order history. Archive instead of deleting">
+        <span className="rounded-full border border-neutral-200 bg-cream px-2.5 py-1 text-xs font-medium text-neutral-500" title="Has order history. Archive instead of deleting">
           Has orders
         </span>
       ) : confirmingDelete ? (
@@ -111,7 +111,7 @@ export function ProductRowActions({
           size="sm"
           disabled={pending}
           onClick={() => setConfirmingDelete(true)}
-          className="text-rose-700 hover:bg-rose-50"
+          className="text-rose-800 hover:bg-rose-50 hover:text-rose-950"
           aria-label="Delete product"
         >
           <Trash2 aria-hidden />

@@ -14,6 +14,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireAdminPage } from "@/features/admin/guards";
 import { ActionQueue } from "@/features/admin/components/action-queue";
+import { AdminEmptyState, AdminPageHeader, AdminStatCard } from "@/features/admin/components/admin-kit";
 import { getDashboardMetrics } from "@/features/admin/queries-dashboard";
 import { getAdminActionQueue } from "@/features/admin/queries-action-queue";
 import { formatPrice } from "@/features/catalog/pricing";
@@ -35,10 +36,11 @@ export default async function AdminDashboardPage() {
 
   if (!metrics) {
     return (
-      <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
-        <p className="font-medium text-neutral-900">Dashboard unavailable</p>
-        <p className="mt-1 text-sm text-neutral-500">Metrics could not be loaded right now.</p>
-      </div>
+      <AdminEmptyState
+        icon={AlertTriangle}
+        title="Dashboard unavailable"
+        description="Metrics could not be loaded right now."
+      />
     );
   }
 
@@ -109,10 +111,11 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl text-neutral-950">Dashboard</h1>
-        <p className="mt-1 text-sm text-neutral-500">Store overview and recent orders.</p>
-      </div>
+      <AdminPageHeader
+        eyebrow="Overview"
+        title="Dashboard"
+        description="Store overview and recent orders."
+      />
 
       {alerts.length > 0 && (
         <div className="space-y-2">
@@ -120,7 +123,7 @@ export default async function AdminDashboardPage() {
             <Link
               key={alert.text}
               href={alert.href}
-              className="flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 hover:bg-amber-100/70"
+              className="flex items-center gap-3 rounded-2xl border border-amber-200/80 bg-amber-50/80 px-4 py-3.5 text-sm font-medium text-amber-950 shadow-sm transition-all hover:-translate-y-px hover:bg-amber-100/70"
             >
               <AlertTriangle className="size-4 shrink-0" aria-hidden />
               {alert.text}
@@ -133,34 +136,29 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi) => (
-          <Link key={kpi.label} href={kpi.href} className="block">
-            <Card className="h-full transition-shadow hover:shadow-md">
-              <CardContent className="pt-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-neutral-500">{kpi.label}</span>
-                  <kpi.icon className="size-5 text-rose-700/70" aria-hidden />
-                </div>
-                <p className="mt-2 text-2xl font-semibold text-neutral-950">{kpi.value}</p>
-              </CardContent>
-            </Card>
-          </Link>
+          <AdminStatCard key={kpi.label} label={kpi.label} value={kpi.value} icon={kpi.icon} href={kpi.href} />
         ))}
       </div>
 
-      <Card>
+      <Card className="border-rose-100/80 shadow-soft">
         <CardHeader>
-          <CardTitle>Recent orders</CardTitle>
+          <CardTitle className="flex items-center gap-3 tracking-tight">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+              <ShoppingBag className="size-4.5" aria-hidden />
+            </span>
+            Recent orders
+          </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           {metrics.recentOrders.length === 0 ? (
-            <p className="px-5 pb-5 text-sm text-neutral-500">No orders yet.</p>
+            <p className="px-6 pb-6 text-sm text-neutral-500">No orders yet.</p>
           ) : (
-            <ul className="divide-y divide-neutral-100">
+            <ul className="divide-y divide-rose-100/70">
               {metrics.recentOrders.map((order) => (
                 <li key={order.id}>
                   <Link
                     href={`/admin/orders/${order.id}`}
-                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-neutral-50"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3.5 transition-colors hover:bg-rose-50/60"
                   >
                     <span className="font-semibold text-neutral-950">{order.orderNumber}</span>
                     <span className="min-w-0 flex-1">
@@ -179,7 +177,7 @@ export default async function AdminDashboardPage() {
                       <PaymentStatusBadge status={order.paymentStatus} />
                       <FulfillmentStatusBadge status={order.fulfillmentStatus} />
                     </span>
-                    <span className="font-semibold text-neutral-950">
+                    <span className="font-serif text-lg font-semibold tracking-tight text-rose-950">
                       {formatPrice(order.total, order.currency)}
                     </span>
                   </Link>

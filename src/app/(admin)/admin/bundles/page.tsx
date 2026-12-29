@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Gift } from "lucide-react";
 
 import { BundleAdminForm } from "@/features/admin/components/bundle-admin-form";
 import { requireAdminPage } from "@/features/admin/guards";
 import { getAdminBundles } from "@/features/admin/queries-bundles";
 import { getCatalogProducts } from "@/features/catalog/queries";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AdminEmptyState, AdminPageHeader } from "@/features/admin/components/admin-kit";
 
 export const metadata: Metadata = { title: "Admin bundles" };
 export const dynamic = "force-dynamic";
@@ -24,17 +26,20 @@ export default async function AdminBundlesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl text-neutral-950">Bundles</h1>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-neutral-500">
-          Create a set and take a percentage off whenever a customer has every piece in their
-          cart. The discount shows automatically on product pages, in the cart, and at checkout.
-        </p>
-      </div>
+      <AdminPageHeader
+        eyebrow="Merchandising"
+        title="Bundles"
+        description="Create a set and take a percentage off whenever a customer has every piece in their cart. The discount shows automatically on product pages, in the cart, and at checkout."
+      />
 
-      <Card>
+      <Card className="border-rose-100/80 shadow-soft">
         <CardHeader>
-          <CardTitle>New bundle</CardTitle>
+          <CardTitle className="flex items-center gap-3 tracking-tight">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+              <Gift className="size-4.5" aria-hidden />
+            </span>
+            New bundle
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <BundleAdminForm mode="create" productOptions={productOptions} />
@@ -42,29 +47,27 @@ export default async function AdminBundlesPage() {
       </Card>
 
       {bundles.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-12 text-center">
-          <p className="font-medium text-neutral-900">No bundles yet</p>
-          <p className="mt-1 text-sm text-neutral-500">
-            Create your first set above, for example all three trainers at 10% off when taken
-            together.
-          </p>
-        </div>
+        <AdminEmptyState
+          icon={Gift}
+          title="No bundles yet"
+          description="Create your first set above, for example all three trainers at 10% off when taken together."
+        />
       ) : (
         bundles.map((bundle) => (
-          <Card key={bundle.id}>
+          <Card key={bundle.id} className="border-rose-100/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex flex-wrap items-center gap-2.5">
                 {bundle.name}
                 <span
                   className={
                     bundle.isActive
-                      ? "rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-900"
-                      : "rounded-full bg-neutral-200 px-2.5 py-0.5 text-xs font-semibold text-neutral-600"
+                      ? "rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-950 ring-1 ring-emerald-300/70"
+                      : "rounded-full bg-cream px-3 py-0.5 text-xs font-bold text-neutral-700 ring-1 ring-neutral-300/80"
                   }
                 >
                   {bundle.isActive ? "Active" : "Inactive"}
                 </span>
-                <span className="rounded-full bg-rose-700 px-2.5 py-0.5 text-xs font-semibold text-white">
+                <span className="rounded-full bg-rose-800 px-3 py-0.5 text-xs font-bold text-white shadow-sm">
                   {bundle.discountPercent}% off the set
                 </span>
               </CardTitle>

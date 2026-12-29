@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { AdminEmptyState, AdminPageHeader } from "@/features/admin/components/admin-kit";
 import { ReviewModerationRow } from "@/features/admin/components/review-moderation-row";
 import { requireAdminPage } from "@/features/admin/guards";
 import { getAdminReviews } from "@/features/admin/queries-reviews";
@@ -35,26 +36,22 @@ export default async function AdminReviewsPage({ searchParams }: AdminReviewsPag
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl text-neutral-950">Reviews</h1>
-        <p className="mt-1 text-sm text-neutral-500">
-          {result.total} {result.total === 1 ? "review" : "reviews"} from customers. Hide
-          anything that should not be public; hidden reviews disappear from product pages and
-          rating averages straight away.
-        </p>
-      </div>
+      <AdminPageHeader
+        eyebrow="Moderation"
+        title="Reviews"
+        description={`${result.total} ${result.total === 1 ? "review" : "reviews"} from customers. Hide anything that should not be public; hidden reviews disappear from product pages and rating averages straight away.`}
+      />
 
       {result.reviews.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
-          <p className="font-medium text-neutral-900">No reviews yet</p>
-          <p className="mt-1 text-sm text-neutral-500">
-            Reviews appear here after a customer writes their first one.
-          </p>
-        </div>
+        <AdminEmptyState
+          icon={Star}
+          title="No reviews yet"
+          description="Reviews appear here after a customer writes their first one."
+        />
       ) : (
-        <Card>
+        <Card className="overflow-hidden border-rose-100/80 shadow-card">
           <CardContent className="p-0">
-            <ul className="divide-y divide-neutral-100">
+            <ul className="divide-y divide-rose-100/70">
               {result.reviews.map((review) => (
                 <ReviewModerationRow key={review.id} review={review} />
               ))}
@@ -65,7 +62,7 @@ export default async function AdminReviewsPage({ searchParams }: AdminReviewsPag
 
       {result.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between">
-          <span className="text-sm text-neutral-500">
+          <span className="rounded-full border border-rose-100 bg-white px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
             Page {result.page} of {result.totalPages}
           </span>
           <div className="flex gap-2">

@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
  */
 export function productStatusClassName(status: string): string {
   return cn(
-    "inline-flex rounded-full px-2.5 py-1 text-xs font-semibold",
-    status === "ACTIVE" && "bg-emerald-100 text-emerald-900",
-    status === "DRAFT" && "bg-amber-100 text-amber-900",
-    status === "ARCHIVED" && "bg-neutral-200 text-neutral-600",
+    "inline-flex items-center rounded-full px-3 py-1 text-xs font-bold shadow-sm ring-1 ring-inset",
+    status === "ACTIVE" && "bg-emerald-100 text-emerald-950 ring-emerald-300/70",
+    status === "DRAFT" && "bg-amber-100 text-amber-950 ring-amber-300/70",
+    status === "ARCHIVED" && "bg-cream text-neutral-700 ring-neutral-300/80",
   );
 }
