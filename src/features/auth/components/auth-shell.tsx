@@ -41,7 +41,7 @@ export function AuthShell({
             <div className="relative z-10">
               <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">
                 <Image
-                  src="/logo.png"
+                  src="/logo-gold.png"
                   alt="Lily Waist Line"
                   width={180}
                   height={60}
@@ -80,7 +80,7 @@ export function AuthShell({
           <div className="absolute left-0 right-0 top-8 flex justify-center lg:hidden">
             <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">
               <Image
-                src="/logo.png"
+                src="/logo-gold.png"
                 alt="Lily Waist Line"
                 width={140}
                 height={48}

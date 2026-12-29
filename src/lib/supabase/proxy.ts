@@ -36,7 +36,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     SKIP_PREFIXES.some((prefix) => pathname.startsWith(prefix)) ||
     pathname === "/favicon.ico" ||
     pathname === "/sw.js" ||
-    pathname === "/logo.png" ||
+    pathname === "/logo.png" || pathname === "/logo-gold.png" ||
     pathname === "/logo.svg" ||
     pathname === "/og-img.png"
   ) {

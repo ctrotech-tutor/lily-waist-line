@@ -19,6 +19,7 @@ import { getPublishedPosts } from "@/features/journal/queries";
 import { getPublishedPhotos } from "@/features/photos/queries";
 import { getCurrentUser } from "@/lib/auth";
 import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
+import { cn } from "@/lib/utils";
 
 const PERKS = [
   {
@@ -37,6 +38,12 @@ const PERKS = [
     text: "We never see or store your card details. Payments happen on Cash App or PayPal's own secure systems.",
   },
 ] as const;
+
+const COLLECTION_IMAGES: Record<string, string> = {
+  postpartum: "/images/brand/product-postpartum.jpg",
+  everyday: "/images/brand/product-everyday.jpg",
+  sculpt: "/images/brand/product-sculpt.jpg",
+};
 
 export default async function HomePage() {
   let featured: Awaited<ReturnType<typeof getFeaturedProducts>> = [];
@@ -65,70 +72,109 @@ export default async function HomePage() {
     : [];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-porcelain">
       <SiteHeader />
 
       <main id="main-content">
         {/* Hero */}
-        <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
-          <div className="space-y-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
-              Waist trainers & sculptwear
-            </p>
-            <h1 className="font-serif text-4xl leading-tight tracking-tight text-neutral-950 sm:text-5xl">
-              Shape, support, and all-day comfort.
-            </h1>
-            <p className="max-w-lg text-base leading-relaxed text-neutral-600">
-              Waist trainers with real support, breathable fabric, and a fit that moves when you do.
-              No rolling, no digging, and no constant adjusting.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
-                Shop waist trainers
-              </Link>
-              <Link href={ROUTES.ABOUT} className={buttonVariants({ variant: "outline", size: "lg" })}>
-                Our story
+        <section className="relative overflow-hidden">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-blush/70 blur-3xl"
+          />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-2 lg:pb-24 lg:pt-20">
+            <div className="space-y-7">
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+                <span aria-hidden className="h-px w-10 bg-gold" />
+                Waist trainers & sculptwear
+              </p>
+              <h1 className="font-serif text-5xl font-medium leading-[1.05] tracking-tight text-neutral-950 sm:text-6xl lg:text-7xl">
+                Shape, support, and all-day{" "}
+                <em className="font-medium italic text-rose-700">comfort.</em>
+              </h1>
+              <p className="max-w-lg text-lg leading-relaxed text-neutral-600">
+                Waist trainers with real support, breathable fabric, and a fit that
+                moves when you do. No rolling, no digging, and no constant adjusting.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
+                  Shop waist trainers <ArrowRight aria-hidden />
+                </Link>
+                <Link href={ROUTES.FIT_FINDER} className={buttonVariants({ variant: "outline", size: "lg" })}>
+                  <Sparkles aria-hidden /> Find your fit
+                </Link>
+              </div>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-neutral-600">
+                <li className="flex items-center gap-2">
+                  <Truck className="size-4 text-rose-700" aria-hidden /> Flat $10 tracked shipping
+                </li>
+                <li className="flex items-center gap-2">
+                  <RotateCcw className="size-4 text-rose-700" aria-hidden /> 30-day returns
+                </li>
+                <li className="flex items-center gap-2">
+                  <ShieldCheck className="size-4 text-rose-700" aria-hidden /> Sizes S to XL
+                </li>
+              </ul>
+            </div>
+
+            <div className="relative">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-lift">
+                <Image
+                  src="/images/brand/hero.jpg"
+                  alt="Woman wearing a black sculpting waist trainer against a soft blush studio backdrop"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <Link
+                href={ROUTES.SHOP}
+                className="group absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl border border-neutral-200/80 bg-white/90 px-4 py-3 shadow-soft backdrop-blur transition-all hover:-translate-y-0.5 hover:shadow-lift sm:left-8"
+              >
+                <span className="flex size-10 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <Sparkles className="size-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold text-neutral-950">Complete the set</span>
+                  <span className="block text-xs text-neutral-500">Save 10% on all three trainers</span>
+                </span>
+                <ArrowRight className="size-4 text-rose-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </Link>
             </div>
-          </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-neutral-100 sm:aspect-[5/4] lg:aspect-[4/5]">
-            <Image
-              src="/auth-1.png"
-              alt="Lily Waist Line editorial campaign"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
           </div>
         </section>
 
         {/* Featured products */}
-        <section className="border-t border-neutral-100 bg-neutral-50">
-          <div className="mx-auto max-w-7xl space-y-8 px-5 py-16">
+        <section className="border-y border-neutral-200/70 bg-cream/70">
+          <div className="mx-auto max-w-7xl space-y-10 px-5 py-20">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="space-y-1.5">
-                <h2 className="font-serif text-3xl tracking-tight text-neutral-950">
-                  Featured trainers
+              <div className="space-y-2">
+                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+                  <span aria-hidden className="h-px w-10 bg-gold" /> Customer favorites
+                </p>
+                <h2 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
+                  Featured <em className="italic text-rose-700">trainers</em>
                 </h2>
-                <p className="text-sm text-neutral-500">
+                <p className="text-base text-neutral-500">
                   What customers keep coming back for.
                 </p>
               </div>
               <Link
                 href={ROUTES.SHOP}
-                className="text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+                className="group inline-flex items-center gap-1.5 text-sm font-bold text-rose-800 underline-offset-4 hover:underline"
               >
                 Shop all products
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </Link>
             </div>
 
             {featured.length > 0 ? (
               <ProductGrid products={featured} wishlistIds={wishlistIds} />
             ) : (
-              <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-12 text-center">
-                <p className="font-medium text-neutral-900">New styles are on the way</p>
-                <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-500">
+              <div className="rounded-[2rem] border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
+                <p className="font-serif text-2xl text-neutral-900">New styles are on the way</p>
+                <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-neutral-500">
                   We&apos;re stocking new styles now. Check the shop page for what&apos;s available today.
                 </p>
               </div>
@@ -139,100 +185,137 @@ export default async function HomePage() {
         <BundleShowcase bundles={bundles} />
 
         {/* Shop by goal */}
-        <section className="mx-auto max-w-7xl px-5 py-16">
+        <section className="mx-auto max-w-7xl px-5 py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <h2 className="font-serif text-3xl tracking-tight text-neutral-950">Shop by goal</h2>
-              <p className="text-sm text-neutral-500">
-                Start with what your body needs. Every trainer here was picked for a purpose.
+            <div className="space-y-2">
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+                <span aria-hidden className="h-px w-10 bg-gold" /> Start with your goal
+              </p>
+              <h2 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
+                Shop by <em className="italic text-rose-700">goal</em>
+              </h2>
+              <p className="text-base text-neutral-500">
+                Every trainer here was picked for a purpose.
               </p>
             </div>
             <Link
               href={ROUTES.COLLECTIONS}
-              className="text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+              className="group inline-flex items-center gap-1.5 text-sm font-bold text-rose-800 underline-offset-4 hover:underline"
             >
               All collections
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {GOAL_COLLECTIONS.map((collection) => {
               const count = filterByCollection(allProducts, collection).length;
+              const image = COLLECTION_IMAGES[collection.slug] ?? "/images/brand/product-sculpt.jpg";
               return (
                 <Link
                   key={collection.slug}
                   href={ROUTE_BUILDERS.collection(collection.slug)}
-                  className="group rounded-2xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-lg"
+                  className="group overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <h3 className="font-serif text-2xl text-neutral-950">{collection.name}</h3>
-                  <p className="mt-1 text-sm font-medium text-rose-700">{collection.tagline}</p>
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-neutral-600">
-                    {collection.description}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-950">
-                    {count > 0
-                      ? `Shop ${count} ${count === 1 ? "trainer" : "trainers"}`
-                      : "Explore"}
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  <span className="relative block aspect-[16/10] overflow-hidden bg-blush">
+                    <Image
+                      src={image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </span>
+                  <span className="block p-6">
+                    <span className="font-serif text-3xl font-medium text-neutral-950">
+                      {collection.name}
+                    </span>
+                    <span className="mt-1 block text-sm font-bold text-rose-700">
+                      {collection.tagline}
+                    </span>
+                    <span className="mt-3 line-clamp-3 block text-sm leading-relaxed text-neutral-600">
+                      {collection.description}
+                    </span>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-neutral-950">
+                      {count > 0
+                        ? `Shop ${count} ${count === 1 ? "trainer" : "trainers"}`
+                        : "Explore"}
+                      <ArrowRight className="size-4 text-rose-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </span>
                   </span>
                 </Link>
               );
             })}
           </div>
 
-          <Link
-            href={ROUTES.FIT_FINDER}
-            className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-neutral-950 px-6 py-5 text-white transition-colors hover:bg-neutral-900"
-          >
-            <span className="flex items-center gap-3">
-              <Sparkles className="size-6 shrink-0 text-rose-300" aria-hidden />
-              <span>
-                <span className="block font-serif text-lg">Not sure where to start?</span>
-                <span className="block text-sm text-white/70">
-                  The 30-second fit finder matches you with a trainer, compression, and size.
-                </span>
-              </span>
-            </span>
-            <ArrowRight className="size-5 shrink-0" aria-hidden />
-          </Link>
+          {/* Fit finder band */}
+          <div className="brand-sheen mt-14 grid overflow-hidden rounded-[2.5rem] bg-neutral-950 text-white shadow-lift lg:grid-cols-2">
+            <div className="relative min-h-64">
+              <Image
+                src="/images/brand/lifestyle-fit.jpg"
+                alt="Woman checking her fit in a bright mirror vanity"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-col justify-center gap-5 p-8 sm:p-12">
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-200">
+                <Sparkles className="size-4 text-gold-soft" aria-hidden /> The fit finder
+              </p>
+              <h3 className="font-serif text-4xl font-medium leading-tight sm:text-5xl">
+                Not sure where to <em className="italic text-rose-300">start?</em>
+              </h3>
+              <p className="max-w-md leading-relaxed text-neutral-300">
+                Answer three quick questions and we will match you with a trainer,
+                compression level, and size. About 30 seconds, with the reasoning in
+                plain English.
+              </p>
+              <div>
+                <Link
+                  href={ROUTES.FIT_FINDER}
+                  className={cn(buttonVariants({ size: "lg" }), "bg-rose-600 hover:bg-rose-500")}
+                >
+                  Take the fit quiz <ArrowRight aria-hidden />
+                </Link>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Perks */}
-        <section className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:grid-cols-3">
+        <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 sm:grid-cols-3">
           {PERKS.map((perk) => (
             <div key={perk.title} className="flex flex-col items-center gap-3 text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-rose-50 text-rose-700">
+              <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-800 shadow-card">
                 <perk.icon className="size-6" aria-hidden />
               </span>
-              <h3 className="font-medium text-neutral-950">{perk.title}</h3>
+              <h3 className="font-serif text-2xl font-medium text-neutral-950">{perk.title}</h3>
               <p className="max-w-xs text-sm leading-relaxed text-neutral-500">{perk.text}</p>
             </div>
           ))}
         </section>
 
         {(latestPost || customerPhotos.length > 0) && (
-          <section className="border-t border-neutral-100 bg-neutral-50">
-            <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-2">
+          <section className="border-t border-neutral-200/70 bg-cream/70">
+            <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-2">
               {latestPost && (
                 <div>
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
                     <BookOpen className="size-4" aria-hidden /> From the journal
                   </p>
-                  <h2 className="mt-3 font-serif text-3xl tracking-tight text-neutral-950">
+                  <h2 className="mt-4 font-serif text-4xl font-medium leading-tight tracking-tight text-neutral-950">
                     {latestPost.title}
                   </h2>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-neutral-600">
+                  <p className="mt-4 max-w-xl leading-relaxed text-neutral-600">
                     {latestPost.excerpt}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <Link
-                      href={ROUTE_BUILDERS.journalPost(latestPost.slug)}
-                      className={buttonVariants({ variant: "outline" })}
-                    >
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <Link href={ROUTE_BUILDERS.journalPost(latestPost.slug)} className={buttonVariants({ variant: "outline" })}>
                       Read the guide <ArrowRight aria-hidden />
                     </Link>
-                    <Link href={ROUTES.JOURNAL} className="inline-flex items-center text-sm font-medium text-rose-700 underline-offset-4 hover:underline">
-                      All journal notes
+                    <Link href={ROUTES.JOURNAL} className="inline-flex items-center gap-1.5 text-sm font-bold text-rose-800 underline-offset-4 hover:underline">
+                      All journal notes <ArrowRight className="size-4" aria-hidden />
                     </Link>
                   </div>
                 </div>
@@ -240,18 +323,18 @@ export default async function HomePage() {
 
               {customerPhotos.length > 0 && (
                 <div>
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
                     <Camera className="size-4" aria-hidden /> Worn by customers
                   </p>
-                  <h2 className="mt-3 font-serif text-3xl tracking-tight text-neutral-950">
-                    Real fits, shared by buyers
+                  <h2 className="mt-4 font-serif text-4xl font-medium tracking-tight text-neutral-950">
+                    Real fits, shared by <em className="italic text-rose-700">buyers</em>
                   </h2>
-                  <div className="mt-5 grid grid-cols-4 gap-3">
+                  <div className="mt-6 grid grid-cols-4 gap-3">
                     {customerPhotos.slice(0, 4).map((photo) => (
                       <Link
                         key={photo.id}
                         href={ROUTE_BUILDERS.product(photo.productId, photo.productSlug)}
-                        className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100"
+                        className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-blush shadow-card"
                         aria-label={`Photo by ${photo.authorName} wearing ${photo.productName}`}
                       >
                         <Image
@@ -264,8 +347,9 @@ export default async function HomePage() {
                       </Link>
                     ))}
                   </div>
-                  <Link href={ROUTES.GALLERY} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-rose-700 underline-offset-4 hover:underline">
-                    See the customer wall <ArrowRight className="size-4" aria-hidden />
+                  <Link href={ROUTES.GALLERY} className="group mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-rose-800 underline-offset-4 hover:underline">
+                    See the customer wall
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                   </Link>
                 </div>
               )}
