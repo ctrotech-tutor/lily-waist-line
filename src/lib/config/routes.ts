@@ -29,6 +29,10 @@ export const ROUTES = {
   AUTH_CALLBACK: "/auth/callback",
   ADMIN: "/admin",
   ADMIN_ORDERS: "/admin/orders",
+  ADMIN_PRODUCTS: "/admin/products",
+  ADMIN_CUSTOMERS: "/admin/customers",
+  ADMIN_SETTINGS: "/admin/settings",
+  ADMIN_AUDIT_LOGS: "/admin/audit-logs",
   ACCESS_DENIED: "/access-denied",
   API_WEBHOOKS: "/api/webhooks",
 } as const;

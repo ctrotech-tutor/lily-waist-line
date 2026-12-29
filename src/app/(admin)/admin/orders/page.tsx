@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Search } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -62,11 +62,16 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl text-neutral-950">Orders</h1>
-        <p className="mt-1 text-sm text-neutral-500">
-          {result.total} {result.total === 1 ? "order" : "orders"} total
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-serif text-3xl text-neutral-950">Orders</h1>
+          <p className="mt-1 text-sm text-neutral-500">
+            {result.total} {result.total === 1 ? "order" : "orders"} total
+          </p>
+        </div>
+        <a href="/api/admin/orders/export" className={buttonVariants({ variant: "outline" })}>
+          <Download aria-hidden /> Export CSV
+        </a>
       </div>
 
       <form method="get" action={ROUTES.ADMIN_ORDERS} className="flex flex-wrap gap-3">
