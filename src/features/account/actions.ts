@@ -8,7 +8,11 @@ import prisma from "@/lib/db/prisma";
 import { withUserAction } from "@/lib/security";
 import { createClient } from "@/lib/supabase/server";
 
-import { updateProfileSchema, type UpdateProfileInput } from "./schemas";
+import {
+  isLoginEmailUnchanged,
+  updateProfileSchema,
+  type UpdateProfileInput,
+} from "./schemas";
 
 /**
  * Update the signed-in user's profile.
@@ -28,7 +32,7 @@ export async function updateProfileAction(input: UpdateProfileInput) {
     },
     async ({ user }, data) => {
       const requestedEmail = data.email.trim().toLowerCase();
-      const emailChanged = requestedEmail !== user.email.toLowerCase();
+      const emailChanged = !isLoginEmailUnchanged(user.email, requestedEmail);
 
       if (emailChanged) {
         const supabase = await createClient();

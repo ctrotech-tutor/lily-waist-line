@@ -12,6 +12,8 @@ export const ROUTES = {
   ORDERS: "/orders",
   ORDER: "/order",
   ACCOUNT: "/account",
+  ADDRESSES: "/account/addresses",
+  /** Legacy path — redirects to ADDRESSES. */
   ADDRESS: "/address",
   ABOUT: "/about",
   CONTACT: "/contact",

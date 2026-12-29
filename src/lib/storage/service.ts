@@ -29,10 +29,14 @@ export function paymentProofPath(orderId: string, fileName: string): string {
   return `${orderId}/${Date.now()}-${safeName}`;
 }
 
-/** Storage path for a user avatar upload (owner-folder scoped by RLS). */
+/**
+ * Storage path for a user avatar upload.
+ * Matches the Phase-1 storage policy convention `avatars/{uid}/…`
+ * on the public `user-avatars` bucket.
+ */
 export function avatarPath(userId: string, fileName: string): string {
   const ext = fileName.split(".").pop()?.toLowerCase() ?? "jpg";
-  return `${userId}/avatar-${Date.now()}.${ext.replace(/[^a-z0-9]/g, "") || "jpg"}`;
+  return `avatars/${userId}/avatar-${Date.now()}.${ext.replace(/[^a-z0-9]/g, "") || "jpg"}`;
 }
 
 export async function uploadObject(

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { getAccountDeletionResult } from '../../lib/services/account/deletion-policy'
+import { getAccountDeletionResult } from '../../src/features/account/deletion-policy.ts'
 
 describe('account deletion safety policy', () => {
   it('rejects unauthenticated requests without describing account data', () => {
