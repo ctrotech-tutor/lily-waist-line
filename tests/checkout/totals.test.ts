@@ -30,6 +30,8 @@ describe("computeOrderTotals", () => {
     assert.deepEqual(totals, {
       subtotal: 50,
       discountAmount: 0,
+      bundleDiscountAmount: 0,
+      loyaltyDiscountAmount: 0,
       shippingFee: 10,
       taxAmount: 0,
       total: 60,

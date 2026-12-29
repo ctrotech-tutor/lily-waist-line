@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, CreditCard, MapPin, Package, UploadCloud } from "lucide-react";
+import { Camera, ChevronLeft, CreditCard, MapPin, Package, UploadCloud } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,6 +19,7 @@ import {
 import { TrackingTimeline } from "@/features/orders/components/tracking-timeline";
 import { canCustomerCancelOrder } from "@/features/orders/policy";
 import { getOrderDetailForViewer } from "@/features/orders/queries";
+import { PhotoUploadForm } from "@/features/photos/components/photo-upload-form";
 import { ProofUploadForm } from "@/features/payments/components/proof-upload-form";
 import { getOrderPaymentProofs } from "@/features/payments/queries";
 import { ORDER_PAYMENT_PROOF_WINDOW_MS } from "@/features/inventory/policy";
@@ -161,6 +162,26 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               <TrackingTimeline order={order} />
             </CardContent>
           </Card>
+
+          {order.fulfillmentStatus === "DELIVERED" && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Camera className="size-5 text-neutral-400" aria-hidden /> Share your fit
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <PhotoUploadForm
+                  orderId={order.id}
+                  items={[
+                    ...new Map(
+                      order.items.map((item) => [item.productId, item.productName]),
+                    ).entries(),
+                  ].map(([productId, name]) => ({ productId, name }))}
+                />
+              </CardContent>
+            </Card>
+          )}
 
           <Card>
             <CardHeader>

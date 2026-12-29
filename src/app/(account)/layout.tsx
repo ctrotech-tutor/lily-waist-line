@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: ROUTES.ACCOUNT, label: "Profile" },
   { href: ROUTES.ADDRESSES, label: "Addresses" },
   { href: ROUTES.ORDERS, label: "Orders" },
+  { href: ROUTES.LOYALTY, label: "Loyalty & referrals" },
 ] as const;
 
 /**

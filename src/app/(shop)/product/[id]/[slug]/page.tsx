@@ -15,6 +15,9 @@ import {
   getProductById,
   getWishlistProductIds,
 } from "@/features/catalog/queries";
+import { BundlePanel } from "@/features/bundles/components/bundle-panel";
+import { getBundlesForProduct } from "@/features/bundles/queries";
+import { CustomerPhotosStrip } from "@/features/photos/components/customer-photos-strip";
 import { StarRating } from "@/features/reviews/components/star-rating";
 import { ReviewsSection } from "@/features/reviews/components/reviews-section";
 import { getProductReviews, getReviewEligibility } from "@/features/reviews/queries";
@@ -60,6 +63,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const eligibility = user
     ? await getReviewEligibility(user.id, product.id)
     : NO_ELIGIBILITY;
+
+  const bundlesForProduct = (await getBundlesForProduct(product.id).catch(() => []))
+    .map((bundle) => ({
+      ...bundle,
+      products: bundle.products.filter((partner) => partner.id !== product.id),
+    }))
+    .filter((bundle) => bundle.products.length > 0);
 
   let related: Awaited<ReturnType<typeof getCatalogProducts>>["products"] = [];
   try {
@@ -126,6 +136,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </div>
 
+      <BundlePanel bundles={bundlesForProduct} />
+
       {(product.description || sizes.length > 0) && (
         <section className="grid gap-8 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[2fr_1fr]">
           <div className="space-y-3">
@@ -156,6 +168,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </section>
       )}
+
+      <CustomerPhotosStrip productId={product.id} />
 
       <ReviewsSection
         productId={product.id}

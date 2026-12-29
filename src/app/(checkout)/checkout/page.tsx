@@ -36,6 +36,8 @@ export default async function CheckoutPage() {
         paymentConfigurations={data.paymentConfigurations}
         items={data.cart.items}
         subtotal={data.cart.subtotal}
+        bundleDiscountAmount={data.cart.bundleDiscount.totalDiscount}
+        loyaltyPoints={data.loyaltyPoints}
       />
     </div>
   );

@@ -12,6 +12,7 @@ import {
   decidePaymentReminder,
   PAYMENT_REMINDER_EARLY_MS,
 } from "@/features/payments/reminder-policy";
+import { refundOrderRedemption } from "@/features/loyalty/service";
 import { canExpireUnpaidOrder } from "@/features/orders/policy";
 
 import {
@@ -198,6 +199,7 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
       id: true,
       orderNumber: true,
       userId: true,
+      loyaltyPointsRedeemed: true,
       paymentStatus: true,
       fulfillmentStatus: true,
       createdAt: true,
@@ -207,6 +209,7 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
     id: string;
     orderNumber: string;
     userId: string;
+    loyaltyPointsRedeemed: number;
     paymentStatus: string;
     fulfillmentStatus: string;
     createdAt: Date | string;
@@ -239,6 +242,7 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
       });
       if (updated.count === 1) {
         await restockOrderInTransaction(client, candidate.id, now);
+        await refundOrderRedemption(client, candidate);
         expiredThisRun = true;
       }
     });

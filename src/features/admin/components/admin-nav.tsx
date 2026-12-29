@@ -13,6 +13,9 @@ const NAV_ITEMS = [
   { href: ROUTES.ADMIN_CUSTOMERS, label: "Customers", exact: false },
   { href: ROUTES.ADMIN_REVIEWS, label: "Reviews", exact: false },
   { href: ROUTES.ADMIN_ANALYTICS, label: "Analytics", exact: false },
+  { href: ROUTES.ADMIN_BUNDLES, label: "Bundles", exact: false },
+  { href: ROUTES.ADMIN_POSTS, label: "Journal", exact: false },
+  { href: ROUTES.ADMIN_PHOTOS, label: "Photos", exact: false },
   { href: ROUTES.ADMIN_SETTINGS, label: "Settings", exact: false },
   { href: ROUTES.ADMIN_AUDIT_LOGS, label: "Audit logs", exact: false },
 ] as const;

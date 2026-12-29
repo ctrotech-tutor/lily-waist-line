@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ROUTES.FAQ,
     ROUTES.COLLECTIONS,
     ROUTES.FIT_FINDER,
+    ROUTES.JOURNAL,
+    ROUTES.GALLERY,
     ...GOAL_COLLECTIONS.map((collection) => ROUTE_BUILDERS.collection(collection.slug)),
     ROUTES.PRIVACY,
     ROUTES.TERMS,
@@ -50,11 +52,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     productEntries = [];
   }
 
+  let postEntries: MetadataRoute.Sitemap = [];
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = prisma as any;
+    const posts = await db.post.findMany({
+      where: { status: "PUBLISHED" },
+      select: { slug: true, publishedAt: true, updatedAt: true },
+      orderBy: { publishedAt: "desc" },
+      take: 500,
+    });
+    postEntries = posts.map(
+      (post: { slug: string; publishedAt: Date | string | null; updatedAt: Date | string }) => ({
+        url: `${base}/journal/${post.slug}`,
+        lastModified:
+          post.updatedAt instanceof Date ? post.updatedAt : new Date(String(post.updatedAt)),
+      }),
+    );
+  } catch {
+    postEntries = [];
+  }
+
   return [
     ...staticPaths.map((path) => ({
       url: path === "/" ? base : `${base}${path}`,
       lastModified: new Date(),
     })),
     ...productEntries,
+    ...postEntries,
   ];
 }

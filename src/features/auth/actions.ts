@@ -28,6 +28,11 @@ import {
   sendWelcomeEmail,
 } from "@/features/notifications/triggers";
 
+import {
+  generateUniqueReferralCode,
+  resolveReferrerUserId,
+} from "@/features/loyalty/service";
+
 import { syncAuthUserProfile } from "./queries";
 import {
   forgotPasswordSchema,
@@ -177,6 +182,10 @@ export async function signupAction(
     }
 
     try {
+      const [referralCode, referredByUserId] = await Promise.all([
+        generateUniqueReferralCode(),
+        resolveReferrerUserId(data.referralCode, authUser.id),
+      ]);
       await prisma.user.create({
         data: {
           id: authUser.id,
@@ -184,6 +193,8 @@ export async function signupAction(
           fullName: `${data.firstName} ${data.lastName}`,
           role: "CUSTOMER",
           emailVerified: false,
+          referralCode,
+          referredByUserId,
         },
       });
     } catch (profileError) {

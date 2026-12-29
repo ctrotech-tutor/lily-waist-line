@@ -17,6 +17,9 @@ import {
   type PaymentMethodConfiguration,
 } from "@/features/payments/policy";
 import { sendOrderPlacedEmails } from "@/features/notifications/triggers";
+import { computeBundleDiscounts } from "@/features/bundles/pricing";
+import { computeLoyaltyRedemption } from "@/features/loyalty/policy";
+import { redeemPoints } from "@/features/loyalty/service";
 import { getOrderDetailForViewer } from "@/features/orders/queries";
 import prisma from "@/lib/db/prisma";
 import {
@@ -315,9 +318,56 @@ export async function placeOrderAction(input: PlaceOrderInput) {
           }
         }
 
+        const bundleRows = (await client.bundle.findMany({
+          where: { isActive: true },
+          include: { products: { select: { productId: true } } },
+        })) as Array<{
+          id: string;
+          name: string;
+          discountPercent: number;
+          products: Array<{ productId: string }>;
+        }>;
+        const bundleResult = computeBundleDiscounts(
+          lines.map((line) => ({
+            productId: line.productId,
+            unitPrice: line.unitPrice,
+            quantity: line.quantity,
+          })),
+          bundleRows.map((bundle) => ({
+            id: bundle.id,
+            name: bundle.name,
+            discountPercent: bundle.discountPercent,
+            productIds: bundle.products.map((link) => link.productId),
+          })),
+        );
+
+        let loyalty = { pointsUsed: 0, discountAmount: 0 };
+        const requestedPoints = data.pointsToRedeem ?? 0;
+        if (requestedPoints > 0) {
+          const userRow = (await client.user.findUnique({
+            where: { id: user.id },
+            select: { loyaltyPoints: true },
+          })) as { loyaltyPoints: number } | null;
+          const couponDiscountAmount = coupon
+            ? computeCouponDiscount(subtotal, coupon).discountAmount
+            : 0;
+          loyalty = computeLoyaltyRedemption({
+            balance: Number(userRow?.loyaltyPoints ?? 0),
+            requestedPoints,
+            merchandiseAmount: Math.max(
+              0,
+              subtotal - bundleResult.totalDiscount - couponDiscountAmount,
+            ),
+          });
+        }
+
         const totals = computeOrderTotals(
           lines.map((line) => ({ unitPrice: line.unitPrice, quantity: line.quantity })),
           coupon,
+          {
+            bundleDiscountAmount: bundleResult.totalDiscount,
+            loyaltyDiscountAmount: loyalty.discountAmount,
+          },
         );
 
         if (toCents(totals.total) !== toCents(data.expectedTotalCents / 100)) {
@@ -412,6 +462,9 @@ export async function placeOrderAction(input: PlaceOrderInput) {
             shippingFee: totals.shippingFee,
             taxAmount: totals.taxAmount,
             discountAmount: totals.discountAmount,
+            bundleDiscountAmount: totals.bundleDiscountAmount,
+            loyaltyDiscountAmount: totals.loyaltyDiscountAmount,
+            loyaltyPointsRedeemed: loyalty.pointsUsed,
             couponCode: coupon?.code ?? null,
             total: totals.total,
             currency: "USD",
@@ -484,6 +537,15 @@ export async function placeOrderAction(input: PlaceOrderInput) {
           await client.coupon.update({
             where: { code: coupon.code },
             data: { usedCount: { increment: 1 } },
+          });
+        }
+
+        if (loyalty.pointsUsed > 0) {
+          await redeemPoints(client, {
+            userId: user.id,
+            points: loyalty.pointsUsed,
+            orderId: String(order.id),
+            orderNumber: String(order.orderNumber),
           });
         }
 

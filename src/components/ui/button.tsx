@@ -13,6 +13,7 @@ const buttonVariants = cva(
         outline:
           "border border-neutral-300 bg-white text-neutral-900 shadow-sm hover:bg-neutral-50 hover:text-neutral-950",
         ghost: "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950",
+        destructive: "bg-red-600 text-white shadow-sm hover:bg-red-700",
         link: "text-rose-700 underline-offset-4 hover:underline",
       },
       size: {

@@ -77,6 +77,8 @@ export interface OrderLineInput {
 export interface OrderTotals {
   subtotal: number;
   discountAmount: number;
+  bundleDiscountAmount: number;
+  loyaltyDiscountAmount: number;
   shippingFee: number;
   taxAmount: number;
   total: number;
@@ -86,9 +88,23 @@ export function roundMoney(amount: number): number {
   return Math.round((amount + Number.EPSILON) * 100) / 100;
 }
 
+export interface OrderTotalsExtras {
+  /** Set-completion savings from bundles (already computed by caller). */
+  bundleDiscountAmount?: number;
+  /** Loyalty points value applied (already capped by the caller). */
+  loyaltyDiscountAmount?: number;
+}
+
+/**
+ * Order of discounts: coupon is computed on the full subtotal (legacy
+ * semantics, preserved when extras are zero); the bundle discount is
+ * clamped to the subtotal; loyalty points apply last against whatever
+ * merchandise total remains and never cover shipping.
+ */
 export function computeOrderTotals(
   items: readonly OrderLineInput[],
   coupon: CouponLike | null = null,
+  extras: OrderTotalsExtras = {},
 ): OrderTotals {
   const subtotal = roundMoney(
     items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0),
@@ -103,10 +119,26 @@ export function computeOrderTotals(
     if (discount.freeShipping) shippingFee = 0;
   }
 
-  const taxAmount = 0;
-  const total = roundMoney(Math.max(0, subtotal - discountAmount) + shippingFee + taxAmount);
+  const bundleDiscountAmount = roundMoney(
+    Math.min(Math.max(0, extras.bundleDiscountAmount ?? 0), subtotal),
+  );
+  const afterBundleAndCoupon = Math.max(0, subtotal - bundleDiscountAmount - discountAmount);
+  const loyaltyDiscountAmount = roundMoney(
+    Math.min(Math.max(0, extras.loyaltyDiscountAmount ?? 0), afterBundleAndCoupon),
+  );
 
-  return { subtotal, discountAmount, shippingFee, taxAmount, total };
+  const taxAmount = 0;
+  const total = roundMoney(afterBundleAndCoupon - loyaltyDiscountAmount + shippingFee + taxAmount);
+
+  return {
+    subtotal,
+    discountAmount,
+    bundleDiscountAmount,
+    loyaltyDiscountAmount,
+    shippingFee,
+    taxAmount,
+    total,
+  };
 }
 
 /** Integer cents for the client↔server expected-total integrity check. */

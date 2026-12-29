@@ -164,6 +164,23 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
                 <dd>−{formatPrice(moneyToNumber(order.discountAmount))}</dd>
               </div>
             )}
+            {moneyToNumber(order.bundleDiscountAmount) > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <dt>Bundle savings</dt>
+                <dd>−{formatPrice(moneyToNumber(order.bundleDiscountAmount))}</dd>
+              </div>
+            )}
+            {moneyToNumber(order.loyaltyDiscountAmount) > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <dt>
+                  Loyalty points
+                  {Number(order.loyaltyPointsRedeemed ?? 0) > 0
+                    ? ` (${Number(order.loyaltyPointsRedeemed).toLocaleString()} pts)`
+                    : ""}
+                </dt>
+                <dd>−{formatPrice(moneyToNumber(order.loyaltyDiscountAmount))}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-neutral-500">Shipping</dt>
               <dd>{formatPrice(moneyToNumber(order.shippingFee))}</dd>

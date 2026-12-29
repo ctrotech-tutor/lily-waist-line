@@ -39,6 +39,12 @@ export function avatarPath(userId: string, fileName: string): string {
   return `avatars/${userId}/avatar-${Date.now()}.${ext.replace(/[^a-z0-9]/g, "") || "jpg"}`;
 }
 
+/** Storage path for a customer photo (public product-images bucket). */
+export function customerPhotoPath(userId: string, fileName: string): string {
+  const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "_");
+  return `customer-photos/${userId}/${Date.now()}-${safeName}`;
+}
+
 export async function uploadObject(
   bucket: StorageBucket,
   path: string,
