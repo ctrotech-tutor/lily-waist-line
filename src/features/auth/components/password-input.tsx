@@ -31,7 +31,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
             tabIndex={-1}
             aria-label={visible ? "Hide password" : "Show password"}
             onClick={() => setVisible((v) => !v)}
-            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-neutral-400 transition-colors hover:text-neutral-700"
+            className="absolute inset-y-0 right-1 flex w-11 items-center justify-center rounded-r-2xl text-neutral-400 transition-colors hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/40"
           >
             {visible ? <EyeOff className="size-4.5" /> : <Eye className="size-4.5" />}
           </button>

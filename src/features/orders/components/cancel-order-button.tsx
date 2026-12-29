@@ -42,7 +42,7 @@ export function CancelOrderButton({ orderId }: CancelOrderButtonProps) {
         type="button"
         variant="outline"
         onClick={() => setConfirming(true)}
-        className="border-rose-300 text-rose-700 hover:bg-rose-50"
+        className="border-rose-300 text-rose-800 hover:bg-rose-50 hover:text-rose-950"
       >
         Cancel order
       </Button>
@@ -51,7 +51,7 @@ export function CancelOrderButton({ orderId }: CancelOrderButtonProps) {
 
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
-      <span className="text-sm text-neutral-600">Cancel this order?</span>
+      <span className="text-sm font-medium text-neutral-800">Cancel this order?</span>
       <Button
         type="button"
         size="sm"

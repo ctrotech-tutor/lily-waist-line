@@ -56,9 +56,11 @@ export function LoginForm({ redirectTo, initialError }: LoginFormProps) {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-2 text-center">
-        <h1 className="font-serif text-3xl tracking-tight text-neutral-950">Welcome back</h1>
-        <p className="text-sm text-neutral-500">
+      <div className="space-y-3 text-center">
+        <h1 className="font-serif text-4xl tracking-tight text-neutral-950">
+          Welcome <em className="italic text-rose-800">back</em>
+        </h1>
+        <p className="text-[0.95rem] leading-relaxed text-neutral-600">
           Sign in to your Lily Waist Line account to continue.
         </p>
       </div>
@@ -89,7 +91,7 @@ export function LoginForm({ redirectTo, initialError }: LoginFormProps) {
         <div className="flex justify-end">
           <Link
             href={ROUTES.FORGOT_PASSWORD}
-            className="text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+            className="text-sm font-semibold text-rose-800 underline-offset-4 hover:underline"
           >
             Forgot your password?
           </Link>
@@ -102,9 +104,9 @@ export function LoginForm({ redirectTo, initialError }: LoginFormProps) {
       </form>
 
       <div className="flex items-center gap-4" aria-hidden>
-        <span className="h-px flex-1 bg-neutral-200" />
-        <span className="text-xs uppercase tracking-wider text-neutral-400">or</span>
-        <span className="h-px flex-1 bg-neutral-200" />
+        <span aria-hidden className="h-px flex-1 bg-rose-100" />
+        <span className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-rose-700">or</span>
+        <span aria-hidden className="h-px flex-1 bg-rose-100" />
       </div>
 
       <GoogleSignInButton redirectTo={redirectTo} />
@@ -113,7 +115,7 @@ export function LoginForm({ redirectTo, initialError }: LoginFormProps) {
         New to Lily Waist Line?{" "}
         <Link
           href={ROUTES.SIGNUP}
-          className="font-medium text-rose-700 underline-offset-4 hover:underline"
+          className="font-semibold text-rose-800 underline-offset-4 hover:underline"
         >
           Create an account
         </Link>

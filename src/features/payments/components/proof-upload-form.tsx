@@ -95,10 +95,10 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 px-4 py-6 text-center transition-colors hover:border-rose-400 hover:bg-rose-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+          className="flex w-full flex-col items-center gap-2.5 rounded-[1.5rem] border border-dashed border-rose-300 bg-blush/40 px-4 py-7 text-center transition-all duration-200 hover:-translate-y-px hover:border-rose-500 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/25"
         >
-          <ImagePlus className="size-8 text-neutral-400" aria-hidden />
-          <span className="text-sm font-medium text-neutral-800">
+          <span className="flex size-14 items-center justify-center rounded-full bg-white text-rose-800 shadow-card"><ImagePlus className="size-6" aria-hidden /></span>
+          <span className="break-all text-sm font-semibold text-neutral-900">
             {fileName ?? "Choose an image"}
           </span>
           <span className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF, up to 5 MB. Private. Only our team can view it.</span>
@@ -128,7 +128,7 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
       </div>
 
       {error && (
-        <p className="text-sm text-rose-600" role="alert">{error}</p>
+        <p className="text-sm font-medium leading-relaxed text-rose-700" role="alert">{error}</p>
       )}
 
       <Button type="submit" size="lg" className="w-full" disabled={pending || !fileName}>

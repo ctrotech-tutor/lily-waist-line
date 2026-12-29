@@ -46,33 +46,33 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-rose-100 bg-rose-50/70 p-5">
-          <Sparkles className="size-5 text-rose-700" aria-hidden />
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950">
+        <div className="brand-sheen rounded-[1.5rem] border border-rose-100 bg-gradient-to-br from-rose-50 to-blush/60 p-6 shadow-card">
+          <span className="flex size-11 items-center justify-center rounded-full bg-white text-rose-800 shadow-card"><Sparkles className="size-5" aria-hidden /></span>
+          <p className="mt-4 font-serif text-4xl font-semibold tracking-tight text-neutral-950">
             {summary.balance.toLocaleString()}
           </p>
           <p className="mt-1 text-sm text-neutral-600">
             Points available. 100 points equals $1.00 off merchandise.
           </p>
         </div>
-        <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-          <Users className="size-5 text-rose-700" aria-hidden />
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950">
+        <div className="rounded-[1.5rem] border border-neutral-200/80 bg-white p-6 shadow-card">
+          <span className="flex size-11 items-center justify-center rounded-full bg-rose-100 text-rose-800"><Users className="size-5" aria-hidden /></span>
+          <p className="mt-4 font-serif text-4xl font-semibold tracking-tight text-neutral-950">
             {summary.friendsJoined.toLocaleString()}
           </p>
           <p className="mt-1 text-sm text-neutral-600">Friends who joined with your code.</p>
         </div>
-        <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-          <Gift className="size-5 text-rose-700" aria-hidden />
-          <p className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950">
+        <div className="rounded-[1.5rem] border border-neutral-200/80 bg-white p-6 shadow-card">
+          <span className="flex size-11 items-center justify-center rounded-full bg-rose-100 text-rose-800"><Gift className="size-5" aria-hidden /></span>
+          <p className="mt-4 font-serif text-4xl font-semibold tracking-tight text-neutral-950">
             {summary.referralBonusEarned.toLocaleString()}
           </p>
           <p className="mt-1 text-sm text-neutral-600">Referral bonus points earned.</p>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
-        <h3 className="font-serif text-xl text-neutral-950">Share and earn 100 points</h3>
+      <div className="rounded-[1.75rem] border border-rose-100/80 bg-white p-6 shadow-soft sm:p-7">
+        <h3 className="font-serif text-2xl tracking-tight text-neutral-950">Share and earn 100 points</h3>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600">
           Send your link to a friend. When they create an account with it and complete their
           first paid order, you both receive bonus points: 100 for you and 50 as their welcome
@@ -81,7 +81,7 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
         {summary.referralCode ? (
           <div className="mt-5 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-neutral-950 px-4 py-2 text-sm font-semibold tracking-[0.18em] text-white">
+              <span className="rounded-full bg-rose-950 px-5 py-2.5 text-sm font-bold tracking-[0.22em] text-white shadow-soft">
                 {summary.referralCode}
               </span>
               <Button type="button" variant="outline" onClick={copyReferralLink}>
@@ -89,7 +89,7 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
                 {copied ? "Copied" : "Copy referral link"}
               </Button>
             </div>
-            <p className="break-all text-sm text-neutral-500">{referralPath}</p>
+            <p className="break-all rounded-2xl border border-neutral-200 bg-cream/70 px-4 py-3 text-sm text-neutral-600">{referralPath}</p>
           </div>
         ) : (
           <p className="mt-4 text-sm text-neutral-500">
@@ -98,14 +98,14 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
         )}
       </div>
 
-      <div className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
-        <h3 className="font-serif text-xl text-neutral-950">Recent activity</h3>
+      <div className="rounded-[1.75rem] border border-rose-100/80 bg-white p-6 shadow-soft sm:p-7">
+        <h3 className="font-serif text-2xl tracking-tight text-neutral-950">Recent activity</h3>
         {summary.transactions.length === 0 ? (
           <p className="mt-3 text-sm leading-relaxed text-neutral-500">
             No points activity yet. Points appear here after a paid order is verified.
           </p>
         ) : (
-          <ul className="mt-4 divide-y divide-neutral-100">
+          <ul className="mt-4 divide-y divide-rose-100/70">
             {summary.transactions.map((transaction) => (
               <li key={transaction.id} className="flex items-start justify-between gap-4 py-3">
                 <span className="min-w-0">
@@ -126,8 +126,8 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
                 <span
                   className={
                     transaction.points >= 0
-                      ? "shrink-0 text-sm font-semibold text-emerald-700"
-                      : "shrink-0 text-sm font-semibold text-neutral-900"
+                      ? "shrink-0 rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-emerald-900 ring-1 ring-emerald-200"
+                      : "shrink-0 rounded-full bg-rose-50 px-3 py-1 text-sm font-bold text-rose-900 ring-1 ring-rose-200"
                   }
                 >
                   {formatPoints(transaction.points)} pts

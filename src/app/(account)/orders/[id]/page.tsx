@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Camera, ChevronLeft, CreditCard, MapPin, Package, UploadCloud } from "lucide-react";
+import { Camera, ChevronLeft, Clock3, CreditCard, MapPin, Package, Route, UploadCloud } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,9 +31,9 @@ export const metadata: Metadata = { title: "Order details" };
 export const dynamic = "force-dynamic";
 
 const PROOF_STYLES: Record<string, string> = {
-  PENDING: "bg-amber-100 text-amber-900",
-  VERIFIED: "bg-emerald-100 text-emerald-900",
-  REJECTED: "bg-rose-100 text-rose-900",
+  PENDING: "bg-amber-100 text-amber-950 ring-amber-300/70",
+  VERIFIED: "bg-emerald-100 text-emerald-950 ring-emerald-300/70",
+  REJECTED: "bg-rose-800 text-white ring-rose-900/40",
 };
 
 interface OrderDetailPageProps {
@@ -59,26 +59,26 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   const showCancel = canCustomerCancelOrder(order);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
         <Link
           href={ROUTES.ORDERS}
-          className="inline-flex items-center gap-1 text-sm font-medium text-rose-700 hover:underline"
+          className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-800 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-50"
         >
           <ChevronLeft className="size-4" aria-hidden /> All orders
         </Link>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h2 className="font-serif text-2xl text-neutral-950">{order.orderNumber}</h2>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <h2 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">{order.orderNumber}</h2>
           <PaymentStatusBadge status={order.paymentStatus} />
           <FulfillmentStatusBadge status={order.fulfillmentStatus} />
         </div>
-        <div className="mt-1">
+        <div className="mt-2">
           <OrderPlacedLine order={order} />
         </div>
       </div>
 
       {order.paymentStatus === "REJECTED" && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+        <div className="rounded-[1.5rem] border border-rose-200 bg-rose-50 px-5 py-4 text-sm font-medium leading-relaxed text-rose-950 shadow-sm">
           Your payment proof was rejected and this order was cancelled. Please place a new
           order when you’re ready. Contact support if you think this was a mistake.
         </div>
@@ -86,10 +86,10 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
 
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <div className="space-y-6">
-          <Card>
+          <Card className="border-rose-100/80 shadow-soft">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Package className="size-5 text-neutral-400" aria-hidden /> Items
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800"><Package className="size-4.5" aria-hidden /></span> Items
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -97,21 +97,21 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-rose-100/80 shadow-soft">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <UploadCloud className="size-5 text-neutral-400" aria-hidden /> Payment proofs
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800"><UploadCloud className="size-4.5" aria-hidden /></span> Payment proofs
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {proofs.length === 0 ? (
-                <p className="text-sm text-neutral-500">No payment proofs uploaded yet.</p>
+                <p className="rounded-2xl bg-cream px-4 py-3.5 text-sm text-neutral-600">No payment proofs uploaded yet.</p>
               ) : (
                 <ul className="space-y-2">
                   {proofs.map((proof) => (
                     <li
                       key={proof.id}
-                      className="flex flex-wrap items-center gap-3 rounded-lg bg-neutral-50 px-3 py-2 text-sm"
+                      className="flex flex-wrap items-center gap-3 rounded-2xl border border-rose-100 bg-blush/40 px-4 py-3 text-sm"
                     >
                       <span className="min-w-0 flex-1 truncate font-medium text-neutral-900">
                         {proof.fileName}
@@ -121,8 +121,8 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
                       </span>
                       <span
                         className={cn(
-                          "rounded-full px-2 py-0.5 text-xs font-semibold",
-                          PROOF_STYLES[proof.status] ?? "bg-neutral-100 text-neutral-700",
+                          "rounded-full px-3 py-1 text-xs font-bold shadow-sm ring-1 ring-inset",
+                          PROOF_STYLES[proof.status] ?? "bg-cream text-neutral-800 ring-neutral-300/80",
                         )}
                       >
                         {proof.status.toLowerCase()}
@@ -138,14 +138,27 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               )}
 
               {showProofUpload && (
-                <ProofUploadForm orderId={order.id} />
+                <>
+                  <p className="flex items-center gap-2.5 rounded-2xl bg-blush/60 px-4 py-3 text-sm font-medium text-rose-950">
+                    <Clock3 className="size-4 shrink-0" aria-hidden />
+                    Upload by{" "}
+                    {proofDeadline.toLocaleString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit",
+                    })}{" "}
+                    to keep your items reserved.
+                  </p>
+                  <ProofUploadForm orderId={order.id} />
+                </>
               )}
             </CardContent>
           </Card>
 
           {showCancel && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3">
-              <p className="text-sm text-neutral-600">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] border border-rose-100 bg-white px-5 py-4 shadow-card">
+              <p className="text-sm font-medium text-neutral-800">
                 Changed your mind? You can cancel this unpaid order.
               </p>
               <CancelOrderButton orderId={order.id} />
@@ -154,9 +167,9 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
         </div>
 
         <div className="space-y-6">
-          <Card>
+          <Card className="border-rose-100/80 shadow-soft">
             <CardHeader>
-              <CardTitle>Progress</CardTitle>
+              <CardTitle className="flex items-center gap-3 tracking-tight"><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800"><Route className="size-4.5" aria-hidden /></span> Progress</CardTitle>
             </CardHeader>
             <CardContent>
               <TrackingTimeline order={order} />
@@ -164,10 +177,10 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
           </Card>
 
           {order.fulfillmentStatus === "DELIVERED" && (
-            <Card>
+            <Card className="border-rose-100/80 shadow-soft">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Camera className="size-5 text-neutral-400" aria-hidden /> Share your fit
+                <CardTitle className="flex items-center gap-3 tracking-tight">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800"><Camera className="size-4.5" aria-hidden /></span> Share your fit
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -183,10 +196,10 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             </Card>
           )}
 
-          <Card>
+          <Card className="border-rose-100/80 shadow-soft">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CreditCard className="size-5 text-neutral-400" aria-hidden /> Summary
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800"><CreditCard className="size-4.5" aria-hidden /></span> Summary
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -194,10 +207,10 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-rose-100/80 shadow-soft">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <MapPin className="size-5 text-neutral-400" aria-hidden /> Shipping address
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800"><MapPin className="size-4.5" aria-hidden /></span> Shipping address
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -205,7 +218,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             </CardContent>
           </Card>
 
-          <Link href={ROUTES.SHOP} className={buttonVariants({ variant: "outline", className: "w-full" })}>
+          <Link href={ROUTES.SHOP} className={buttonVariants({ variant: "outline", size: "lg", className: "w-full" })}>
             Continue shopping
           </Link>
         </div>

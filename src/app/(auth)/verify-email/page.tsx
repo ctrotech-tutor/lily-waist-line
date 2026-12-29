@@ -16,6 +16,12 @@ interface VerifyEmailPageProps {
   searchParams: Promise<{ email?: string }>;
 }
 
+const VERIFY_STEPS = [
+  { step: "1", text: "Open the confirmation email in your inbox." },
+  { step: "2", text: "Tap the confirmation link to verify your account." },
+  { step: "3", text: "Sign in, and your fit journey begins." },
+] as const;
+
 /**
  * Post-signup / unverified-session landing page.
  * - Already-verified signed-in users bounce to their account.
@@ -34,18 +40,20 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
 
   return (
     <div className="space-y-8">
-      <div className="space-y-3 text-center">
+      <div className="space-y-4 text-center">
         <div className="flex justify-center">
-          <span className="flex size-14 items-center justify-center rounded-full bg-rose-50 text-rose-700">
+          <span className="flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-800 ring-4 ring-rose-50">
             <MailCheck className="size-7" aria-hidden />
           </span>
         </div>
-        <h1 className="font-serif text-3xl tracking-tight text-neutral-950">Check your inbox</h1>
-        <p className="text-sm leading-relaxed text-neutral-500">
+        <h1 className="font-serif text-4xl tracking-tight text-neutral-950">
+          Check your <em className="italic text-rose-800">inbox</em>
+        </h1>
+        <p className="text-[0.95rem] leading-relaxed text-neutral-600">
           {knownEmail ? (
             <>
               We sent a confirmation link to{" "}
-              <span className="font-medium text-neutral-900">{knownEmail}</span>. Click it to
+              <span className="font-semibold text-rose-950">{knownEmail}</span>. Click it to
               verify your account. You&apos;ll need to do that before you can shop.
             </>
           ) : (
@@ -55,16 +63,28 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
             </>
           )}
         </p>
-        <p className="text-xs text-neutral-400">
-          Can&apos;t find it? Check spam/promotions, then resend below.
-        </p>
       </div>
+
+      <ol className="space-y-2.5 rounded-[1.5rem] border border-rose-100 bg-white/80 p-5 shadow-card backdrop-blur">
+        {VERIFY_STEPS.map((item) => (
+          <li key={item.step} className="flex items-center gap-3.5 text-sm text-neutral-700">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-soft/70 font-serif text-base font-semibold italic text-neutral-900">
+              {item.step}
+            </span>
+            {item.text}
+          </li>
+        ))}
+      </ol>
 
       <ResendVerificationForm defaultEmail={knownEmail} />
 
+      <p className="text-center text-xs leading-relaxed text-neutral-400">
+        Can&apos;t find it? Check spam or promotions, then resend above.
+      </p>
+
       <p className="text-center text-sm text-neutral-500">
         Finished verifying?{" "}
-        <Link href={ROUTES.LOGIN} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+        <Link href={ROUTES.LOGIN} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
           Sign in
         </Link>
       </p>

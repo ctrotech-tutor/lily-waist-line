@@ -98,7 +98,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
       </FormField>
 
       <div className="flex justify-end pt-1">
-        <Button type="submit" disabled={isSubmitting || !isDirty}>
+        <Button type="submit" size="lg" disabled={isSubmitting || !isDirty}>
           {isSubmitting && <Loader2 className="animate-spin" aria-hidden />}
           {isSubmitting ? "Saving…" : "Save changes"}
         </Button>

@@ -37,8 +37,8 @@ stars, thin dividers) so it stays precious.
   detail shots, rosewood selected pills, sheen fit panel), shop and
   collection listings (image cards, split collection hero), cart, checkout
   heading and summary polish, confirmation gold-kissed success moment.
-- Supporting pages shipped in Phase 2 below. Next: account and auth,
-  then the admin console pass.
+- Supporting and account pages shipped in Phases 2 and 3 below. Next:
+  the admin console pass.
 
 ## Phase 2: storefront supporting pages (done)
 
@@ -62,11 +62,28 @@ stars, thin dividers) so it stays precious.
 - Fresh imagery: fit-finder.jpg, size-guide.jpg, journal-hero.jpg,
   about-atelier.jpg (all flat lay garment photography, QA checked).
 
-## Phase 3: account and auth
+## Phase 3: account and auth (done)
 
-Account dashboard, orders list/detail (timeline, proof upload, photo
-upload), addresses, loyalty page, login/signup/forgot/reset/verify flows
-(with fresh auth imagery replacing the old placeholder).
+- Account shell: sticky frosted header, identity card with avatar and
+  verified badge, and a proper sidebar navigation with icons and active
+  route highlighting (new account-nav component).
+- Profile, addresses, loyalty, and orders pages share the eyebrow and
+  serif heading system; cards gain circled section icons and softer
+  shadows. Address cards, loyalty stats and referral panel, and avatar
+  uploader restyled.
+- Order detail: serif order number, pill back link, circled card icons,
+  payment proof deadline surfaced in the upload card, redesigned proof
+  dropzone and photo upload inputs, status badges with ring contrast,
+  and a timeline with per-step icons (placed, payment, shipped,
+  delivered) and a gentle pulse on the current step.
+- Auth: split screen rebuilt on a fresh generated welcome image
+  (auth-welcome.jpg) replacing the old dark placeholder, frosted gold
+  logo pill, brand perks row, and a porcelain form panel with soft
+  blush and gold glows. All form headings, links, dividers, field
+  labels, hints, errors, and alerts brought into the system. Verify
+  email gains a numbered steps card.
+- Logic guardrail held: every server action, schema, redirect, cookie,
+  and tracking call is unchanged.
 
 ## Phase 4: admin console (designed as its own product)
 
