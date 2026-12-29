@@ -12,14 +12,54 @@ datasource db {
 }
 
 // ── Enums ───────────────────────────────────────────────────
-enum Role { CUSTOMER ADMIN }
-enum ProductStatus { DRAFT ACTIVE ARCHIVED }
-enum PaymentMethod { CASH_APP PAYPAL }
-enum PaymentStatus { PENDING PAID REJECTED }
-enum FulfillmentStatus { PENDING PROCESSING SHIPPED DELIVERED CANCELLED }
-enum PaymentProofStatus { PENDING VERIFIED REJECTED }
-enum ReservationStatus { ACTIVE EXPIRED COMMITTED RELEASED }
-enum CouponType { PERCENT FIXED FREE_SHIP }
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum PaymentMethod {
+  CASH_APP
+  PAYPAL
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REJECTED
+}
+
+enum FulfillmentStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentProofStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum ReservationStatus {
+  ACTIVE
+  EXPIRED
+  COMMITTED
+  RELEASED
+}
+
+enum CouponType {
+  PERCENT
+  FIXED
+  FREE_SHIP
+}
 
 // ── Core user / profile ────────────────────────────────────
 model User {
