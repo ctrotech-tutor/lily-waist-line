@@ -35,9 +35,13 @@ and (
 );
 
 insert into public."ProductImage" (id, "productId", url, "storagePath", "altText", "imageType", "isDefault", "sortOrder", "createdAt", "updatedAt")
-select gen_random_uuid()::text, p.id, img.url, img.url, p.name, 'gallery', img.sort_order = 0, img.sort_order, now(), now()
+select gen_random_uuid()::text, p.id, img.url, img.url, p.name, 'gallery', true, 0, now(), now()
 from public."Product" p
-cross join (values ('/img-p-1.png',0),('/img-p-2.png',1),('/img-1.png',2),('/img-p-3.png',3)) as img(url, sort_order)
+join (values
+  ('sculpting-classic-waist-trainer', '/images/brand/product-sculpt.jpg'),
+  ('everyday-comfort-waist-trainer', '/images/brand/product-everyday.jpg'),
+  ('postpartum-recovery-trainer', '/images/brand/product-postpartum.jpg')
+) as img(slug, url) on img.slug = p.slug
 where not exists (select 1 from public."ProductImage" pi where pi."productId" = p.id);
 
 -- Demo payment recipients + welcome coupon (dev/preview only).

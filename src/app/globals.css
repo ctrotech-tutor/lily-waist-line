@@ -1,29 +1,108 @@
 @import "tailwindcss";
 
+/*
+ * Lily Waist Line design system (Tier 6)
+ * Soft feminine luxury: warm porcelain surfaces, deep rosewood brand color,
+ * warm espresso ink, elegant serif display type paired with a soft sans.
+ *
+ * The rose and neutral scales are intentionally redefined here so every
+ * existing rose-*/neutral-* utility across the storefront and admin joins
+ * the brand palette without per-page rewrites.
+ */
+@theme {
+  /* Rosewood brand scale */
+  --color-rose-50: #fcf4f2;
+  --color-rose-100: #f8e6e1;
+  --color-rose-200: #f0cbc2;
+  --color-rose-300: #e2a294;
+  --color-rose-400: #cd7663;
+  --color-rose-500: #b25444;
+  --color-rose-600: #9c443a;
+  --color-rose-700: #86363f;
+  --color-rose-800: #6e2b35;
+  --color-rose-900: #551f29;
+  --color-rose-950: #3b141d;
+
+  /* Warm espresso neutrals */
+  --color-neutral-50: #fbf8f4;
+  --color-neutral-100: #f5efe7;
+  --color-neutral-200: #eae0d3;
+  --color-neutral-300: #d9c9b4;
+  --color-neutral-400: #b49f88;
+  --color-neutral-500: #937d66;
+  --color-neutral-600: #76634f;
+  --color-neutral-700: #5b4b3c;
+  --color-neutral-800: #42352b;
+  --color-neutral-900: #2e231b;
+  --color-neutral-950: #201711;
+
+  /* Brand surfaces and accents */
+  --color-porcelain: #fbf7f1;
+  --color-cream: #f6efe6;
+  --color-blush: #f1dfd3;
+  --color-gold: #b08a5a;
+  --color-gold-soft: #d9be96;
+
+  /* Typography: elegant display serif + soft geometric sans */
+  --font-serif: var(--font-display-loaded), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans-loaded), "Manrope", ui-sans-system, system-ui, sans-serif;
+  --font-display: var(--font-display-loaded), "Cormorant Garamond", Georgia, serif;
+
+  /* Soft luxury shadows tinted toward the brand ink */
+  --shadow-soft: 0 10px 40px -12px rgb(59 20 29 / 0.18);
+  --shadow-lift: 0 24px 60px -16px rgb(59 20 29 / 0.28);
+  --shadow-card: 0 2px 20px -6px rgb(59 20 29 / 0.12);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --primary: #111827;
-  --border: #e4e4e7;
-  --radius: 0.75rem;
+  --background: #fbf7f1;
+  --foreground: #2e231b;
+  --muted: #f5efe7;
+  --muted-foreground: #76634f;
+  --primary: #86363f;
+  --border: #eae0d3;
+  --radius: 1rem;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --primary: #fafafa;
-  --border: #27272a;
+  --background: #201711;
+  --foreground: #faf6f0;
+  --muted: #2e231b;
+  --muted-foreground: #b49f88;
+  --primary: #f0cbc2;
+  --border: #42352b;
 }
 
 * {
   border-color: var(--border);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-rose-700);
+  color: #fff7f2;
+}
+
+/* Refined diagonal sheen used on brand panels */
+.brand-sheen {
+  background-image:
+    linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 42%),
+    radial-gradient(120% 90% at 85% 0%, rgb(226 162 148 / 0.35), rgb(226 162 148 / 0) 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

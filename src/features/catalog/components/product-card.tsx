@@ -30,8 +30,8 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
   const hasPriceRange = product.maxPrice > product.minPrice;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md">
-      <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
+    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+      <div className="relative aspect-[4/5] overflow-hidden bg-blush">
         <Link href={href} aria-label={product.name} className="block size-full">
           {product.defaultImageUrl ? (
             <Image
@@ -39,7 +39,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
               alt={product.images[0]?.altText ?? product.name}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
             <span className="flex size-full items-center justify-center text-neutral-300">
@@ -50,7 +50,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
 
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {discount && (
-            <span className="rounded-full bg-rose-700 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
+            <span className="rounded-full bg-rose-700 px-2.5 py-1 text-xs font-bold text-rose-50 shadow-soft">
               Save {discount}%
             </span>
           )}
@@ -68,8 +68,8 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
         />
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-4">
-        <Link href={href} className="font-medium leading-snug text-neutral-950 hover:text-rose-800">
+      <div className="flex flex-1 flex-col gap-1.5 p-5">
+        <Link href={href} className="font-serif text-xl font-semibold leading-snug text-neutral-950 transition-colors hover:text-rose-800">
           <span className="line-clamp-2">{product.name}</span>
         </Link>
         {product.shortDescription && (
@@ -93,7 +93,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
         )}
 
         <div className="mt-auto flex items-baseline gap-2 pt-1">
-          <span className="text-base font-semibold text-neutral-950">
+          <span className="text-lg font-bold text-neutral-950">
             {hasPriceRange && <span className="mr-1 text-xs font-normal text-neutral-400">from</span>}
             {formatPrice(product.minPrice, product.currency)}
             {hasPriceRange && (

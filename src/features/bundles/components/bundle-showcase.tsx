@@ -16,15 +16,15 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
   const discountedTotal = setTotal * (1 - bundle.discountPercent / 100);
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-rose-100 bg-white shadow-sm">
-      <div className="flex items-center justify-between gap-3 border-b border-rose-100 bg-rose-50/70 px-6 py-4">
+    <article className="brand-sheen overflow-hidden rounded-[2rem] border border-rose-200/70 bg-white shadow-card transition-shadow hover:shadow-lift">
+      <div className="flex items-center justify-between gap-3 border-b border-rose-100 bg-gradient-to-r from-rose-50 to-cream px-6 py-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-700">
             Complete the set
           </p>
-          <h3 className="mt-1 font-serif text-2xl text-neutral-950">{bundle.name}</h3>
+          <h3 className="mt-1 font-serif text-3xl font-medium text-neutral-950">{bundle.name}</h3>
         </div>
-        <span className="rounded-full bg-neutral-950 px-3 py-1.5 text-sm font-semibold text-white">
+        <span className="rounded-full bg-neutral-950 px-3.5 py-1.5 text-sm font-bold text-rose-50 shadow-soft">
           Save {bundle.discountPercent}%
         </span>
       </div>
@@ -37,7 +37,7 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
               href={ROUTE_BUILDERS.product(product.id, product.slug)}
               className="group min-w-0"
             >
-              <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100">
+              <span className="relative block aspect-[4/5] overflow-hidden rounded-3xl bg-blush">
                 {product.imageUrl ? (
                   <Image
                     src={product.imageUrl}
@@ -97,13 +97,13 @@ export function BundleShowcase({ bundles }: { bundles: BundleSummary[] }) {
   if (bundles.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-16">
+    <section className="mx-auto max-w-7xl px-5 py-20">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
             <Sparkles className="size-4" aria-hidden /> Bundle and save
           </p>
-          <h2 className="font-serif text-3xl tracking-tight text-neutral-950">Complete the set</h2>
+          <h2 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">Complete the <em className="italic text-rose-700">set</em></h2>
           <p className="max-w-xl text-sm text-neutral-500">
             One for gentle days, one for training, and one for maximum sculpt. The discount applies
             automatically when every style in the set is in your cart.

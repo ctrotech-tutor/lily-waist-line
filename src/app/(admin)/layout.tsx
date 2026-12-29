@@ -23,7 +23,7 @@ export default async function AdminLayout({
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
           <Link href={ROUTES.ADMIN} aria-label="Lily Waist Line admin dashboard" className="flex items-center gap-3">
             <Image
-              src="/logo.png"
+              src="/logo-gold.png"
               alt="Lily Waist Line"
               width={160}
               height={54}

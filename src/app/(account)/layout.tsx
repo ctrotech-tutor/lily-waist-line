@@ -30,7 +30,7 @@ export default async function AccountLayout({
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">
             <Image
-              src="/logo.png"
+              src="/logo-gold.png"
               alt="Lily Waist Line"
               width={160}
               height={54}
