@@ -99,13 +99,13 @@ function mapProduct(row: Row, includeDescription = false): ProductSummary {
 const PRODUCT_INCLUDE = {
   variants: {
     where: { deletedAt: null },
-    orderBy: [{ position: "asc" }, { createdAt: "asc" }],
+    orderBy: [{ position: "asc" as const }, { createdAt: "asc" as const }],
   },
   images: {
     where: { deletedAt: null },
-    orderBy: [{ isDefault: "desc" }, { sortOrder: "asc" }],
+    orderBy: [{ isDefault: "desc" as const }, { sortOrder: "asc" as const }],
   },
-} as const;
+};
 
 function buildProductWhere(filters: CatalogFilters): Row {
   const where: Row = { status: "ACTIVE", deletedAt: null };

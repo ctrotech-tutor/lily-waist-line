@@ -13,6 +13,11 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Dummy DB URLs so `prisma.config.ts` (env("DIRECT_URL")) loads during
+    # the postinstall `prisma generate` in `npm ci` — CI never connects.
+    env:
+      DATABASE_URL: postgresql://user:password@localhost:5432/lily_ci
+      DIRECT_URL: postgresql://user:password@localhost:5432/lily_ci
     steps:
       - name: Checkout
         uses: actions/checkout@v4
