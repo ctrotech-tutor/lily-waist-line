@@ -1,0 +1,277 @@
+"use client";
+
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, Ruler, Sparkles } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/lib/config/routes";
+import { cn } from "@/lib/utils";
+
+type Goal = "postpartum" | "everyday" | "sculpt";
+type Experience = "new" | "experienced";
+
+interface Option {
+  value: string;
+  title: string;
+  detail: string;
+}
+
+const GOAL_OPTIONS: Option[] = [
+  {
+    value: "postpartum",
+    title: "After baby recovery",
+    detail: "Gentle support while your body heals and settles.",
+  },
+  {
+    value: "everyday",
+    title: "Everyday shaping",
+    detail: "Comfortable smoothing for work, errands, and long days.",
+  },
+  {
+    value: "sculpt",
+    title: "Maximum sculpt",
+    detail: "Our firmest hold and the most visible waist smoothing.",
+  },
+];
+
+const EXPERIENCE_OPTIONS: Option[] = [
+  {
+    value: "new",
+    title: "Brand new to waist trainers",
+    detail: "Start gentle. We will cap the firmness until you know the feel.",
+  },
+  {
+    value: "experienced",
+    title: "I have worn shapewear before",
+    detail: "You know the feel. Pick exactly how firm you like it.",
+  },
+];
+
+const FEEL_OPTIONS: Option[] = [
+  {
+    value: "light",
+    title: "Light and gentle",
+    detail: "Light structure more than a squeeze. Easiest all-day wear.",
+  },
+  {
+    value: "medium",
+    title: "Firm and supportive",
+    detail: "Noticeable hold and smoothing. The all-rounder most people love.",
+  },
+  {
+    value: "high",
+    title: "Snug and sculpted",
+    detail: "The firmest level, with the strongest sculpt from the first wear.",
+  },
+];
+
+const SIZE_OPTIONS = ["S", "M", "L", "XL"];
+const TOTAL_STEPS = 4;
+
+function OptionCard({
+  option,
+  selected,
+  onSelect,
+}: {
+  option: Option;
+  selected: boolean;
+  onSelect: (value: string) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(option.value)}
+      aria-pressed={selected}
+      className={cn(
+        "w-full rounded-2xl border px-5 py-4 text-left transition-colors",
+        selected
+          ? "border-rose-700 bg-rose-50"
+          : "border-neutral-200 bg-white hover:border-neutral-300",
+      )}
+    >
+      <span className="block font-semibold text-neutral-950">{option.title}</span>
+      <span className="mt-0.5 block text-sm leading-relaxed text-neutral-600">{option.detail}</span>
+    </button>
+  );
+}
+
+const STEP_TITLES = [
+  "What is your main goal?",
+  "Have you worn a waist trainer before?",
+  "How firm do you want it to feel?",
+  "Your size (optional but best)",
+] as const;
+
+/** 30-second fit finder: four short steps, then a personalized result page. */
+export function FitQuiz() {
+  const router = useRouter();
+  const [step, setStep] = React.useState(0);
+  const [goal, setGoal] = React.useState<Goal | null>(null);
+  const [experience, setExperience] = React.useState<Experience | null>(null);
+  const [feel, setFeel] = React.useState<string | null>(null);
+  const [waist, setWaist] = React.useState("");
+  const [usualSize, setUsualSize] = React.useState<string | null>(null);
+  const [waistError, setWaistError] = React.useState<string | null>(null);
+
+  const canContinue =
+    step === 0 ? goal !== null : step === 1 ? experience !== null : step === 2 ? feel !== null : true;
+
+  const handleContinue = () => {
+    if (step < TOTAL_STEPS - 1) {
+      setStep(step + 1);
+      return;
+    }
+    const params = new URLSearchParams();
+    if (goal) params.set("goal", goal);
+    if (experience) params.set("exp", experience);
+    if (feel) params.set("feel", feel);
+    const waistValue = Number(waist);
+    if (waist.trim() && Number.isFinite(waistValue) && waistValue >= 18 && waistValue <= 60) {
+      params.set("waist", String(waistValue));
+    } else if (usualSize) {
+      params.set("size", usualSize);
+    }
+    router.push(`${ROUTES.FIT_FINDER}?${params.toString()}`);
+  };
+
+  const handleWaistChange = (value: string) => {
+    setWaist(value);
+    if (!value.trim()) {
+      setWaistError(null);
+      return;
+    }
+    const parsed = Number(value);
+    setWaistError(
+      Number.isFinite(parsed) && parsed >= 18 && parsed <= 60
+        ? null
+        : "Enter a waist between 18 and 60 inches, or leave this blank and pick your usual size.",
+    );
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-2xl">
+      <div className="mb-6">
+        <div className="flex items-center justify-between text-xs font-medium text-neutral-500">
+          <span>
+            Step {step + 1} of {TOTAL_STEPS}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Sparkles className="size-3.5 text-rose-700" aria-hidden />
+            About 30 seconds
+          </span>
+        </div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-200">
+          <div
+            className="h-full rounded-full bg-rose-700 transition-all duration-300"
+            style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }}
+          />
+        </div>
+      </div>
+
+      <h2 className="font-serif text-2xl text-neutral-950">{STEP_TITLES[step]}</h2>
+
+      <div className="mt-5 space-y-3">
+        {step === 0 &&
+          GOAL_OPTIONS.map((option) => (
+            <OptionCard
+              key={option.value}
+              option={option}
+              selected={goal === option.value}
+              onSelect={(value) => setGoal(value as Goal)}
+            />
+          ))}
+
+        {step === 1 &&
+          EXPERIENCE_OPTIONS.map((option) => (
+            <OptionCard
+              key={option.value}
+              option={option}
+              selected={experience === option.value}
+              onSelect={(value) => setExperience(value as Experience)}
+            />
+          ))}
+
+        {step === 2 &&
+          FEEL_OPTIONS.map((option) => (
+            <OptionCard
+              key={option.value}
+              option={option}
+              selected={feel === option.value}
+              onSelect={setFeel}
+            />
+          ))}
+
+        {step === 3 && (
+          <div className="space-y-5 rounded-2xl border border-neutral-200 bg-white px-5 py-5">
+            <div>
+              <label htmlFor="fit-waist" className="flex items-center gap-2 text-sm font-semibold text-neutral-950">
+                <Ruler className="size-4 text-rose-700" aria-hidden />
+                Waist measurement in inches
+              </label>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+                Natural waist, narrowest point just above your belly button, tape snug but not
+                tight. Not sure? Skip this and pick your usual size below instead.
+              </p>
+              <input
+                id="fit-waist"
+                type="number"
+                inputMode="decimal"
+                min={18}
+                max={60}
+                step="0.5"
+                value={waist}
+                onChange={(event) => handleWaistChange(event.target.value)}
+                placeholder="e.g. 30"
+                className="mt-3 w-full max-w-40 rounded-lg border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-rose-700 focus:ring-2 focus:ring-rose-100"
+              />
+              {waistError && <p className="mt-2 text-sm text-rose-700">{waistError}</p>}
+            </div>
+
+            <div>
+              <p className="text-sm font-semibold text-neutral-950">Or your usual clothing size</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {SIZE_OPTIONS.map((size) => (
+                  <button
+                    key={size}
+                    type="button"
+                    aria-pressed={usualSize === size}
+                    onClick={() => setUsualSize(usualSize === size ? null : size)}
+                    className={cn(
+                      "min-w-12 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors",
+                      usualSize === size
+                        ? "border-rose-700 bg-rose-700 text-white"
+                        : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-400",
+                    )}
+                  >
+                    {size}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-6 flex items-center justify-between">
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={() => setStep(Math.max(0, step - 1))}
+          disabled={step === 0}
+        >
+          <ArrowLeft aria-hidden /> Back
+        </Button>
+        <Button
+          type="button"
+          onClick={handleContinue}
+          disabled={!canContinue || Boolean(waistError)}
+          size="lg"
+        >
+          {step === TOTAL_STEPS - 1 ? "Show my match" : "Continue"}
+          <ArrowRight aria-hidden />
+        </Button>
+      </div>
+    </div>
+  );
+}

@@ -31,6 +31,7 @@ export const RATE_LIMIT_CONFIGS = {
   fileUpload: { maxAttempts: 10, windowMs: 60 * 60 * 1000, blockDurationMs: 30 * 60 * 1000 },
   passwordReset: { maxAttempts: 3, windowMs: 60 * 60 * 1000, blockDurationMs: 60 * 60 * 1000 },
   emailResend: { maxAttempts: 3, windowMs: 60 * 60 * 1000, blockDurationMs: 60 * 60 * 1000 },
+  stockNotify: { maxAttempts: 5, windowMs: 60 * 60 * 1000, blockDurationMs: 60 * 60 * 1000 },
 } as const satisfies Record<string, RateLimitConfig>;
 
 export type RateLimitAction = keyof typeof RATE_LIMIT_CONFIGS;
@@ -162,3 +163,4 @@ export const checkUploadRateLimit = (userId: string) => checkRateLimit(userId, "
 export const checkPasswordResetRateLimit = (email: string) =>
   checkRateLimit(email, "passwordReset");
 export const checkEmailResendRateLimit = (email: string) => checkRateLimit(email, "emailResend");
+export const checkStockNotifyRateLimit = (email: string) => checkRateLimit(email, "stockNotify");

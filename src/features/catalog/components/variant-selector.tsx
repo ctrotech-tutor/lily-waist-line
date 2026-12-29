@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Loader2, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 
@@ -10,6 +10,7 @@ import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
 import { addToCartAction } from "@/features/cart/actions";
+import { StockNotifyForm } from "@/features/stock-notifications/components/stock-notify-form";
 
 import { formatPrice, getDiscountPercent } from "../pricing";
 import type { ProductDetail } from "../types";
@@ -41,10 +42,28 @@ function uniqueInOrder(values: Array<string | null>): string[] {
 export function VariantSelector({ product, isWishlisted = false }: VariantSelectorProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const variants = product.variants;
 
+  // Fit-finder deep links (?size=M&compression=HIGH) pre-pick the match.
+  const requestedSize = searchParams?.get("size")?.trim().toUpperCase() ?? null;
+  const requestedCompression =
+    searchParams?.get("compression")?.trim().toUpperCase() ?? null;
+  const matchesRequest = (v: (typeof variants)[number]) =>
+    (!requestedSize || v.size.toUpperCase() === requestedSize) &&
+    (!requestedCompression || v.compressionLevel.toUpperCase() === requestedCompression);
+  const requestedVariant =
+    requestedSize || requestedCompression
+      ? (variants.find((v) => matchesRequest(v) && v.stockQuantity > 0) ??
+        variants.find(matchesRequest) ??
+        null)
+      : null;
+
   const defaultVariant =
-    variants.find((v) => v.stockQuantity > 0) ?? variants[0] ?? null;
+    requestedVariant ??
+    variants.find((v) => v.stockQuantity > 0) ??
+    variants[0] ??
+    null;
 
   const [size, setSize] = React.useState<string | null>(defaultVariant?.size ?? null);
   const [compression, setCompression] = React.useState<string | null>(
@@ -295,6 +314,15 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
           <p className="text-sm text-neutral-500">Select a combination to see availability.</p>
         )}
         {selectedVariant && <p className="text-xs text-neutral-400">SKU {selectedVariant.sku}</p>}
+        {selectedVariant && stock <= 0 && (
+          <StockNotifyForm
+            productId={product.id}
+            variantId={selectedVariant.id}
+            variantLabel={`${selectedVariant.size} · ${selectedVariant.compressionLevel}${
+              selectedVariant.color ? ` · ${selectedVariant.color}` : ""
+            }`}
+          />
+        )}
       </div>
 
       {/* Quantity + actions */}

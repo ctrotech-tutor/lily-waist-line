@@ -18,6 +18,7 @@ describe('fresh Supabase project baseline safeguards (new schema)', () => {
       '0001_init.sql',
       '0002_security_storage_seed.sql',
       '0003_reviews_and_payment_reminders.sql',
+      '0004_stock_notifications_and_cart_reminders.sql',
     ])
     // 8 legacy Supabase migrations + 3 legacy baseline generations.
     assert.equal(
@@ -82,6 +83,15 @@ describe('fresh Supabase project baseline safeguards (new schema)', () => {
     assert.match(reviewsMigration, /paymentReminderFinalAt/)
     assert.match(reviewsMigration, /Review_userId_productId_key/)
     assert.doesNotMatch(reviewsMigration, /\bDROP\s+(?:TABLE|SCHEMA)\b|\bTRUNCATE\b/i)
+  })
+
+  it('adds stock notification signups and the cart reminder timestamp', () => {
+    const stockMigration = fs.readFileSync(path.join(migrationDir, migrationFiles[3]), 'utf8')
+    assert.match(stockMigration, /CREATE TABLE IF NOT EXISTS "StockNotification"/)
+    assert.match(stockMigration, /StockNotification_email_variant_key/)
+    assert.match(stockMigration, /StockNotification_email_product_key/)
+    assert.match(stockMigration, /lastCartReminderAt/)
+    assert.doesNotMatch(stockMigration, /\bDROP\s+(?:TABLE|SCHEMA)\b|\bTRUNCATE\b/i)
   })
 
   it('seeds both payment methods idempotently and keeps Prisma mutation commands fail-closed', () => {

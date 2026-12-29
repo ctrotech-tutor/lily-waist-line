@@ -6,6 +6,9 @@ import { ChevronRight } from "lucide-react";
 import { ProductGallery } from "@/features/catalog/components/product-gallery";
 import { FitPanel, ProductTrustRow } from "@/features/catalog/components/fit-panel";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
+import { RecentlyViewedRail } from "@/features/catalog/components/recently-viewed-rail";
+import { RecordRecentlyViewed } from "@/features/catalog/components/record-recently-viewed";
+import { formatPrice } from "@/features/catalog/pricing";
 import { VariantSelector } from "@/features/catalog/components/variant-selector";
 import {
   getCatalogProducts,
@@ -108,6 +111,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
 
           <VariantSelector product={product} isWishlisted={isWishlisted} />
+          <RecordRecentlyViewed
+            entry={{
+              id: product.id,
+              name: product.name,
+              slug: product.slug,
+              imageUrl: product.defaultImageUrl,
+              priceLabel: formatPrice(product.minPrice, product.currency),
+            }}
+          />
 
           <FitPanel />
           <ProductTrustRow />
@@ -169,6 +181,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <ProductGrid products={related} wishlistIds={wishlistIds} />
         </section>
       )}
+
+      <RecentlyViewedRail excludeId={product.id} bare />
     </div>
   );
 }

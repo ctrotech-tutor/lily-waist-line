@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 
 import prisma from "@/lib/db/prisma";
 import { getAppUrl } from "@/lib/config/site";
-import { ROUTES } from "@/lib/config/routes";
+import { GOAL_COLLECTIONS } from "@/features/catalog/collections";
+import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ROUTES.RETURNS,
     ROUTES.SIZE_GUIDE,
     ROUTES.FAQ,
+    ROUTES.COLLECTIONS,
+    ROUTES.FIT_FINDER,
+    ...GOAL_COLLECTIONS.map((collection) => ROUTE_BUILDERS.collection(collection.slug)),
     ROUTES.PRIVACY,
     ROUTES.TERMS,
   ];

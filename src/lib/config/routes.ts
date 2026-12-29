@@ -21,6 +21,8 @@ export const ROUTES = {
   RETURNS: "/returns",
   SIZE_GUIDE: "/size-guide",
   FAQ: "/faq",
+  COLLECTIONS: "/collections",
+  FIT_FINDER: "/fit-finder",
   PRIVACY: "/privacy",
   TERMS: "/terms",
   LOGIN: "/login",
@@ -36,6 +38,7 @@ export const ROUTES = {
   ADMIN_SETTINGS: "/admin/settings",
   ADMIN_AUDIT_LOGS: "/admin/audit-logs",
   ADMIN_REVIEWS: "/admin/reviews",
+  ADMIN_ANALYTICS: "/admin/analytics",
   ACCESS_DENIED: "/access-denied",
   API_WEBHOOKS: "/api/webhooks",
 } as const;
@@ -44,6 +47,7 @@ export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 
 export const ROUTE_BUILDERS = {
   product: (id: string, slug: string) => `/product/${id}/${slug}`,
+  collection: (slug: string) => `/collections/${slug}`,
   adminOrder: (orderId: string) => `/admin/orders/${orderId}`,
   adminCustomer: (customerId: string) => `/admin/customers/${customerId}`,
   orderConfirmation: (orderId: string) => `/order/confirmation/${orderId}`,
@@ -70,6 +74,8 @@ export const ROUTE_ACCESS = {
     ROUTES.RETURNS,
     ROUTES.SIZE_GUIDE,
     ROUTES.FAQ,
+    ROUTES.COLLECTIONS,
+    ROUTES.FIT_FINDER,
     ROUTES.PRIVACY,
     ROUTES.TERMS,
     ROUTES.VERIFY_EMAIL,
