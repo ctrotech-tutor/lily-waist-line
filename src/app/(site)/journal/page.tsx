@@ -31,7 +31,7 @@ export default async function JournalPage() {
       <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-4">
           <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
-            <span aria-hidden className="h-px w-8 bg-gold" />
+
             Journal
           </p>
           <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">

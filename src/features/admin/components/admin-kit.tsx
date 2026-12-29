@@ -29,7 +29,7 @@ export function AdminPageHeader({ eyebrow, title, description, actions }: AdminP
       <div className="space-y-2.5">
         {eyebrow && (
           <p className="flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-rose-700">
-            <span aria-hidden className="h-px w-7 bg-gold" />
+
             {eyebrow}
           </p>
         )}
