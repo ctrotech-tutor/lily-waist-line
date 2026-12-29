@@ -7,7 +7,7 @@ import { ResetPasswordForm } from "@/features/auth/components/reset-password-for
 import { getCurrentUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Choose a new password — Lily Waist Line" };
+export const metadata: Metadata = { title: "Choose a new password" };
 
 // Session-aware (recovery session check) — render per-request.
 export const dynamic = "force-dynamic";

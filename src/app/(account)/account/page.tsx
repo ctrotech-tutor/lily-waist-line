@@ -6,7 +6,7 @@ import { ProfileForm } from "@/features/account/components/profile-form";
 import { FormAlert } from "@/features/auth/components/form-field";
 import { requireUser } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Profile — Lily Waist Line" };
+export const metadata: Metadata = { title: "Profile" };
 
 export default async function AccountProfilePage() {
   const user = await requireUser();

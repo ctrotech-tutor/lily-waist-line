@@ -7,7 +7,7 @@ import { ResendVerificationForm } from "@/features/auth/components/resend-verifi
 import { getCurrentUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Verify your email — Lily Waist Line" };
+export const metadata: Metadata = { title: "Verify your email" };
 
 // Session-aware (verified users bounce to /account) — render per-request.
 export const dynamic = "force-dynamic";

@@ -7,7 +7,7 @@ import { getUserOrders } from "@/features/orders/queries";
 import { requireUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "My orders — Lily Waist Line" };
+export const metadata: Metadata = { title: "My orders" };
 export const dynamic = "force-dynamic";
 
 export default async function OrdersPage() {

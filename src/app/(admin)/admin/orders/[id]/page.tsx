@@ -22,7 +22,7 @@ import { getNextFulfillmentStatuses, type FulfillmentStatus } from "@/features/o
 import { getOrderPaymentProofs } from "@/features/payments/queries";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Admin order — Lily Waist Line" };
+export const metadata: Metadata = { title: "Admin order" };
 export const dynamic = "force-dynamic";
 
 interface AdminOrderDetailPageProps {

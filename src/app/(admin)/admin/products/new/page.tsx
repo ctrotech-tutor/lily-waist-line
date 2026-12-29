@@ -6,7 +6,7 @@ import { ProductForm } from "@/features/admin/components/product-form";
 import { requireAdminPage } from "@/features/admin/guards";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "New product — Lily Waist Line Admin" };
+export const metadata: Metadata = { title: "New product" };
 export const dynamic = "force-dynamic";
 
 export default async function NewProductPage() {

@@ -4,7 +4,7 @@ import { FLAT_SHIPPING_AMOUNT } from "@/features/checkout/totals";
 import { formatPrice } from "@/features/catalog/pricing";
 
 export const metadata: Metadata = {
-  title: "Shipping — Lily Waist Line",
+  title: "Shipping",
   description: "Shipping rates, processing times, and tracking information for Lily Waist Line orders.",
 };
 

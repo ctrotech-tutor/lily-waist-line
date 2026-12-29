@@ -6,7 +6,7 @@ import { getCheckoutPageData } from "@/features/checkout/queries";
 import { requireVerifiedUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Checkout — Lily Waist Line" };
+export const metadata: Metadata = { title: "Checkout" };
 
 export const dynamic = "force-dynamic";
 

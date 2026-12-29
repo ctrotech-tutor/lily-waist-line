@@ -5,7 +5,7 @@ import { PaymentSettingsForm } from "@/features/admin/components/payment-setting
 import { requireAdminPage } from "@/features/admin/guards";
 import { getPaymentConfigurations } from "@/features/payments/queries";
 
-export const metadata: Metadata = { title: "Admin settings — Lily Waist Line" };
+export const metadata: Metadata = { title: "Admin settings" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {

@@ -16,7 +16,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
 export const metadata: Metadata = {
-  title: "Shop — Lily Waist Line",
+  title: "Shop",
   description: "Shop premium waist trainers crafted for the modern woman.",
 };
 

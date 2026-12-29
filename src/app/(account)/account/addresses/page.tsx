@@ -4,7 +4,7 @@ import { AddressManager } from "@/features/account/components/address-manager";
 import { getUserAddresses } from "@/features/account/queries";
 import { requireVerifiedUser } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Addresses — Lily Waist Line" };
+export const metadata: Metadata = { title: "Addresses" };
 
 export default async function AddressesPage() {
   const user = await requireVerifiedUser();

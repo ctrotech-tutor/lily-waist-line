@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Lily Waist Line",
+  title: "Privacy Policy",
   description: "How Lily Waist Line collects, uses, and protects your personal information.",
 };
 

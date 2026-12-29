@@ -8,7 +8,7 @@ import { requireAdminPage } from "@/features/admin/guards";
 import { getAdminProductById } from "@/features/admin/queries-products";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Edit product — Lily Waist Line Admin" };
+export const metadata: Metadata = { title: "Edit product" };
 export const dynamic = "force-dynamic";
 
 interface EditProductPageProps {
