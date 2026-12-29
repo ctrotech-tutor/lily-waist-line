@@ -1,0 +1,346 @@
+"use client";
+
+import * as React from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Loader2, ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/lib/config/routes";
+import { cn } from "@/lib/utils";
+
+import { addToCartAction } from "@/features/cart/actions";
+
+import { formatPrice, getDiscountPercent } from "../pricing";
+import type { ProductDetail } from "../types";
+import { WishlistButton } from "./wishlist-button";
+
+interface VariantSelectorProps {
+  product: ProductDetail;
+  isWishlisted?: boolean;
+}
+
+function uniqueInOrder(values: Array<string | null>): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const value of values) {
+    if (value && !seen.has(value)) {
+      seen.add(value);
+      result.push(value);
+    }
+  }
+  return result;
+}
+
+/**
+ * Cascading size → compression → color selector. Changing a dimension
+ * re-picks the first valid combination for the remaining dimensions, so
+ * the selected variant (and its price/stock/SKU) is always coherent.
+ * Price/stock/cart reflect the matched variant live.
+ */
+export function VariantSelector({ product, isWishlisted = false }: VariantSelectorProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const variants = product.variants;
+
+  const defaultVariant =
+    variants.find((v) => v.stockQuantity > 0) ?? variants[0] ?? null;
+
+  const [size, setSize] = React.useState<string | null>(defaultVariant?.size ?? null);
+  const [compression, setCompression] = React.useState<string | null>(
+    defaultVariant?.compressionLevel ?? null,
+  );
+  const [color, setColor] = React.useState<string | null>(defaultVariant?.color ?? null);
+  const [quantity, setQuantity] = React.useState(1);
+  const [adding, setAdding] = React.useState(false);
+
+  const hasColors = variants.some((v) => v.color);
+
+  const sizes = uniqueInOrder(variants.map((v) => v.size));
+  const compressions = uniqueInOrder(variants.map((v) => v.compressionLevel));
+  const colors = uniqueInOrder(variants.map((v) => v.color));
+
+  const matches = (v: (typeof variants)[number], s: string | null, c: string | null, col: string | null) =>
+    (s === null || v.size === s) &&
+    (c === null || v.compressionLevel === c) &&
+    (col === null || v.color === col);
+
+  const availableCompressions = uniqueInOrder(
+    variants.filter((v) => matches(v, size, null, color)).map((v) => v.compressionLevel),
+  );
+  const availableColors = hasColors
+    ? uniqueInOrder(variants.filter((v) => matches(v, size, compression, null)).map((v) => v.color))
+    : [];
+
+  const selectedVariant =
+    variants.find((v) => matches(v, size, compression, color)) ?? null;
+
+  const pickSize = (nextSize: string) => {
+    setSize(nextSize);
+    const first = variants.find((v) => matches(v, nextSize, compression, color));
+    if (!first) {
+      const forSize = variants.find((v) => v.size === nextSize);
+      if (forSize) {
+        setCompression(forSize.compressionLevel);
+        setColor(forSize.color);
+      }
+    }
+    setQuantity(1);
+  };
+
+  const pickCompression = (nextCompression: string) => {
+    setCompression(nextCompression);
+    const first = variants.find((v) => matches(v, size, nextCompression, color));
+    if (!first) {
+      const forCombo = variants.find(
+        (v) => v.size === size && v.compressionLevel === nextCompression,
+      );
+      if (forCombo) setColor(forCombo.color);
+    }
+    setQuantity(1);
+  };
+
+  const pickColor = (nextColor: string) => {
+    setColor(nextColor);
+    setQuantity(1);
+  };
+
+  const basePrice = product.basePrice;
+  const effectivePrice = selectedVariant
+    ? (selectedVariant.price ?? basePrice)
+    : product.minPrice;
+  const discount = getDiscountPercent(effectivePrice, product.compareAtPrice);
+  const stock = selectedVariant?.stockQuantity ?? 0;
+  const lowThreshold = selectedVariant?.lowStockThreshold ?? 5;
+  const maxQuantity = Math.max(1, Math.min(99, stock));
+
+  const handleAddToCart = async () => {
+    if (!selectedVariant) {
+      toast.error("Please choose a size and compression level.");
+      return;
+    }
+    setAdding(true);
+    try {
+      const result = await addToCartAction({
+        variantId: selectedVariant.id,
+        quantity,
+      });
+      if (!result.success) {
+        if (result.code === "UNAUTHORIZED") {
+          router.push(
+            `${ROUTES.LOGIN}?redirectTo=${encodeURIComponent(pathname ?? ROUTES.SHOP)}`,
+          );
+        } else {
+          toast.error(result.error);
+        }
+        return;
+      }
+      toast.success(
+        result.data.capped
+          ? `Added to cart — quantity adjusted to available stock (${result.data.quantity}).`
+          : "Added to cart.",
+      );
+      router.refresh();
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  if (variants.length === 0) {
+    return (
+      <div className="space-y-4">
+        <p className="text-sm text-neutral-500">This product has no purchasable variants yet.</p>
+        <WishlistButton productId={product.id} initialWishlisted={isWishlisted} size="lg" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Price */}
+      <div className="flex flex-wrap items-baseline gap-2.5">
+        <span className="text-3xl font-semibold tracking-tight text-neutral-950">
+          {formatPrice(effectivePrice, product.currency)}
+        </span>
+        {product.compareAtPrice && product.compareAtPrice > effectivePrice && (
+          <span className="text-lg text-neutral-400 line-through">
+            {formatPrice(product.compareAtPrice, product.currency)}
+          </span>
+        )}
+        {discount && (
+          <span className="rounded-full bg-rose-700 px-2.5 py-1 text-xs font-semibold text-white">
+            Save {discount}%
+          </span>
+        )}
+      </div>
+
+      {/* Size */}
+      <div className="space-y-2">
+        <p className="text-sm font-medium text-neutral-900">
+          Size {size && <span className="font-normal text-neutral-500">— {size}</span>}
+        </p>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
+          {sizes.map((option) => (
+            <button
+              key={option}
+              type="button"
+              role="radio"
+              aria-checked={size === option}
+              onClick={() => pickSize(option)}
+              className={cn(
+                "min-w-12 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
+                size === option
+                  ? "border-neutral-900 bg-neutral-900 text-white"
+                  : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-500",
+              )}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Compression */}
+      <div className="space-y-2">
+        <p className="text-sm font-medium text-neutral-900">
+          Compression{" "}
+          {compression && <span className="font-normal text-neutral-500">— {compression}</span>}
+        </p>
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Compression level">
+          {compressions.map((option) => {
+            const disabled = !availableCompressions.includes(option);
+            return (
+              <button
+                key={option}
+                type="button"
+                role="radio"
+                aria-checked={compression === option}
+                disabled={disabled}
+                onClick={() => pickCompression(option)}
+                className={cn(
+                  "rounded-full border px-4 py-2.5 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:cursor-not-allowed disabled:opacity-35",
+                  compression === option
+                    ? "border-neutral-900 bg-neutral-900 text-white"
+                    : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-500",
+                )}
+              >
+                {option.toLowerCase()}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Color */}
+      {hasColors && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-neutral-900">
+            Color {color && <span className="font-normal text-neutral-500">— {color}</span>}
+          </p>
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
+            {colors.map((option) => {
+              const disabled = !availableColors.includes(option);
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  role="radio"
+                  aria-checked={color === option}
+                  disabled={disabled}
+                  onClick={() => pickColor(option)}
+                  className={cn(
+                    "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:cursor-not-allowed disabled:opacity-35",
+                    color === option
+                      ? "border-neutral-900 bg-neutral-900 text-white"
+                      : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-500",
+                  )}
+                >
+                  {option}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Stock + SKU */}
+      <div className="space-y-1">
+        {selectedVariant ? (
+          stock <= 0 ? (
+            <p className="text-sm font-medium text-rose-700">Out of stock for this combination</p>
+          ) : stock <= lowThreshold ? (
+            <p className="text-sm font-medium text-amber-700">
+              Only {stock} left in stock — order soon
+            </p>
+          ) : (
+            <p className="text-sm font-medium text-emerald-700">In stock, ready to ship</p>
+          )
+        ) : (
+          <p className="text-sm text-neutral-500">Select a combination to see availability.</p>
+        )}
+        {selectedVariant && <p className="text-xs text-neutral-400">SKU {selectedVariant.sku}</p>}
+      </div>
+
+      {/* Quantity + actions */}
+      <div className="flex flex-wrap items-stretch gap-3">
+        <div className="flex items-center rounded-full border border-neutral-300 bg-white">
+          <button
+            type="button"
+            aria-label="Decrease quantity"
+            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+            disabled={quantity <= 1}
+            className="flex h-12 w-11 items-center justify-center text-lg text-neutral-700 disabled:opacity-30"
+          >
+            −
+          </button>
+          <input
+            type="number"
+            min={1}
+            max={maxQuantity}
+            value={quantity}
+            aria-label="Quantity"
+            onChange={(e) => {
+              const value = Number(e.target.value);
+              if (Number.isFinite(value)) {
+                setQuantity(Math.max(1, Math.min(maxQuantity, Math.floor(value))));
+              }
+            }}
+            className="h-12 w-10 border-x border-neutral-200 text-center text-sm font-medium focus-visible:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          />
+          <button
+            type="button"
+            aria-label="Increase quantity"
+            onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
+            disabled={quantity >= maxQuantity}
+            className="flex h-12 w-11 items-center justify-center text-lg text-neutral-700 disabled:opacity-30"
+          >
+            +
+          </button>
+        </div>
+
+        <Button
+          type="button"
+          size="lg"
+          onClick={handleAddToCart}
+          disabled={!selectedVariant || stock <= 0 || adding}
+          className="flex-1 sm:flex-none sm:px-10"
+        >
+          {adding ? (
+            <Loader2 className="animate-spin" aria-hidden />
+          ) : (
+            <ShoppingBag aria-hidden />
+          )}
+          {adding ? "Adding…" : stock <= 0 ? "Out of stock" : "Add to cart"}
+        </Button>
+
+        <WishlistButton productId={product.id} initialWishlisted={isWishlisted} size="lg" />
+      </div>
+
+      <p className="text-xs text-neutral-400">
+        Free returns within 30 days. Cart quantities are capped at available stock.
+      </p>
+    </div>
+  );
+}
