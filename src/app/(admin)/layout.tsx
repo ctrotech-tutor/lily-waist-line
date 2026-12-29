@@ -46,7 +46,7 @@ export default async function AdminLayout({
 
       <div className="mx-auto max-w-7xl px-5 py-8 lg:py-10">
         <AdminNav />
-        <main className="min-w-0">{children}</main>
+        <main id="main-content" className="min-w-0">{children}</main>
       </div>
     </div>
   );

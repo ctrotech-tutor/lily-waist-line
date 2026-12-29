@@ -3,6 +3,7 @@ import Link from "next/link";
 import { RotateCcw, ShieldCheck, Truck } from "lucide-react";
 
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { buttonVariants } from "@/components/ui/button";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getFeaturedProducts, getWishlistProductIds } from "@/features/catalog/queries";
@@ -44,7 +45,7 @@ export default async function HomePage() {
     <div className="min-h-screen bg-white">
       <SiteHeader />
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
         <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
           <div className="space-y-6">
@@ -126,9 +127,7 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <footer className="border-t border-neutral-200 bg-neutral-950 py-10 text-center text-sm text-neutral-400">
-        <p>© {new Date().getFullYear()} Lily Waist Line. All rights reserved.</p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

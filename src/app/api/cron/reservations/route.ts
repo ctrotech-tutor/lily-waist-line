@@ -7,11 +7,13 @@ import {
 import { serverEnv } from "@/lib/env/server";
 
 /**
- * Reservation expiry sweep (cron). Point Vercel Cron (or any scheduler) at
+ * Expiry sweeps (cron). Point Vercel Cron (or any scheduler) at
  * GET /api/cron/reservations every few minutes with:
  *   Authorization: Bearer <CRON_SECRET>
- * Expired ACTIVE checkout holds become EXPIRED so their units return to
- * the available pool. Holds never moved stock, so no restock is needed.
+ * 1. Expired ACTIVE checkout holds become EXPIRED so their units return
+ *    to the available pool (holds never moved stock; no restock needed).
+ * 2. Unpaid orders past the 24h payment-proof window (with no proof
+ *    awaiting review) are cancelled and their stock restocked.
  */
 export const dynamic = "force-dynamic";
 
@@ -31,8 +33,9 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const expired = await sweepExpiredReservations();
-    return NextResponse.json({ ok: true, expired });
+    const expiredHolds = await sweepExpiredReservations();
+    const expiredOrders = await expireUnpaidOrders();
+    return NextResponse.json({ ok: true, expiredHolds, expiredOrders });
   } catch (error) {
     console.error("[cron:reservations] sweep failed:", error);
     return NextResponse.json({ error: "Sweep failed" }, { status: 500 });

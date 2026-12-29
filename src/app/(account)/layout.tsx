@@ -65,7 +65,7 @@ export default async function AccountLayout({
             </nav>
           </aside>
 
-          <main className="min-w-0">{children}</main>
+          <main id="main-content" className="min-w-0">{children}</main>
         </div>
       </div>
     </div>

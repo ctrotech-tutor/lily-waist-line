@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ImagePlus, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -377,8 +378,13 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
               return (
                 <div key={size} className="flex items-center gap-3 rounded-xl bg-neutral-50 px-3 py-2">
                   {(upload || existing) && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={upload?.url ?? existing?.url} alt="" className="size-10 rounded-lg object-cover" />
+                    <Image
+                      src={upload?.url ?? existing?.url ?? ""}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="size-10 rounded-lg object-cover"
+                    />
                   )}
                   <span className="min-w-0 flex-1 text-sm text-neutral-600">
                     Size {size}
@@ -438,10 +444,11 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
             <Label>Main image</Label>
             <div className="flex items-center gap-3">
               {(mainImage || (existingMain && !removedMain)) && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={mainImage?.url ?? existingMain?.url}
+                <Image
+                  src={mainImage?.url ?? existingMain?.url ?? ""}
                   alt="Main product"
+                  width={96}
+                  height={96}
                   className="size-24 rounded-xl object-cover"
                 />
               )}
@@ -488,8 +495,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
               .filter((image) => !removedImageIds.includes(image.id))
               .map((image) => (
                 <span key={image.id} className="relative">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={image.url} alt="" className="size-20 rounded-xl object-cover" />
+                  <Image src={image.url} alt="" width={80} height={80} className="size-20 rounded-xl object-cover" />
                   <button
                     type="button"
                     aria-label="Remove gallery image"
@@ -504,8 +510,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
               ))}
             {newGallery.map((image, index) => (
               <span key={`${image.storagePath}-${index}`} className="relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image.url} alt="" className="size-20 rounded-xl object-cover" />
+                <Image src={image.url} alt="" width={80} height={80} className="size-20 rounded-xl object-cover" />
                 <button
                   type="button"
                   aria-label="Remove gallery image"

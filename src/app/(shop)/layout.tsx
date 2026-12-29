@@ -1,10 +1,14 @@
 import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="flex min-h-screen flex-col bg-neutral-50">
       <SiteHeader />
-      <main className="mx-auto max-w-7xl px-5 py-8 lg:py-10">{children}</main>
+      <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-5 py-8 lg:py-10">
+        {children}
+      </main>
+      <SiteFooter />
     </div>
   );
 }
