@@ -21,13 +21,13 @@ const NAV_LINKS = [
 ] as const;
 
 const NAV_LINK_CLASSES =
-  "relative py-1.5 text-sm font-semibold text-neutral-800 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-rose-600 after:transition-transform after:duration-300 hover:text-rose-900 hover:after:scale-x-100 focus-visible:text-rose-900 focus-visible:after:scale-x-100 focus-visible:outline-none";
+  "relative py-1.5 text-sm font-semibold text-inherit transition-colors [.hero-on-dark_&]:hover:text-gold-soft [.hero-on-dark_&]:focus-visible:text-gold-soft after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-rose-600 after:transition-transform after:duration-300 hover:text-rose-900 hover:after:scale-x-100 focus-visible:text-rose-900 focus-visible:after:scale-x-100 focus-visible:outline-none";
 
 /**
  * Storefront header (server component). Shows cart count for signed-in
  * users; cart page itself lands in Phase 5 (badge is live already).
  */
-export async function SiteHeader() {
+export async function SiteHeader({ heroDark = false }: { heroDark?: boolean } = {}) {
   const user = await getCurrentUser().catch(() => null);
   let cartCount = 0;
   if (user) {
@@ -36,7 +36,7 @@ export async function SiteHeader() {
 
   return (
     <>
-      <HeaderShell>
+      <HeaderShell heroDark={heroDark}>
         <div className="flex items-center justify-between gap-3 sm:gap-4">
           <Link href={ROUTES.HOME} aria-label="Lily Waist Line home" className="shrink-0">
             <Image
@@ -113,14 +113,14 @@ export async function SiteHeader() {
             <Link
               href={ROUTES.WISHLIST}
               aria-label="Wishlist"
-              className="hidden size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800 sm:flex"
+              className="hidden size-11 items-center justify-center rounded-full text-inherit transition-colors hover:bg-rose-50 hover:text-rose-800 [.hero-on-dark_&]:hover:bg-white/10 [.hero-on-dark_&]:hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800 sm:flex"
             >
               <Heart className="size-5" aria-hidden />
             </Link>
             <Link
               href={ROUTES.CART}
               aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"}
-              className="relative flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800"
+              className="relative flex size-11 items-center justify-center rounded-full text-inherit transition-colors hover:bg-rose-50 hover:text-rose-800 [.hero-on-dark_&]:hover:bg-white/10 [.hero-on-dark_&]:hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800"
             >
               <ShoppingBag className="size-5" aria-hidden />
               {cartCount > 0 && (
@@ -133,7 +133,7 @@ export async function SiteHeader() {
               <Link
                 href={ROUTES.ACCOUNT}
                 aria-label={`Your account (${user.email})`}
-                className="flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800"
+                className="flex size-11 items-center justify-center rounded-full text-inherit transition-colors hover:bg-rose-50 hover:text-rose-800 [.hero-on-dark_&]:hover:bg-white/10 [.hero-on-dark_&]:hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800"
               >
                 <User className="size-5" aria-hidden />
               </Link>
