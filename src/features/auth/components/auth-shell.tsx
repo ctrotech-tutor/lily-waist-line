@@ -19,8 +19,8 @@ interface AuthShellProps {
 export function AuthShell({
   children,
   className,
-  brandHeading = "Sculpt confidence. Wear transformation.",
-  brandSubtext = "Premium waist trainers crafted for the modern woman.",
+  brandHeading = "Shape, support, and all-day comfort.",
+  brandSubtext = "Waist trainers with real support, breathable fabric, and a fit that moves when you do.",
   showBrandPanel = true,
 }: AuthShellProps) {
   return (
