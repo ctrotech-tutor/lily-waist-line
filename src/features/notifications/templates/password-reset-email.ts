@@ -9,7 +9,7 @@ export const getPasswordResetEmailTemplate = (data: PasswordResetEmailData) => {
   const { firstName, email, resetLink } = data;
 
   return {
-    subject: "Reset your password — Lily Waist Line",
+    subject: "Reset your password",
     html: `
       <!DOCTYPE html>
       <html>
@@ -124,14 +124,14 @@ export const getPasswordResetEmailTemplate = (data: PasswordResetEmailData) => {
 
           <div class="footer">
             <div class="gold-accent">© 2026 Lily Waist Line</div>
-            <div>Luxury • Confidence • Transformation</div>
+            <div>Waist Trainers & Sculptwear</div>
           </div>
         </div>
       </body>
       </html>
     `,
     text: `
-Reset your password — Lily Waist Line
+Reset your password
 
 Reset your password, ${firstName}
 
@@ -146,7 +146,7 @@ This link will expire in 1 hour. If you didn't request a password reset, please 
 This email was sent to ${email}.
 
 © 2026 Lily Waist Line
-Luxury • Confidence • Transformation
+Waist Trainers & Sculptwear
     `,
   };
 };

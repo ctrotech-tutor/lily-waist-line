@@ -44,8 +44,8 @@ export default function ReturnsPage() {
 
         <h2 className="text-xl font-semibold text-neutral-950">Wrong or damaged items</h2>
         <p>
-          If something arrives damaged or isn&apos;t what you ordered, contact us right away —
-          we&apos;ll make it right with a replacement or refund, including shipping.
+          If something arrives damaged, or it isn&apos;t what you ordered, contact us right away.
+          We&apos;ll replace it or refund you, shipping included.
         </p>
       </div>
     </div>

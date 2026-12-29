@@ -20,7 +20,7 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
-        <Link href={ROUTES.HOME} aria-label="Lily Waist Line — home" className="shrink-0">
+        <Link href={ROUTES.HOME} aria-label="Lily Waist Line home" className="shrink-0">
           <Image
             src="/logo.png"
             alt="Lily Waist Line"
@@ -66,7 +66,7 @@ export async function SiteHeader() {
           {user ? (
             <Link
               href={ROUTES.ACCOUNT}
-              aria-label={`Account — ${user.email}`}
+              aria-label={`Your account (${user.email})`}
               className="flex size-10 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-rose-800"
             >
               <User className="size-5" aria-hidden />

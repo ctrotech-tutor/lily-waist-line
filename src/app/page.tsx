@@ -19,12 +19,12 @@ const PERKS = [
   {
     icon: RotateCcw,
     title: "30-day easy returns",
-    text: "Wrong size? Exchange or return within 30 days, hassle-free.",
+    text: "Ordered the wrong size? You have 30 days to exchange or return it.",
   },
   {
     icon: ShieldCheck,
     title: "Secure checkout",
-    text: "Your payment details stay protected with encrypted checkout.",
+    text: "We never see or store your card details. Payments happen on Cash App or PayPal's own secure systems.",
   },
 ] as const;
 
@@ -50,18 +50,18 @@ export default async function HomePage() {
         <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-12 lg:grid-cols-2 lg:pt-20">
           <div className="space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
-              Premium waist trainers
+              Waist trainers & sculptwear
             </p>
             <h1 className="font-serif text-4xl leading-tight tracking-tight text-neutral-950 sm:text-5xl">
-              Sculpt confidence. Wear transformation.
+              Shape, support, and all-day comfort.
             </h1>
             <p className="max-w-lg text-base leading-relaxed text-neutral-600">
-              Premium waist trainers crafted for the modern woman — supportive compression,
-              breathable fabrics, and fits designed to move with you.
+              Waist trainers with real support, breathable fabric, and a fit that moves when you do.
+              No rolling, no digging, and no constant adjusting.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
-                Shop the collection
+                Shop waist trainers
               </Link>
               <Link href={ROUTES.ABOUT} className={buttonVariants({ variant: "outline", size: "lg" })}>
                 Our story
@@ -89,7 +89,7 @@ export default async function HomePage() {
                   Featured trainers
                 </h2>
                 <p className="text-sm text-neutral-500">
-                  Customer favorites, refreshed for the season.
+                  What customers keep coming back for.
                 </p>
               </div>
               <Link
@@ -104,9 +104,9 @@ export default async function HomePage() {
               <ProductGrid products={featured} wishlistIds={wishlistIds} />
             ) : (
               <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-12 text-center">
-                <p className="font-medium text-neutral-900">The collection is being prepared</p>
+                <p className="font-medium text-neutral-900">New styles are on the way</p>
                 <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-500">
-                  Our newest trainers land here soon — check the shop for the latest arrivals.
+                  We&apos;re stocking new styles now. Check the shop page for what&apos;s available today.
                 </p>
               </div>
             )}

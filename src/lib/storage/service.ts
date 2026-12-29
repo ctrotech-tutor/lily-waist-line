@@ -6,9 +6,9 @@ import { getSupabaseAdmin } from "@/lib/supabase/admin";
  * Storage helpers (Supabase Storage via the service-role client).
  *
  * Buckets (provisioned in Phase 1):
- * - product-images (public)   — catalog media, admin-written
- * - user-avatars   (public)   — avatars/{userId}/…
- * - payment-proofs (PRIVATE)  — proofs/{orderId}/… served ONLY via signed URLs
+ * - product-images (public)   - catalog media, admin-written
+ * - user-avatars   (public)   - avatars/{userId}/…
+ * - payment-proofs (PRIVATE)  - proofs/{orderId}/… served ONLY via signed URLs
  *
  * Rule: never persist a public URL for payment-proofs. Store `storagePath`
  * on the DB row and mint short-lived signed URLs at read time.
@@ -52,13 +52,13 @@ export async function uploadObject(
   return { path };
 }
 
-/** Public URL — only valid for the two public buckets. */
+/** Public URL - only valid for the two public buckets. */
 export function getPublicUrl(bucket: StorageBucket, path: string): string {
   return getSupabaseAdmin().storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 
 /**
- * Signed URL for private objects (payment proofs). Default TTL 15 min —
+ * Signed URL for private objects (payment proofs). Default TTL 15 min -
  * long enough to review, short enough to limit exposure if leaked.
  */
 export async function getSignedUrl(

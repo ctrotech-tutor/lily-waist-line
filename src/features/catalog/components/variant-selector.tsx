@@ -137,7 +137,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
       }
       toast.success(
         result.data.capped
-          ? `Added to cart — quantity adjusted to available stock (${result.data.quantity}).`
+          ? `Added to cart. Quantity adjusted to available stock (${result.data.quantity}).`
           : "Added to cart.",
       );
       router.refresh();
@@ -179,7 +179,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
       {/* Size */}
       <div className="space-y-2">
         <p className="text-sm font-medium text-neutral-900">
-          Size {size && <span className="font-normal text-neutral-500">— {size}</span>}
+          Size{size && <span className="font-normal text-neutral-500">: {size}</span>}
         </p>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
           {sizes.map((option) => (
@@ -205,8 +205,8 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
       {/* Compression */}
       <div className="space-y-2">
         <p className="text-sm font-medium text-neutral-900">
-          Compression{" "}
-          {compression && <span className="font-normal text-neutral-500">— {compression}</span>}
+          Compression
+          {compression && <span className="font-normal text-neutral-500">: {compression}</span>}
         </p>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Compression level">
           {compressions.map((option) => {
@@ -237,7 +237,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
       {hasColors && (
         <div className="space-y-2">
           <p className="text-sm font-medium text-neutral-900">
-            Color {color && <span className="font-normal text-neutral-500">— {color}</span>}
+            Color{color && <span className="font-normal text-neutral-500">: {color}</span>}
           </p>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
             {colors.map((option) => {
@@ -272,7 +272,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
             <p className="text-sm font-medium text-rose-700">Out of stock for this combination</p>
           ) : stock <= lowThreshold ? (
             <p className="text-sm font-medium text-amber-700">
-              Only {stock} left in stock — order soon
+              Only {stock} left in stock. Order soon.
             </p>
           ) : (
             <p className="text-sm font-medium text-emerald-700">In stock, ready to ship</p>

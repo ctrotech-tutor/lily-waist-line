@@ -75,7 +75,7 @@ export function CheckoutForm({
 
   const [paymentMethod, setPaymentMethod] = React.useState<SupportedPaymentMethod | "">("");
   // Re-derive the selected method when the region-eligible set changes
-  // (render-phase adjustment — React's recommended alternative to effects).
+  // (render-phase adjustment - React's recommended alternative to effects).
   const availableKey = availableMethods.join(",");
   const [prevAvailableKey, setPrevAvailableKey] = React.useState(availableKey);
   if (availableKey !== prevAvailableKey) {
@@ -161,7 +161,7 @@ export function CheckoutForm({
       });
       if (!result.success) {
         setServerError(result.error);
-        // Totals may have changed server-side — fresh idempotency key + data.
+        // Totals may have changed server-side - fresh idempotency key + data.
         idempotencyKeyRef.current = crypto.randomUUID();
         router.refresh();
         return;
@@ -252,7 +252,7 @@ export function CheckoutForm({
                       {address.addressLine2 ? `, ${address.addressLine2}` : ""}
                     </span>
                     <span className="block">
-                      {address.city}, {address.state} {address.postalCode} — {address.country}
+                      {address.city}, {address.state} {address.postalCode}, {address.country}
                     </span>
                   </span>
                 </label>
@@ -318,7 +318,7 @@ export function CheckoutForm({
                       <span className="text-neutral-500">
                         Send payment to{" "}
                         <span className="font-medium text-neutral-800">{destination?.recipient}</span>{" "}
-                        after placing your order — we&apos;ll show the exact amount and link.
+                        after placing your order. We&apos;ll show you the exact amount and payment link.
                       </span>
                     )}
                   </span>

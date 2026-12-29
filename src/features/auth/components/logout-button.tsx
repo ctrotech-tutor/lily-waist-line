@@ -28,7 +28,7 @@ export function LogoutButton({
       const { logoutAction } = await import("../actions");
       await logoutAction();
     } catch {
-      // Even on failure, leave the account area — cookies may be stale.
+      // Even on failure, leave the account area - cookies may be stale.
     }
     router.push("/login");
     router.refresh();

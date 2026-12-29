@@ -17,7 +17,7 @@ import { ROUTES } from "@/lib/config/routes";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "Shop premium waist trainers crafted for the modern woman.",
+  description: "Shop waist trainers in Light, Medium, and High compression, sizes S to XL.",
 };
 
 interface ShopPageProps {
@@ -59,7 +59,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           Shop waist trainers
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-neutral-500">
-          Premium compression fits for every stage of your journey.{" "}
+          Waist trainers with Light, Medium, or High compression. Filter by size, compression, or availability.{" "}
           {total > 0 && (
             <span className="text-neutral-700">
               Showing {products.length} of {total} products.

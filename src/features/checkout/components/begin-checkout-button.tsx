@@ -11,7 +11,7 @@ import { ROUTES } from "@/lib/config/routes";
 import { beginCheckoutAction } from "../actions";
 
 /**
- * "Proceed to checkout" — reserves cart stock for 15 minutes server-side,
+ * "Proceed to checkout" - reserves cart stock for 15 minutes server-side,
  * then routes to /checkout. Surfaces stock conflicts by product name.
  */
 export function BeginCheckoutButton() {

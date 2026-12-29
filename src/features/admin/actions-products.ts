@@ -494,7 +494,7 @@ export async function setProductStatusAction(
 
 /**
  * Delete a product permanently (legacy). Refused when order history
- * references it (OrderItem FK is restrictive) — archive instead.
+ * references it (OrderItem FK is restrictive) - archive instead.
  * Storage objects are removed best-effort after the DB delete.
  */
 export async function deleteProductAction(input: z.infer<typeof deleteProductSchema>) {
@@ -556,7 +556,7 @@ export interface ProductImageUploadResult {
 
 /**
  * Upload a product image to the public `product-images` bucket
- * (FormData action, admin-only — mirrors the avatar upload pattern).
+ * (FormData action, admin-only - mirrors the avatar upload pattern).
  * Returns the public URL + storage path for the product form to persist.
  */
 export async function uploadProductImageAction(

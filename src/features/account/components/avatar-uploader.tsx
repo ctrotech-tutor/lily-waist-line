@@ -151,7 +151,7 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
               </Button>
             ))}
         </div>
-        <p className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF — up to 2 MB.</p>
+        <p className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF, up to 2 MB.</p>
       </div>
 
       <input

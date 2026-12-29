@@ -33,12 +33,12 @@ export const getOrderShippedTemplate = (data: OrderShippedData) => {
             <p class="text">Your order <strong>${orderNumber}</strong> is on its way! It has left our facility and is heading to your delivery address.</p>
             <p class="text">Tracking details will be shared once the carrier provides them. You can check your order status anytime from your account dashboard.</p>
             <table class="table"><thead><tr><th>Item</th><th style="text-align:center">Qty</th></tr></thead><tbody>${itemsHtml}</tbody></table>
-            <p class="text" style="color:#d4af37;font-weight:600">Get ready — your sculptwear is coming!</p>
+            <p class="text" style="color:#d4af37;font-weight:600">Your order is on its way.</p>
           </div>
-          <div class="footer"><p>Lily Waist Line — Luxury Sculptwear</p></div>
+          <div class="footer"><p>Lily Waist Line · Luxury Sculptwear</p></div>
         </div>
       </body>
       </html>`,
-    text: `Your Order Has Shipped - ${orderNumber}\n\nDear ${firstName},\n\nYour order ${orderNumber} is on its way! It has left our facility and is heading to your delivery address.\n\nTracking details will be shared once available.\n\nItems:\n${items.map((i) => `- ${i.name} x${i.quantity}`).join("\n")}\n\nGet ready — your sculptwear is coming!\n\nLily Waist Line`,
+    text: `Your Order Has Shipped - ${orderNumber}\n\nDear ${firstName},\n\nYour order ${orderNumber} is on its way! It has left our facility and is heading to your delivery address.\n\nTracking details will be shared once available.\n\nItems:\n${items.map((i) => `- ${i.name} x${i.quantity}`).join("\n")}\n\nYour order is on its way.\n\nLily Waist Line`,
   };
 };

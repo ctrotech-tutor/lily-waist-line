@@ -1,4 +1,4 @@
-# `src/` — New Architecture (Greenfield Rebuild)
+# `src/` - New Architecture (Greenfield Rebuild)
 
 This directory is the home of the rebuilt Lily Waist Line platform. The legacy
 code that this replaces lives in `archive/legacy/` for reference/parity and will

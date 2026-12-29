@@ -15,7 +15,7 @@ import {
 import { getRequestMeta, writeAuditLog } from "./audit-log";
 
 /**
- * Server Action security wrapper — the single choke point for mutations.
+ * Server Action security wrapper - the single choke point for mutations.
  *
  * Order of checks (never trust the client):
  * 1. Authentication  (Supabase getUser + DB profile)
@@ -24,7 +24,7 @@ import { getRequestMeta, writeAuditLog } from "./audit-log";
  * 4. Handler         (domain logic; ownership scoping inside)
  * 5. Audit           (optional, written after successful mutation)
  *
- * Unlike the legacy wrapper this never calls redirect() — actions return
+ * Unlike the legacy wrapper this never calls redirect() - actions return
  * typed ActionResults and let the client route. (redirect() inside an
  * action throws NEXT_REDIRECT, which breaks React Query mutations.)
  */

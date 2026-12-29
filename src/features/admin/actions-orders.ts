@@ -344,7 +344,7 @@ export async function updateFulfillmentAction(
           await sendOrderCancelledEmail(
             fulfillmentEmail.order,
             fulfillmentEmail.customer,
-            "Your order was cancelled by our team. If you already paid, a refund will be arranged — please contact support.",
+            "Your order was cancelled by our team. If you already paid, a refund will be arranged. Please contact support.",
           );
         }
       }

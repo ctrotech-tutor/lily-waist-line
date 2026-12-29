@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Shop filter state — parsed from URL search params (server) and
+ * Shop filter state - parsed from URL search params (server) and
  * serialized back for links/client navigation. Pure + unit-tested.
  *
  * URL params: q, size, compression, availability, sort, page.

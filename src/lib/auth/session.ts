@@ -41,7 +41,7 @@ type DbAuthUser = {
  * Why upsert on every resolution: email confirmation and OAuth sign-in both
  * land here, and treating this as the single sync point guarantees no
  * orphaned Auth users (auth row without profile) and no stale profiles.
- * Role is NEVER overwritten by sync — only an admin action changes it,
+ * Role is NEVER overwritten by sync - only an admin action changes it,
  * and that action also calls syncUserRoleToAuth().
  *
  * Returns null for soft-deleted profiles.

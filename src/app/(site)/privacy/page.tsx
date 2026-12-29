@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Order information:</strong> shipping addresses, items ordered, and payment
             proofs you upload (screenshots of your Cash App/PayPal payment). We never see or
-            store your bank or card details — payments happen on Cash App&apos;s, PayPal&apos;s,
+            store your bank or card details. Payments happen on Cash App&apos;s, PayPal&apos;s,
             and your bank&apos;s own systems.
           </li>
           <li>
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
         <h2 className="text-xl font-semibold text-neutral-950">Your choices</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>You can update your profile and addresses from your account page at any time.</li>
-          <li>You can ask us to delete your account and personal data by emailing support — we&apos;ll confirm once done.</li>
+          <li>You can ask us to delete your account and personal data by emailing support, and we&apos;ll confirm once it&apos;s done.</li>
           <li>Order records may be retained where needed for accounting or legal obligations.</li>
         </ul>
 

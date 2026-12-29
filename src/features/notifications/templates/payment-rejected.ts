@@ -245,7 +245,7 @@ export const getPaymentRejectedTemplate = (data: PaymentRejectedData) => {
 
           <div class="footer">
             <div class="gold-accent">© 2026 Lily Waist Line</div>
-            <div>Luxury • Confidence • Transformation</div>
+            <div>Waist Trainers & Sculptwear</div>
           </div>
         </div>
       </body>
@@ -278,7 +278,7 @@ View order status: ${orderUrl}
 This email was sent to ${email}. If you have any questions, please contact our support team.
 
 © 2026 Lily Waist Line
-Luxury • Confidence • Transformation
+Waist Trainers & Sculptwear
     `,
   };
 };

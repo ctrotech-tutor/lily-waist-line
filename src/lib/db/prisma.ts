@@ -5,14 +5,14 @@ import { Pool } from "pg";
 
 // NOTE: the generated client lives at <repo-root>/lib/generated/prisma
 // (generator output in prisma/schema.prisma). It is created by
-// `prisma generate` (postinstall) — it does not exist in this repo until
+// `prisma generate` (postinstall) - it does not exist in this repo until
 // you run `npm run db:generate`. See the SHIM header in that folder.
 import { PrismaClient } from "../../../lib/generated/prisma/client";
 
 export { Decimal } from "../../../lib/generated/prisma/internal/prismaNamespace";
 
 /**
- * Global Prisma singleton — cached on `globalThis` in ALL environments.
+ * Global Prisma singleton - cached on `globalThis` in ALL environments.
  *
  * The legacy client only cached outside production, which caused
  * connection churn in serverless production. The Supabase pooled URL
@@ -33,7 +33,7 @@ function createPrismaClient(): PrismaClient {
 
   const pool = new Pool({
     connectionString,
-    // Serverless instances are short-lived and numerous — keep each pool
+    // Serverless instances are short-lived and numerous - keep each pool
     // tiny and let the Supabase pooler (transaction mode) do the fan-in.
     max: process.env.NODE_ENV === "production" ? 3 : 10,
     idleTimeoutMillis: 30_000,

@@ -70,7 +70,7 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
         setError(result.error ?? "Upload failed. Please try again.");
         return;
       }
-      toast.success("Payment proof uploaded — we'll verify it shortly.");
+      toast.success("Payment proof uploaded. We'll verify it shortly.");
       setFileName(null);
       setTransactionRef("");
       if (inputRef.current) inputRef.current.value = "";
@@ -95,7 +95,7 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
           <span className="text-sm font-medium text-neutral-800">
             {fileName ?? "Choose an image"}
           </span>
-          <span className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF — up to 5 MB. Private, only our team can view it.</span>
+          <span className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF, up to 5 MB. Private. Only our team can view it.</span>
         </button>
         <input
           ref={inputRef}

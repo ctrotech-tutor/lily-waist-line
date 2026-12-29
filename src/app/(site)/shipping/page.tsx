@@ -23,7 +23,7 @@ export default function ShippingPage() {
         <p>
           Orders are prepared once payment is verified. Because we accept manual payments
           (Cash App in the US and PayPal internationally), your order enters processing as soon
-          as we confirm your payment proof — usually within one business day of upload. Once
+          as we confirm your payment proof, usually within one business day of upload. Once
           your parcel ships, we email you the carrier and tracking number and your orders page
           shows live progress.
         </p>
@@ -32,7 +32,7 @@ export default function ShippingPage() {
         <p>
           Delivery times depend on your carrier and destination and are shown with your
           tracking details after shipment. Please make sure your shipping address is complete
-          and accurate at checkout — orders ship to the address snapshot provided at purchase.
+          and accurate at checkout. Orders ship to the address you gave us at purchase.
         </p>
 
         <h2 className="text-xl font-semibold text-neutral-950">Payment window</h2>

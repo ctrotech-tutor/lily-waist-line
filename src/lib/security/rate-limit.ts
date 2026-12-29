@@ -10,7 +10,7 @@ import { serverEnv } from "@/lib/env/server";
  *
  * Production: Upstash Redis (atomic, serverless-safe) when
  * UPSTASH_REDIS_REST_URL/TOKEN are configured.
- * Development: in-memory fallback with identical semantics — limits still
+ * Development: in-memory fallback with identical semantics - limits still
  * enforced per-process so behavior is testable without cloud credentials.
  *
  * The legacy implementation was in-memory-only, which silently fails open
@@ -132,7 +132,7 @@ export async function checkRateLimit(
         resetTime: result.reset,
       };
     } catch (error) {
-      // Store unreachable — fail over to memory rather than failing open.
+      // Store unreachable - fail over to memory rather than failing open.
       console.error("[rate-limit] Upstash error, falling back to memory:", error);
     }
   }

@@ -287,7 +287,7 @@ export async function resetPasswordAction(
       return { success: false, error: "We couldn't update your password. Please try again." };
     }
 
-    // Recovery implies a verified mailbox — keep the profile in sync,
+    // Recovery implies a verified mailbox - keep the profile in sync,
     // then send the password-changed confirmation (legacy trigger).
     const profile = await syncAuthUserProfile(user).catch(() => null);
     if (user.email) {
@@ -341,10 +341,10 @@ export async function resendVerificationAction(
 }
 
 /**
- * Google OAuth via Supabase Auth (single session source — no NextAuth).
+ * Google OAuth via Supabase Auth (single session source - no NextAuth).
  * The Google provider credentials are configured on the Supabase project
  * (Auth → Providers → Google); redirect lands on /auth/callback.
- * `redirect()` throws NEXT_REDIRECT by design — callers must not catch.
+ * `redirect()` throws NEXT_REDIRECT by design - callers must not catch.
  */
 export async function googleSignInAction(next?: string): Promise<AuthActionResult> {
   const appUrl = getAppUrl();

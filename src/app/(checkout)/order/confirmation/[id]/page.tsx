@@ -65,7 +65,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
           <BadgeCheck className="size-9" aria-hidden />
         </span>
         <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
-          Order placed — thank you!
+          Order placed. Thank you!
         </h1>
         <p className="text-sm text-neutral-500">
           Order <span className="font-semibold text-neutral-900">{String(order.orderNumber)}</span>{" "}
@@ -93,7 +93,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
             </p>
             <div className="flex flex-wrap items-center gap-3 rounded-xl bg-neutral-50 px-4 py-3">
               <span className="text-base font-semibold text-neutral-950">
-                {String(order.paymentRecipient ?? "—")}
+                {String(order.paymentRecipient ?? "Not provided")}
               </span>
               {order.paymentUrl ? (
                 <a

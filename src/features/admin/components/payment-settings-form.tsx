@@ -116,7 +116,7 @@ export function PaymentSettingsForm({ initial }: PaymentSettingsFormProps) {
           </div>
         </div>
         <p className="text-xs text-neutral-400">
-          Provide an email and/or a PayPal.Me handle — a handle produces a one-click payment link with the amount prefilled.
+          Provide an email and/or a PayPal.Me handle. A handle gives customers a one-click payment link with the amount already filled in.
         </p>
       </fieldset>
 

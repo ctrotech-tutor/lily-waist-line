@@ -89,7 +89,7 @@ export function ShippingAddressCard({ order }: { order: OrderDetail }) {
     <address className="text-sm not-italic leading-relaxed text-neutral-700">
       <span className="block font-medium text-neutral-950">
         {s.firstName} {s.lastName}
-        {s.company ? ` — ${s.company}` : ""}
+        {s.company ? `, ${s.company}` : ""}
       </span>
       <span className="block">{s.addressLine1}</span>
       {s.addressLine2 && <span className="block">{s.addressLine2}</span>}

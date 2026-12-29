@@ -149,9 +149,9 @@ export function DangerZone() {
           <span>
             <span className="block font-medium text-neutral-950">Clear all store data</span>
             <span className="block text-sm text-neutral-500">
-              Deletes customers (incl. login accounts), orders, proofs, products, carts,
-              wishlists and addresses — plus their stored files. Admins, payment settings,
-              coupons and the audit trail remain.
+              Deletes customers (including login accounts), orders, payment proofs, products,
+              carts, wishlists, and addresses, along with their stored files. Admins, payment
+              settings, coupons, and the audit trail remain.
             </span>
           </span>
           {confirming !== "clear" && (

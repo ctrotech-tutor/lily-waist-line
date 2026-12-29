@@ -3,7 +3,7 @@ import { type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/proxy";
 
 /**
- * REAL Next.js middleware (the legacy `proxy.ts` was dead code — it was
+ * REAL Next.js middleware (the legacy `proxy.ts` was dead code - it was
  * never wired up, so session refresh + gating silently never ran).
  *
  * Runs on all non-API, non-static routes; see lib/supabase/proxy.ts for

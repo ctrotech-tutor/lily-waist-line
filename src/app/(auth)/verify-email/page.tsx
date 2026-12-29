@@ -9,7 +9,7 @@ import { ROUTES } from "@/lib/config/routes";
 
 export const metadata: Metadata = { title: "Verify your email" };
 
-// Session-aware (verified users bounce to /account) — render per-request.
+// Session-aware (verified users bounce to /account) - render per-request.
 export const dynamic = "force-dynamic";
 
 interface VerifyEmailPageProps {
@@ -46,11 +46,11 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
             <>
               We sent a confirmation link to{" "}
               <span className="font-medium text-neutral-900">{knownEmail}</span>. Click it to
-              verify your account — you&apos;ll need to verify before shopping.
+              verify your account. You&apos;ll need to do that before you can shop.
             </>
           ) : (
             <>
-              We sent you a confirmation link. Click it to verify your account — you&apos;ll need
+              We sent you a confirmation link. Click it to verify your account. You&apos;ll need
               to verify before shopping.
             </>
           )}

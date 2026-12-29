@@ -29,7 +29,7 @@ export default async function WishlistPage() {
         </h1>
         <p className="text-sm text-neutral-500">
           {products.length > 0
-            ? `${products.length} saved ${products.length === 1 ? "item" : "items"} — tap the heart on any product to remove it.`
+            ? `${products.length} saved ${products.length === 1 ? "item" : "items"}. Tap the heart on any product to remove it.`
             : "Products you save will appear here."}
         </p>
       </div>

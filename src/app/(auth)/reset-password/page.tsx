@@ -9,12 +9,12 @@ import { ROUTES } from "@/lib/config/routes";
 
 export const metadata: Metadata = { title: "Choose a new password" };
 
-// Session-aware (recovery session check) — render per-request.
+// Session-aware (recovery session check) - render per-request.
 export const dynamic = "force-dynamic";
 
 /**
  * Password reset landing page. The recovery email link routes through
- * /auth/callback first, which exchanges the code for a session — so a
+ * /auth/callback first, which exchanges the code for a session - so a
  * user here means "verified recovery session". Without one, the link is
  * missing/expired and we offer a fresh reset request.
  */
@@ -33,7 +33,7 @@ export default async function ResetPasswordPage() {
           <h1 className="font-serif text-3xl tracking-tight text-neutral-950">Link expired</h1>
           <p className="text-sm leading-relaxed text-neutral-500">
             This password reset link is invalid or has already been used. Request a new one and
-            we&apos;ll email you a fresh link — be sure to open it on this device.
+            we&apos;ll email you a fresh link. Open it on this device to finish resetting your password.
           </p>
         </div>
         <Link

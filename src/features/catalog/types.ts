@@ -1,6 +1,6 @@
 /**
  * Catalog domain types shared by queries (server), components (client)
- * and pages. Plain serializable shapes — Decimals become numbers and
+ * and pages. Plain serializable shapes - Decimals become numbers and
  * Dates become ISO strings at the query boundary.
  */
 export interface ProductImageSummary {

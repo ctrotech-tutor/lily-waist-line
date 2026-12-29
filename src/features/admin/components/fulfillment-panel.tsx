@@ -135,7 +135,7 @@ export function FulfillmentPanel({
         <h3 className="text-sm font-medium text-neutral-900">Fulfillment status</h3>
         {nextStatuses.length === 0 ? (
           <p className="text-sm text-neutral-500">
-            Terminal state — no further transitions.
+            Terminal state. No further transitions.
           </p>
         ) : (
           <div className="flex flex-wrap gap-2">

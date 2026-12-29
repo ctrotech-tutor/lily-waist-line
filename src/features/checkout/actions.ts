@@ -171,7 +171,7 @@ export async function validateCouponAction(input: ValidateCouponInput) {
 }
 
 /**
- * Place an order — one transaction:
+ * Place an order - one transaction:
  * idempotency short-circuit → fresh DB prices → address/payment/coupon
  * validation → server totals vs expected-total check → availability vs
  * stock + other shoppers' holds → conditional stock decrements →

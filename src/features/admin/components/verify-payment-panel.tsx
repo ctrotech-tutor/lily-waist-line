@@ -51,7 +51,7 @@ export function VerifyPaymentPanel({ orderId, proofs }: VerifyPaymentPanelProps)
         return;
       }
       toast.success(
-        action === "APPROVE" ? "Payment approved — order marked paid." : "Payment rejected.",
+        action === "APPROVE" ? "Payment approved. Order marked as paid." : "Payment rejected.",
       );
       setRejectingId(null);
       setReason("");
