@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { trackStorefrontEvent } from "@/features/observability/client";
 import { ROUTES } from "@/lib/config/routes";
 
 import { beginCheckoutAction } from "../actions";
@@ -27,6 +28,11 @@ export function BeginCheckoutButton() {
         router.refresh();
         return;
       }
+      trackStorefrontEvent({
+        eventType: "checkout_started",
+        path: ROUTES.CART,
+        metadata: { source: "cart" },
+      });
       router.push(ROUTES.CHECKOUT);
     } catch {
       toast.error("We couldn't start checkout. Please try again.");

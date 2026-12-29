@@ -241,6 +241,69 @@ export async function getAdminActionQueue(now: Date = new Date()): Promise<Actio
     // Fail soft.
   }
 
+  try {
+    // Tier 5 health alerts fail soft until migration 0007 is present.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = prisma as any;
+    const failedSince = new Date(now.getTime() - 2 * DAY_MS);
+    const [failedRuns, latestFailedRun] = await Promise.all([
+      db.automationRun.count({
+        where: { status: "FAILED", createdAt: { gte: failedSince } },
+      }) as Promise<number>,
+      db.automationRun.findMany({
+        where: { status: "FAILED" },
+        select: { jobName: true, startedAt: true, errorMessage: true },
+        orderBy: { createdAt: "desc" },
+        take: 1,
+      }) as Promise<Row[]>,
+    ]);
+    if (Number(failedRuns) > 0) {
+      add({
+        id: "automation-failures",
+        title: "Check failed automations",
+        description: String(latestFailedRun[0]?.jobName ?? "Automation") +
+          " failed recently. Open analytics health for the run details.",
+        count: Number(failedRuns),
+        href: "/admin/analytics",
+        severity: "urgent",
+        oldestAt: dateValue(latestFailedRun[0]?.startedAt),
+      });
+    }
+  } catch {
+    // Fail soft during rollout.
+  }
+
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = prisma as any;
+    const failedSince = new Date(now.getTime() - DAY_MS);
+    const [failedCount, latestFailure] = await Promise.all([
+      db.emailDeliveryLog.count({
+        where: { status: "FAILED", createdAt: { gte: failedSince } },
+      }) as Promise<number>,
+      db.emailDeliveryLog.findMany({
+        where: { status: "FAILED" },
+        select: { triggerName: true, createdAt: true },
+        orderBy: { createdAt: "desc" },
+        take: 1,
+      }) as Promise<Row[]>,
+    ]);
+    if (Number(failedCount) > 0) {
+      add({
+        id: "email-failures",
+        title: "Check failed emails",
+        description: String(latestFailure[0]?.triggerName ?? "Email") +
+          " delivery failed in the last day. Open analytics health for details.",
+        count: Number(failedCount),
+        href: "/admin/analytics",
+        severity: "urgent",
+        oldestAt: dateValue(latestFailure[0]?.createdAt),
+      });
+    }
+  } catch {
+    // Fail soft during rollout.
+  }
+
   const severityRank: Record<ActionQueueSeverity, number> = {
     urgent: 0,
     attention: 1,

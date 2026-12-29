@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { addToCartAction } from "@/features/cart/actions";
+import { trackStorefrontEvent } from "@/features/observability/client";
 import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
@@ -74,6 +75,17 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
         added += 1;
       }
       if (added > 0) {
+        trackStorefrontEvent({
+          eventType: "bundle_set_added",
+          productId: targets[0]?.id ?? null,
+          variantId: targets[0]?.defaultVariant?.id ?? null,
+          metadata: {
+            source: "bundle_panel",
+            bundleId: bundle.id,
+            selectedCount: targets.length,
+            partnerCount: bundle.products.length,
+          },
+        });
         toast.success(
           added === 1
             ? "Added to your cart. Add this trainer too and the set discount applies."

@@ -5,7 +5,10 @@ Cutover from the live legacy store to this rewrite on the **new** Supabase proje
 
 ## 1. Supabase project (new)
 
-- [ ] Migrations applied: `supabase/migrations/0001_init.sql`, then `0002_security_storage_seed.sql`
+- [ ] Migrations applied in order: `0001_init.sql`, `0002_security_storage_seed.sql`,
+      `0003_reviews_and_payment_reminders.sql`, `0004_stock_notifications_and_cart_reminders.sql`,
+      `0005_bundles_journal_photos_loyalty.sql`, `0006_lifecycle_activation.sql`,
+      `0007_observability_health.sql`
 - [ ] Buckets exist: `product-images` (public), `user-avatars` (public), `payment-proofs` (private)
 - [ ] Auth: email confirmations ON (`mailer_autoconfirm` off), unverified sign-in blocked
 - [ ] **Google provider**: Authentication → Providers → Google enabled with production
@@ -37,7 +40,9 @@ and expires unpaid orders past the 24h window; both are logical checks, so a dai
 correct, just less prompt. For tighter sweeps, upgrade to Vercel Pro and restore
 `*/5 * * * *`, or point an external scheduler at the URL with
 `Authorization: Bearer <CRON_SECRET>`. Verify once: expect `401` without the secret,
-`200 {"ok":true,...}` with it.
+`200 {"ok":true,...}` with it. Each sweep also records an automation run and email
+delivery outcomes (migration `0007_observability_health.sql`); check Admin →
+Analytics → "Funnel and automation health" after the first run.
 
 ## 4. Store configuration (Admin → Settings)
 
@@ -64,6 +69,8 @@ correct, just less prompt. For tighter sweeps, upgrade to Vercel Pro and restore
 - [ ] Forgot password → branded reset email → reset → reset-success email
 - [ ] Security headers present (`curl -I https://www.lilywaistline.com` shows CSP + HSTS)
 - [ ] CI green on the release commit (`.github/workflows/ci.yml`)
+- [ ] `npm run smoke:public` passes against the production URL
+- [ ] Authenticated money-path proof run (see `docs/E2E_MONEY_PATH.md`) and order numbers recorded
 
 ## 7. Rollback
 

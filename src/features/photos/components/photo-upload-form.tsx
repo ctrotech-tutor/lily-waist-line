@@ -6,6 +6,8 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 
+import { trackStorefrontEvent } from "@/features/observability/client";
+
 import { uploadCustomerPhotoAction } from "../actions-upload";
 
 interface PhotoUploadFormProps {
@@ -36,6 +38,11 @@ export function PhotoUploadForm({ orderId, items }: PhotoUploadFormProps) {
         return;
       }
       setDone(true);
+      trackStorefrontEvent({
+        eventType: "photo_submitted",
+        productId,
+        metadata: { source: "order_photo", orderId },
+      });
       toast.success("Thanks for sharing your fit.");
       if (fileRef.current) fileRef.current.value = "";
       event.currentTarget.reset();

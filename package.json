@@ -28,7 +28,7 @@
     "test:admin": "tsx --test tests/admin/slug.test.ts tests/admin/admin-schemas.test.ts tests/admin/product-status.test.ts",
     "test:reviews": "tsx --test tests/reviews/reviews.test.ts",
     "test:database": "node --test tests/database/prisma-migration-guard.test.mjs tests/database/fresh-supabase-baseline.test.mjs",
-    "test": "npm run test:inventory && npm run test:payment && npm run test:catalog && npm run test:email && npm run test:account && npm run test:orders && npm run test:database && npm run test:security && npm run test:auth && npm run test:checkout && npm run test:admin && npm run test:reviews && npm run test:fit && npm run test:cart && npm run test:loyalty && npm run test:lifecycle",
+    "test": "npm run test:inventory && npm run test:payment && npm run test:catalog && npm run test:email && npm run test:account && npm run test:orders && npm run test:database && npm run test:security && npm run test:auth && npm run test:checkout && npm run test:admin && npm run test:reviews && npm run test:fit && npm run test:cart && npm run test:loyalty && npm run test:lifecycle && npm run test:observability",
     "test:security": "SKIP_ENV_VALIDATION=1 NODE_OPTIONS=--conditions=react-server tsx --test tests/security/rate-limit.test.ts",
     "test:auth": "tsx --test tests/auth/auth-policy.test.ts tests/auth/auth-schemas.test.ts",
     "test:catalog": "tsx --test tests/products/product-pricing.test.ts tests/catalog/filters.test.ts tests/catalog/collections.test.ts tests/catalog/bundle-pricing.test.ts",
@@ -36,7 +36,9 @@
     "test:fit": "tsx --test tests/fit-finder/recommend.test.ts",
     "test:cart": "tsx --test tests/cart/cart-reminder-policy.test.ts",
     "test:checkout": "tsx --test tests/checkout/totals.test.ts",
-    "test:lifecycle": "tsx --test tests/lifecycle/lifecycle-policy.test.ts"
+    "test:lifecycle": "tsx --test tests/lifecycle/lifecycle-policy.test.ts",
+    "test:observability": "tsx --test tests/observability/policy.test.ts",
+    "smoke:public": "node tools/smoke-public.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
