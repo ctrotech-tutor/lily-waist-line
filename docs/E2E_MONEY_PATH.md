@@ -12,6 +12,27 @@ npm run smoke:public -- https://www.lilywaistline.com
 npm test && npm run lint:error
 ```
 
+## Status at 2026-12-28
+
+Automated parts done; the browser-run steps below are still pending a human
+session (they need two real inboxes for email confirmation).
+
+- CI on main is green (run 52535684111 on `2324c07`): typecheck, lint, full
+  test suite, and production build all pass.
+- Live pages `/`, `/shop`, `/collections`, one product page, and `/login`
+  fetched successfully against the production deployment.
+- Database funnel snapshot: 48 `StorefrontEvent` rows (`page_view` 43,
+  `product_view` 3, `fit_finder_started` 1, `loyalty_view` 1). No
+  `order_placed` event yet, which is expected: the only order is the earlier
+  demo order from before funnel recording.
+- Open flags from the snapshot: zero `AutomationRun` rows and zero
+  `EmailDeliveryLog` rows in production. Confirm the daily cron records a
+  SUCCESS run by triggering it once manually with the `CRON_SECRET` from the
+  Vercel dashboard (see `docs/LAUNCH.md` section 3).
+- Payment destinations are still the demo seed values, so this is the safe
+  window to run the full browser proof. Do not run it with real payment
+  destinations enabled.
+
 ## Accounts and setup
 
 1. Create a referrer account (Person A) and note the referral code on
@@ -91,5 +112,12 @@ npm test && npm run lint:error
 
 Delete the test orders/customers through Admin → Settings danger zone only
 in a disposable environment. In production, prefer leaving demo proof
-orders untouched and recording the order numbers tested here:
-`_write the order numbers and date after each proof run_`.
+orders untouched and recording the order numbers tested here.
+
+## Proof run log
+
+Write one row per run (order numbers only, no personal data):
+
+| Date | Happy-path order | Proof-reject order | Refund-reversal order | Result |
+| --- | --- | --- | --- | --- |
+| 2026-12-28 | pending | pending | pending | Automated pre-checks and database audit only; browser steps still to run |
