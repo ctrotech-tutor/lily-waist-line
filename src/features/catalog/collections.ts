@@ -27,7 +27,7 @@ export const GOAL_COLLECTIONS: readonly GoalCollection[] = [
     tagline: "All-day shaping you can live in",
     description:
       "Light, breathable trainers for work, errands, and everything in between. Easy to wear for long stretches, easy to forget you are wearing at all. Best if you are new to waist trainers or want comfort first.",
-    keywords: ["everyday", "comfort", "daily", "breathable"],
+    keywords: ["everyday", "comfort", "daily", "breathable", "underbust"],
   },
   {
     slug: "sculpt",
@@ -35,7 +35,7 @@ export const GOAL_COLLECTIONS: readonly GoalCollection[] = [
     tagline: "Our firmest, most sculpted fit",
     description:
       "Maximum sculpting through the waist and midsection with our firmest hold. A statement fit: expect a snug embrace from the first wear, and size up if you are between sizes in High compression.",
-    keywords: ["sculpt", "sculpting", "firm-control", "firm control"],
+    keywords: ["sculpt", "sculpting", "firm-control", "firm control", "workout"],
   },
 ] as const;
 

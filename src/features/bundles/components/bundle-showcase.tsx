@@ -20,7 +20,7 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
       <div className="flex items-center justify-between gap-3 border-b border-rose-100 bg-gradient-to-r from-rose-50 to-cream px-6 py-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-700">
-            Complete the set
+            Set bundle
           </p>
           <h3 className="mt-1 font-serif text-3xl font-medium text-neutral-950">{bundle.name}</h3>
         </div>
@@ -105,8 +105,8 @@ export function BundleShowcase({ bundles }: { bundles: BundleSummary[] }) {
           </p>
           <h2 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">Complete the <em className="italic text-rose-700">set</em></h2>
           <p className="max-w-xl text-sm text-neutral-500">
-            One for gentle days, one for training, and one for maximum sculpt. The discount applies
-            automatically when every style in the set is in your cart.
+            Bundle the styles in a set and the discount applies automatically when every piece
+            is in your cart.
           </p>
         </div>
       </div>
