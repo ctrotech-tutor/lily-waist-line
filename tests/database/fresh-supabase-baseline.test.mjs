@@ -19,6 +19,7 @@ describe('fresh Supabase project baseline safeguards (new schema)', () => {
       '0002_security_storage_seed.sql',
       '0003_reviews_and_payment_reminders.sql',
       '0004_stock_notifications_and_cart_reminders.sql',
+      '0005_bundles_journal_photos_loyalty.sql',
     ])
     // 8 legacy Supabase migrations + 3 legacy baseline generations.
     assert.equal(
@@ -92,6 +93,18 @@ describe('fresh Supabase project baseline safeguards (new schema)', () => {
     assert.match(stockMigration, /StockNotification_email_product_key/)
     assert.match(stockMigration, /lastCartReminderAt/)
     assert.doesNotMatch(stockMigration, /\bDROP\s+(?:TABLE|SCHEMA)\b|\bTRUNCATE\b/i)
+  })
+
+  it('adds bundles, journal, customer photos, and loyalty tables with starter posts', () => {
+    const tier3 = fs.readFileSync(path.join(migrationDir, migrationFiles[4]), 'utf8')
+    assert.match(tier3, /CREATE TABLE IF NOT EXISTS "Bundle"/)
+    assert.match(tier3, /CREATE TABLE IF NOT EXISTS "Post"/)
+    assert.match(tier3, /CREATE TABLE IF NOT EXISTS "CustomerPhoto"/)
+    assert.match(tier3, /CREATE TABLE IF NOT EXISTS "LoyaltyTransaction"/)
+    assert.match(tier3, /loyaltyPoints/)
+    assert.match(tier3, /how-to-measure-your-waist/)
+    assert.match(tier3, /ON CONFLICT \("slug"\) DO NOTHING/)
+    assert.doesNotMatch(tier3, /\bDROP\s+(?:TABLE|SCHEMA)\b|\bTRUNCATE\b/i)
   })
 
   it('seeds both payment methods idempotently and keeps Prisma mutation commands fail-closed', () => {

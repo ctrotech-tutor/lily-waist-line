@@ -17,6 +17,7 @@ export const placeOrderSchema = z.object({
     .max(30)
     .transform((value) => (value ? value.toUpperCase() : undefined))
     .optional(),
+  pointsToRedeem: z.number().int().min(0).max(1_000_000).optional().default(0),
   idempotencyKey: z.string().min(8, "Invalid checkout session").max(120),
   expectedTotalCents: z.number().int().min(0).max(100_000_000),
 });

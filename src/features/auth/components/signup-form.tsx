@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,14 +11,25 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ROUTES } from "@/lib/config/routes";
 
+import { REFERRAL_COOKIE_NAME } from "@/features/loyalty/policy";
+
 import { signupAction } from "../actions";
 import { signupSchema, type SignupInput } from "../schemas";
 import { FormAlert, FormField } from "./form-field";
 import { GoogleSignInButton } from "./google-signin-button";
 import { PasswordInput } from "./password-input";
 
-export function SignupForm() {
+export function SignupForm({ referralCode = "" }: { referralCode?: string }) {
   const router = useRouter();
+
+  // Preserve a referral through the Google OAuth round trip. The cookie is
+  // only consulted when a brand-new profile is provisioned server-side.
+  useEffect(() => {
+    const code = referralCode.trim().toUpperCase();
+    if (!code) return;
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${REFERRAL_COOKIE_NAME}=${encodeURIComponent(code)}; Path=/; Max-Age=${60 * 60 * 24 * 30}; SameSite=Lax${secure}`;
+  }, [referralCode]);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -28,7 +39,10 @@ export function SignupForm() {
   } = useForm<SignupInput>({
     resolver: zodResolver(signupSchema),
     mode: "onBlur",
-    defaultValues: { agreeToTerms: undefined as unknown as true },
+    defaultValues: {
+      agreeToTerms: undefined as unknown as true,
+      referralCode: referralCode.toUpperCase(),
+    },
   });
 
   const onSubmit = async (values: SignupInput) => {
@@ -86,6 +100,22 @@ export function SignupForm() {
             placeholder="you@example.com"
             aria-invalid={!!errors.email}
             {...register("email")}
+          />
+        </FormField>
+
+        <FormField
+          id="referralCode"
+          label="Referral code (optional)"
+          hint="Friends get a welcome bonus after their first paid order."
+          error={errors.referralCode?.message}
+        >
+          <Input
+            id="referralCode"
+            autoComplete="off"
+            placeholder="Enter code"
+            aria-invalid={!!errors.referralCode}
+            className="uppercase"
+            {...register("referralCode")}
           />
         </FormField>
 

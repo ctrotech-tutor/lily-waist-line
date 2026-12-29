@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { BadgePercent, Loader2, Lock, MapPin, Package } from "lucide-react";
+import { BadgePercent, Loader2, Lock, MapPin, Package, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
 import { AddressForm } from "@/features/account/components/address-form";
@@ -20,6 +20,10 @@ import {
   type SupportedPaymentMethod,
 } from "@/features/payments/policy";
 import { formatPrice } from "@/features/catalog/pricing";
+import {
+  computeLoyaltyRedemption,
+  maxRedeemablePoints,
+} from "@/features/loyalty/policy";
 import { cn } from "@/lib/utils";
 
 import { placeOrderAction, validateCouponAction } from "../actions";
@@ -35,6 +39,8 @@ interface CheckoutFormProps {
   paymentConfigurations: PaymentConfigurationSummary[];
   items: CartItemSummary[];
   subtotal: number;
+  bundleDiscountAmount: number;
+  loyaltyPoints?: number;
 }
 
 const PAYMENT_LABELS: Record<SupportedPaymentMethod, string> = {
@@ -57,6 +63,8 @@ export function CheckoutForm({
   paymentConfigurations,
   items,
   subtotal,
+  bundleDiscountAmount,
+  loyaltyPoints = 0,
 }: CheckoutFormProps) {
   const router = useRouter();
 
@@ -88,13 +96,40 @@ export function CheckoutForm({
   const [couponError, setCouponError] = React.useState<string | null>(null);
   const [couponPending, setCouponPending] = React.useState(false);
 
+  const [desiredPoints, setDesiredPoints] = React.useState(0);
+
+  const baseTotals = React.useMemo(
+    () =>
+      computeOrderTotals(
+        items.map((item) => ({ unitPrice: item.unitPrice, quantity: item.quantity })),
+        appliedCoupon?.coupon ?? null,
+        { bundleDiscountAmount },
+      ),
+    [items, appliedCoupon, bundleDiscountAmount],
+  );
+
+  const merchandiseRemaining = Math.max(
+    0,
+    baseTotals.subtotal - baseTotals.bundleDiscountAmount - baseTotals.discountAmount,
+  );
+  const maxPoints = maxRedeemablePoints(loyaltyPoints, merchandiseRemaining);
+  const loyaltyRedemption = computeLoyaltyRedemption({
+    balance: loyaltyPoints,
+    requestedPoints: desiredPoints,
+    merchandiseAmount: merchandiseRemaining,
+  });
+
   const totals = React.useMemo(
     () =>
       computeOrderTotals(
         items.map((item) => ({ unitPrice: item.unitPrice, quantity: item.quantity })),
         appliedCoupon?.coupon ?? null,
+        {
+          bundleDiscountAmount,
+          loyaltyDiscountAmount: loyaltyRedemption.discountAmount,
+        },
       ),
-    [items, appliedCoupon],
+    [items, appliedCoupon, bundleDiscountAmount, loyaltyRedemption.discountAmount],
   );
 
   const [serverError, setServerError] = React.useState<string | null>(null);
@@ -156,6 +191,7 @@ export function CheckoutForm({
         addressId,
         paymentMethod: paymentMethod as SupportedPaymentMethod,
         couponCode: appliedCoupon?.code,
+        pointsToRedeem: loyaltyRedemption.pointsUsed,
         idempotencyKey: idempotencyKeyRef.current,
         expectedTotalCents: toCents(totals.total),
       });
@@ -381,10 +417,72 @@ export function CheckoutForm({
             )}
           </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="size-5 text-rose-700" aria-hidden />
+              Loyalty points
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-sm leading-relaxed text-neutral-600">
+              Balance: <span className="font-medium text-neutral-950">{loyaltyPoints.toLocaleString()} points</span>.
+              Every 100 points takes $1.00 off your merchandise. Points never cover shipping.
+            </p>
+            {loyaltyPoints > 0 ? (
+              <>
+                <div className="flex flex-wrap gap-2">
+                  <Input
+                    type="number"
+                    min={0}
+                    max={loyaltyPoints}
+                    step={1}
+                    value={desiredPoints === 0 ? "" : desiredPoints}
+                    onChange={(e) => {
+                      const next = Math.floor(Number(e.target.value) || 0);
+                      setDesiredPoints(Math.max(0, Math.min(loyaltyPoints, next)));
+                    }}
+                    placeholder="Points to use"
+                    aria-label="Loyalty points to use"
+                    className="max-w-44"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setDesiredPoints(maxPoints)}
+                    disabled={maxPoints === 0}
+                  >
+                    Use max
+                  </Button>
+                  {desiredPoints > 0 && (
+                    <Button type="button" variant="ghost" onClick={() => setDesiredPoints(0)}>
+                      Remove
+                    </Button>
+                  )}
+                </div>
+                <p className="text-sm text-neutral-500">
+                  {loyaltyRedemption.pointsUsed > 0 ? (
+                    <>
+                      Using <span className="font-medium text-neutral-900">{loyaltyRedemption.pointsUsed.toLocaleString()} points</span>{" "}
+                      for <span className="font-medium text-emerald-700">−{formatPrice(loyaltyRedemption.discountAmount)}</span> off merchandise.
+                    </>
+                  ) : (
+                    <>You can use up to {maxPoints.toLocaleString()} points on this order.</>
+                  )}
+                </p>
+              </>
+            ) : (
+              <p className="text-sm text-neutral-500">
+                You earn 1 point for every $1 on paid orders. Your points will show here after your first paid order.
+              </p>
+            )}
+          </CardContent>
+        </Card>
       </div>
 
       <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-        <OrderSummaryCard items={items} subtotal={subtotal} totals={totals} />
+        <OrderSummaryCard items={items} subtotal={subtotal} totals={totals} loyaltyPointsRedeemed={loyaltyRedemption.pointsUsed} />
         <Button type="submit" size="lg" className="w-full" disabled={placing || !paymentMethod || !addressId}>
           {placing && <Loader2 className="animate-spin" aria-hidden />}
           {placing ? "Placing order…" : "Place order"}
@@ -402,14 +500,24 @@ function OrderSummaryCard({
   items,
   subtotal,
   totals,
+  loyaltyPointsRedeemed = 0,
 }: {
   items: CartItemSummary[];
   subtotal: number;
   totals: ReturnType<typeof computeOrderTotals> | null;
+  loyaltyPointsRedeemed?: number;
 }) {
   const previewTotals =
     totals ??
-    { subtotal: roundMoney(subtotal), discountAmount: 0, shippingFee: 10, taxAmount: 0, total: roundMoney(subtotal + 10) };
+    {
+      subtotal: roundMoney(subtotal),
+      discountAmount: 0,
+      bundleDiscountAmount: 0,
+      loyaltyDiscountAmount: 0,
+      shippingFee: 10,
+      taxAmount: 0,
+      total: roundMoney(subtotal + 10),
+    };
 
   return (
     <Card>
@@ -457,6 +565,18 @@ function OrderSummaryCard({
             <div className="flex justify-between text-emerald-700">
               <dt>Coupon discount</dt>
               <dd className="font-medium">−{formatPrice(previewTotals.discountAmount)}</dd>
+            </div>
+          )}
+          {previewTotals.bundleDiscountAmount > 0 && (
+            <div className="flex justify-between text-emerald-700">
+              <dt>Bundle savings</dt>
+              <dd className="font-medium">−{formatPrice(previewTotals.bundleDiscountAmount)}</dd>
+            </div>
+          )}
+          {previewTotals.loyaltyDiscountAmount > 0 && (
+            <div className="flex justify-between text-emerald-700">
+              <dt>Loyalty points{loyaltyPointsRedeemed > 0 ? ` (${loyaltyPointsRedeemed.toLocaleString()} pts)` : ""}</dt>
+              <dd className="font-medium">−{formatPrice(previewTotals.loyaltyDiscountAmount)}</dd>
             </div>
           )}
           <div className="flex justify-between">

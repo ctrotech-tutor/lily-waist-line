@@ -55,6 +55,18 @@ export function OrderTotals({ order }: { order: OrderDetail }) {
       value: -order.discountAmount,
     });
   }
+  if (order.bundleDiscountAmount > 0) {
+    rows.push({ label: "Bundle savings", value: -order.bundleDiscountAmount });
+  }
+  if (order.loyaltyDiscountAmount > 0) {
+    rows.push({
+      label:
+        order.loyaltyPointsRedeemed > 0
+          ? `Loyalty points (${order.loyaltyPointsRedeemed.toLocaleString()} pts)`
+          : "Loyalty points",
+      value: -order.loyaltyDiscountAmount,
+    });
+  }
   rows.push({ label: "Shipping", value: order.shippingFee });
   if (order.taxAmount > 0) rows.push({ label: "Tax", value: order.taxAmount });
   rows.push({ label: "Total", value: order.total, strong: true });

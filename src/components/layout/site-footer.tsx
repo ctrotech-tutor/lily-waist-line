@@ -8,6 +8,8 @@ const FOOTER_LINKS = [
   { href: ROUTES.FIT_FINDER, label: "Fit finder" },
   { href: ROUTES.SIZE_GUIDE, label: "Size guide" },
   { href: ROUTES.FAQ, label: "FAQ" },
+  { href: ROUTES.JOURNAL, label: "Journal" },
+  { href: ROUTES.GALLERY, label: "Customer photos" },
   { href: ROUTES.ABOUT, label: "About" },
   { href: ROUTES.CONTACT, label: "Contact" },
   { href: ROUTES.SHIPPING, label: "Shipping" },

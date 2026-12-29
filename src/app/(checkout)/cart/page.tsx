@@ -19,7 +19,7 @@ export default async function CartPage() {
   const user = await requireVerifiedUser();
   const cart = await getCartDetails(user.id).catch((error) => {
     console.error("[cart] query failed:", error);
-    return { items: [], subtotal: 0, itemCount: 0 };
+    return { items: [], subtotal: 0, itemCount: 0, bundleDiscount: { totalDiscount: 0, applied: [] } };
   });
 
   return (
@@ -119,6 +119,15 @@ export default async function CartPage() {
                     <dt className="text-neutral-500">Subtotal ({cart.itemCount} items)</dt>
                     <dd className="font-medium">{formatPrice(cart.subtotal)}</dd>
                   </div>
+                  {cart.bundleDiscount.applied.map((applied) => (
+                    <div key={applied.bundleId} className="flex justify-between text-emerald-700">
+                      <dt>
+                        Bundle savings: {applied.name}
+                        {applied.sets > 1 ? ` ×${applied.sets}` : ""}
+                      </dt>
+                      <dd className="font-medium">−{formatPrice(applied.discountAmount)}</dd>
+                    </div>
+                  ))}
                   <div className="flex justify-between">
                     <dt className="text-neutral-500">Shipping</dt>
                     <dd className="font-medium">{formatPrice(FLAT_SHIPPING_AMOUNT)} flat</dd>
@@ -126,7 +135,10 @@ export default async function CartPage() {
                   <div className="flex justify-between border-t border-neutral-100 pt-2 text-base">
                     <dt className="font-semibold text-neutral-950">Estimated total</dt>
                     <dd className="font-semibold text-neutral-950">
-                      {formatPrice(cart.subtotal + FLAT_SHIPPING_AMOUNT)}
+                      {formatPrice(
+                        Math.max(0, cart.subtotal - cart.bundleDiscount.totalDiscount) +
+                          FLAT_SHIPPING_AMOUNT,
+                      )}
                     </dd>
                   </div>
                 </dl>

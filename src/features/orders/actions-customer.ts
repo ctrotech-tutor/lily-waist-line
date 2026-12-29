@@ -15,6 +15,8 @@ import {
   writeAuditLog,
 } from "@/lib/security";
 
+import { refundOrderRedemption } from "@/features/loyalty/service";
+
 import { canCustomerCancelOrder } from "./policy";
 
 const cancelOrderSchema = z.object({
@@ -40,6 +42,7 @@ export async function cancelOrderAction(input: z.infer<typeof cancelOrderSchema>
           select: {
             id: true,
             userId: true,
+            loyaltyPointsRedeemed: true,
             paymentStatus: true,
             fulfillmentStatus: true,
           },
@@ -70,6 +73,7 @@ export async function cancelOrderAction(input: z.infer<typeof cancelOrderSchema>
         }
 
         await restockOrderInTransaction(client, order.id, now);
+        await refundOrderRedemption(client, order);
         await client.paymentProof.updateMany({
           where: { orderId: order.id, status: "PENDING" },
           data: {
