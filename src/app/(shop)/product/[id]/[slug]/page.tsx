@@ -1,0 +1,137 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { ChevronRight } from "lucide-react";
+
+import { ProductGallery } from "@/features/catalog/components/product-gallery";
+import { ProductGrid } from "@/features/catalog/components/product-grid";
+import { VariantSelector } from "@/features/catalog/components/variant-selector";
+import {
+  getCatalogProducts,
+  getProductById,
+  getWishlistProductIds,
+} from "@/features/catalog/queries";
+import { getCurrentUser } from "@/lib/auth";
+import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
+
+interface ProductPageProps {
+  params: Promise<{ id: string; slug: string }>;
+}
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const product = await getProductById(id).catch(() => null);
+  if (!product) return { title: "Product — Lily Waist Line" };
+  return {
+    title: `${product.name} — Lily Waist Line`,
+    description: product.shortDescription || product.description.slice(0, 160),
+  };
+}
+
+export default async function ProductPage({ params }: ProductPageProps) {
+  const { id, slug } = await params;
+
+  const product = await getProductById(id).catch((error) => {
+    console.error("[product] query failed:", error);
+    return null;
+  });
+  if (!product) notFound();
+
+  // Canonical slug redirect (legacy SEO behavior).
+  if (slug !== product.slug) {
+    redirect(ROUTE_BUILDERS.product(product.id, product.slug));
+  }
+
+  const user = await getCurrentUser().catch(() => null);
+  const wishlistIds = user
+    ? await getWishlistProductIds(user.id).catch(() => [])
+    : [];
+  const isWishlisted = wishlistIds.includes(product.id);
+
+  let related: Awaited<ReturnType<typeof getCatalogProducts>>["products"] = [];
+  try {
+    const result = await getCatalogProducts({ sort: "featured", page: 1, pageSize: 5 });
+    related = result.products.filter((p) => p.id !== product.id).slice(0, 4);
+  } catch (error) {
+    console.error("[product] related query failed:", error);
+  }
+
+  const sizes = [...new Set(product.variants.map((v) => v.size))];
+  const compressions = [...new Set(product.variants.map((v) => v.compressionLevel))];
+  const colors = [...new Set(product.variants.map((v) => v.color).filter(Boolean))];
+
+  return (
+    <div className="space-y-12">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-neutral-500">
+        <Link href={ROUTES.HOME} className="hover:text-rose-800">Home</Link>
+        <ChevronRight className="size-3.5" aria-hidden />
+        <Link href={ROUTES.SHOP} className="hover:text-rose-800">Shop</Link>
+        <ChevronRight className="size-3.5" aria-hidden />
+        <span aria-current="page" className="font-medium text-neutral-900">{product.name}</span>
+      </nav>
+
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <ProductGallery images={product.images} productName={product.name} />
+
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <h1 className="font-serif text-3xl leading-tight tracking-tight text-neutral-950 sm:text-4xl">
+              {product.name}
+            </h1>
+            {product.shortDescription && (
+              <p className="leading-relaxed text-neutral-600">{product.shortDescription}</p>
+            )}
+          </div>
+
+          <VariantSelector product={product} isWishlisted={isWishlisted} />
+        </div>
+      </div>
+
+      {(product.description || sizes.length > 0) && (
+        <section className="grid gap-8 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[2fr_1fr]">
+          <div className="space-y-3">
+            <h2 className="font-serif text-xl text-neutral-950">About this trainer</h2>
+            <p className="whitespace-pre-line leading-relaxed text-neutral-600">
+              {product.description}
+            </p>
+          </div>
+          <div className="space-y-4 text-sm">
+            {sizes.length > 0 && (
+              <div>
+                <h3 className="font-medium text-neutral-900">Sizes</h3>
+                <p className="mt-1 text-neutral-600">{sizes.join(", ")}</p>
+              </div>
+            )}
+            {compressions.length > 0 && (
+              <div>
+                <h3 className="font-medium text-neutral-900">Compression levels</h3>
+                <p className="mt-1 text-neutral-600">{compressions.join(", ")}</p>
+              </div>
+            )}
+            {colors.length > 0 && (
+              <div>
+                <h3 className="font-medium text-neutral-900">Colors</h3>
+                <p className="mt-1 text-neutral-600">{colors.join(", ")}</p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section className="space-y-5">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="font-serif text-2xl tracking-tight text-neutral-950">You may also like</h2>
+            <Link
+              href={ROUTES.SHOP}
+              className="text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+            >
+              Shop all
+            </Link>
+          </div>
+          <ProductGrid products={related} wishlistIds={wishlistIds} />
+        </section>
+      )}
+    </div>
+  );
+}

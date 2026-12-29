@@ -3,7 +3,7 @@ import { describe, it } from 'node:test'
 import {
   isLoginEmailUnchanged,
   updateProfileSchema,
-} from '../../lib/validators/account/update-profile'
+} from '../../src/features/account/schemas.ts'
 
 describe('account profile policy', () => {
   it('trims profile fields and allows an optional phone number', () => {

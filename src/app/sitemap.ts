@@ -1,0 +1,54 @@
+import type { MetadataRoute } from "next";
+
+import prisma from "@/lib/db/prisma";
+import { getAppUrl } from "@/lib/config/site";
+import { ROUTES } from "@/lib/config/routes";
+
+export const dynamic = "force-dynamic";
+
+/** Static pages + active products (DB failures degrade to static-only). */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = getAppUrl();
+
+  const staticPaths = [
+    ROUTES.HOME,
+    ROUTES.SHOP,
+    ROUTES.ABOUT,
+    ROUTES.CONTACT,
+    ROUTES.SHIPPING,
+    ROUTES.RETURNS,
+    ROUTES.PRIVACY,
+    ROUTES.TERMS,
+  ];
+
+  let productEntries: MetadataRoute.Sitemap = [];
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = prisma as any;
+    const products = await db.product.findMany({
+      where: { status: "ACTIVE", deletedAt: null },
+      select: { id: true, slug: true, updatedAt: true },
+      orderBy: { createdAt: "desc" },
+      take: 500,
+    });
+    productEntries = products.map(
+      (product: { id: string; slug: string; updatedAt: Date | string }) => ({
+        url: `${base}/product/${product.id}/${product.slug}`,
+        lastModified:
+          product.updatedAt instanceof Date
+            ? product.updatedAt
+            : new Date(String(product.updatedAt)),
+      }),
+    );
+  } catch {
+    productEntries = [];
+  }
+
+  return [
+    ...staticPaths.map((path) => ({
+      url: path === "/" ? base : `${base}${path}`,
+      lastModified: new Date(),
+    })),
+    ...productEntries,
+  ];
+}

@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { verifyPaymentSchema } from "../../lib/validators/admin/verify-payment";
+import { verifyPaymentSchema } from "../../src/features/payments/schemas.ts";
 import {
   getAvailablePaymentMethods,
   getPaymentDestination,
   isPaymentMethodAllowedForCountry,
   type PaymentMethodConfiguration,
-} from "../../lib/services/payment-policy";
+} from "../../src/features/payments/policy.ts";
 
 const cashApp: PaymentMethodConfiguration = {
   paymentMethod: "CASH_APP",
