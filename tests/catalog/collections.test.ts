@@ -23,6 +23,16 @@ const sculpt = {
   slug: 'sculpting-classic-waist-trainer',
   shortDescription: 'Our signature firm-control trainer for an instantly sculpted silhouette.',
 }
+const thermal = {
+  name: 'Thermal Workout Waist Trainer',
+  slug: 'thermal-workout-waist-trainer',
+  shortDescription: 'A flexible workout trainer built for training days.',
+}
+const underbust = {
+  name: 'Underbust Support Trainer',
+  slug: 'underbust-support-trainer',
+  shortDescription: 'Structured longline support that leaves room to breathe.',
+}
 const plain = {
   name: 'Core Trainer',
   slug: 'core-trainer',
@@ -43,6 +53,14 @@ describe('goal collections', () => {
       collectionsForProduct(sculpt).map((c) => c.slug),
       ['sculpt'],
     )
+    assert.deepEqual(
+      collectionsForProduct(thermal).map((c) => c.slug),
+      ['sculpt'],
+    )
+    assert.deepEqual(
+      collectionsForProduct(underbust).map((c) => c.slug),
+      ['everyday'],
+    )
     assert.deepEqual(collectionsForProduct(plain), [])
   })
 
@@ -59,10 +77,10 @@ describe('goal collections', () => {
   it('filters a catalog list preserving order', () => {
     const collection = getGoalCollection('everyday')
     assert.ok(collection)
-    const filtered = filterByCollection([postpartum, everyday, sculpt, plain], collection)
+    const filtered = filterByCollection([postpartum, everyday, sculpt, thermal, underbust, plain], collection)
     assert.deepEqual(
       filtered.map((p) => p.slug),
-      ['everyday-comfort-waist-trainer'],
+      ['everyday-comfort-waist-trainer', 'underbust-support-trainer'],
     )
   })
 
