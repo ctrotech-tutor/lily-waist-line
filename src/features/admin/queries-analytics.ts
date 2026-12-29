@@ -121,6 +121,7 @@ export async function getAdminAnalytics(now: Date = new Date()): Promise<AdminAn
     prisma.cartItem.groupBy({
       by: ["userId"],
       _max: { updatedAt: true },
+      orderBy: { _max: { updatedAt: "asc" } },
       take: 500,
     }) as unknown as Promise<
       Array<{ userId: string; _max: { updatedAt: Date | string | null } }>
