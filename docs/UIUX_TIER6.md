@@ -253,3 +253,18 @@ globals.css, mirroring the unscrolled header height) so the
 transparent nav truly sits on the photo, exactly like the sample.
 The previous steps photo was removed; mobile keeps the photo as an
 edge-to-edge band under the copy.
+
+### Hero polish: icon search, grain, no badge (same day)
+
+Three refinements from owner review. The navbar search box became an
+icon button (`header-search-toggle.tsx`) that drops a panel holding
+the existing live-suggestion search, so the bar stays clean while
+search remains one tap away on every page and screen size; the
+mobile always-visible search row was removed and the
+`--hero-under-header` offsets retuned to the shorter bar. The
+rotating circular badge was removed from the hero (desktop and
+mobile) along with its spin utility. A subtle SVG film-grain layer
+(`hero-noise`, blend overlay) now sits over the hero photo for an
+editorial finish, and the hero copy stack uses an intentional rhythm
+(headline and subcopy grouped tighter, wider gaps before the search
+pill, pills, and proof row) so the block reads calmer.

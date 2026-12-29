@@ -7,7 +7,7 @@ import { GOAL_COLLECTIONS } from "@/features/catalog/collections";
 import { getCurrentUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
-import { HeaderSearch } from "./header-search";
+import { HeaderSearchToggle } from "./header-search-toggle";
 import { HeaderShell } from "./header-shell";
 import { MobileNav } from "./mobile-nav";
 
@@ -107,12 +107,9 @@ export async function SiteHeader() {
             ))}
           </nav>
 
-          <div className="hidden min-w-0 flex-1 px-3 md:block lg:max-w-sm">
-            <HeaderSearch />
-          </div>
-
           <div className="flex items-center gap-1.5">
             <MobileNav links={NAV_LINKS} signedIn={Boolean(user)} />
+            <HeaderSearchToggle />
             <Link
               href={ROUTES.WISHLIST}
               aria-label="Wishlist"
@@ -149,9 +146,6 @@ export async function SiteHeader() {
               </Link>
             )}
           </div>
-        </div>
-        <div className="pt-3 md:hidden">
-          <HeaderSearch />
         </div>
       </HeaderShell>
     </>
