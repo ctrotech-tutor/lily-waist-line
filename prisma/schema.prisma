@@ -72,6 +72,8 @@ model User {
   role Role @default(CUSTOMER)
   emailVerified Boolean @default(false)
   lastCartReminderAt DateTime?
+  lastLoyaltyReminderAt DateTime?
+  lastReferralInviteAt DateTime?
   isActive Boolean @default(true)
   deletedAt DateTime?
   createdAt DateTime @default(now())
@@ -289,6 +291,7 @@ model Order {
   fulfilledAt DateTime?
   paymentReminderEarlyAt DateTime?
   paymentReminderFinalAt DateTime?
+  postDeliveryPromptSentAt DateTime?
   metadata Json?
   locale String @default("en")
   createdAt DateTime @default(now())
@@ -346,6 +349,7 @@ model PaymentProof {
   rejectionReason String?
   reviewedById String?
   reviewedAt DateTime?
+  receiptEmailSentAt DateTime?
   uploadedAt DateTime @default(now())
 
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)

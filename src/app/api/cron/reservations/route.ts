@@ -7,6 +7,7 @@ import {
   sendPaymentReminders,
   sweepExpiredReservations,
 } from "@/features/inventory/service";
+import { runLifecycleSweeps } from "@/features/lifecycle/service";
 import { serverEnv } from "@/lib/env/server";
 
 /**
@@ -19,6 +20,8 @@ import { serverEnv } from "@/lib/env/server";
  *    awaiting review) are cancelled and their stock restocked.
  * 3. Payment reminders for unpaid orders at 6h (EARLY) and 20h (FINAL),
  *    sent before the expiry sweep so the final reminder lands in time.
+ * 4. Lifecycle prompts: post-delivery review/photo prompts and dormant
+ *    customer loyalty reminders. These are best-effort and idempotent.
  */
 export const dynamic = "force-dynamic";
 
@@ -51,6 +54,10 @@ export async function GET(request: NextRequest) {
       console.error("[cron:reservations] cart reminders failed:", error);
       return 0;
     });
+    const lifecycle = await runLifecycleSweeps().catch((error) => {
+      console.error("[cron:reservations] lifecycle sweeps failed:", error);
+      return { postDeliveryPromptsSent: 0, loyaltyRemindersSent: 0 };
+    });
     const expiredHolds = await sweepExpiredReservations();
     const expiredOrders = await expireUnpaidOrders();
     return NextResponse.json({
@@ -60,6 +67,8 @@ export async function GET(request: NextRequest) {
       remindersSent,
       backInStockSent,
       cartRemindersSent,
+      postDeliveryPromptsSent: lifecycle.postDeliveryPromptsSent,
+      loyaltyRemindersSent: lifecycle.loyaltyRemindersSent,
     });
   } catch (error) {
     console.error("[cron:reservations] sweep failed:", error);

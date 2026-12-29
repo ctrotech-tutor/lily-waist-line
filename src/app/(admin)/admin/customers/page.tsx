@@ -85,6 +85,9 @@ export default async function AdminCustomersPage({ searchParams }: AdminCustomer
                       {customer.orderCount} {customer.orderCount === 1 ? "order" : "orders"}
                     </span>
                     <span className="text-sm text-neutral-500">
+                      {customer.loyaltyPoints.toLocaleString()} pts
+                    </span>
+                    <span className="text-sm text-neutral-500">
                       Joined{" "}
                       {new Date(customer.createdAt).toLocaleDateString("en-US", {
                         month: "short",
