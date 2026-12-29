@@ -520,7 +520,7 @@ function OrderSummaryCard({
     };
 
   return (
-    <Card>
+    <Card className="brand-sheen shadow-soft">
       <CardHeader>
         <CardTitle>Order summary</CardTitle>
       </CardHeader>
@@ -528,7 +528,7 @@ function OrderSummaryCard({
         <ul className="divide-y divide-neutral-100">
           {items.map((item) => (
             <li key={item.id} className="flex items-center gap-3 py-2.5">
-              <span className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-neutral-100">
+              <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-blush shadow-card">
                 {item.product.imageUrl ? (
                   <Image src={item.product.imageUrl} alt="" fill sizes="48px" className="object-cover" />
                 ) : (
@@ -536,7 +536,7 @@ function OrderSummaryCard({
                     <Package className="size-5" aria-hidden />
                   </span>
                 )}
-                <span className="absolute right-0.5 top-0.5 rounded-full bg-neutral-900/80 px-1 text-[10px] font-semibold text-white">
+                <span className="absolute right-0.5 top-0.5 rounded-full bg-rose-800/90 px-1.5 text-[10px] font-bold text-rose-50">
                   {item.quantity}
                 </span>
               </span>

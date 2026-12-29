@@ -39,9 +39,9 @@
   /* Brand surfaces and accents */
   --color-porcelain: #fbf7f1;
   --color-cream: #f6efe6;
-  --color-blush: #f1dfd3;
-  --color-gold: #b08a5a;
-  --color-gold-soft: #d9be96;
+  --color-blush: #f6e3de;
+  --color-gold: #a87f4e;
+  --color-gold-soft: #e3cb9f;
 
   /* Typography: elegant display serif + soft geometric sans */
   --font-serif: var(--font-display-loaded), "Cormorant Garamond", Georgia, serif;

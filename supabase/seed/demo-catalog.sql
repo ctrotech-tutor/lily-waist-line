@@ -44,6 +44,13 @@ join (values
 ) as img(slug, url) on img.slug = p.slug
 where not exists (select 1 from public."ProductImage" pi where pi."productId" = p.id);
 
+insert into public."ProductImage" (id, "productId", url, "storagePath", "altText", "imageType", "isDefault", "sortOrder", "createdAt", "updatedAt")
+select gen_random_uuid()::text, p.id, '/images/brand/detail-fabric.jpg', '/images/brand/detail-fabric.jpg',
+  'Close-up of breathable mesh compression fabric and panel stitching', 'gallery', false, 1, now(), now()
+from public."Product" p
+where exists (select 1 from public."ProductImage" pi where pi."productId" = p.id and pi."isDefault" = true)
+and not exists (select 1 from public."ProductImage" pi where pi."productId" = p.id and pi."sortOrder" = 1);
+
 -- Demo payment recipients + welcome coupon (dev/preview only).
 update public."PaymentConfiguration" set "cashAppHandle" = '$LilyWaistLineDemo', enabled = true, "updatedAt" = now() where "paymentMethod" = 'CASH_APP';
 update public."PaymentConfiguration" set "paypalHandle" = 'lilywaistline-demo', "paypalEmail" = 'payments-demo@lilywaistline.com', enabled = true, "updatedAt" = now() where "paymentMethod" = 'PAYPAL';

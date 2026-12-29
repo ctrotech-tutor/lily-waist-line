@@ -62,11 +62,11 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-3 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-gold-soft/50 text-rose-800 ring-1 ring-gold-soft">
           <BadgeCheck className="size-9" aria-hidden />
         </span>
-        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
-          Order placed. Thank you!
+        <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
+          Order placed. <em className="italic text-rose-700">Thank you!</em>
         </h1>
         <p className="text-sm text-neutral-500">
           Order <span className="font-semibold text-neutral-900">{String(order.orderNumber)}</span>{" "}
@@ -83,7 +83,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
       </div>
 
       {paymentStatus !== "PAID" && (
-        <Card className="border-rose-200">
+        <Card className="brand-sheen border-rose-200/80 shadow-soft">
           <CardHeader>
             <CardTitle>Complete your payment</CardTitle>
           </CardHeader>
@@ -92,7 +92,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
               Send <span className="font-semibold text-neutral-950">{formatPrice(total)}</span>{" "}
               via {isPaypal ? "PayPal" : "Cash App"} to:
             </p>
-            <div className="flex flex-wrap items-center gap-3 rounded-xl bg-neutral-50 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-cream px-4 py-3 ring-1 ring-neutral-200/80">
               <span className="text-base font-semibold text-neutral-950">
                 {String(order.paymentRecipient ?? "Not provided")}
               </span>

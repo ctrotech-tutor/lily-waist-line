@@ -54,11 +54,14 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-2">
-        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
-          Shop waist trainers
+      <div className="space-y-3">
+        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+          <span aria-hidden className="h-px w-10 bg-gold" /> The collection
+        </p>
+        <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
+          Shop waist <em className="italic text-rose-700">trainers</em>
         </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        <p className="max-w-2xl leading-relaxed text-neutral-500">
           Waist trainers with Light, Medium, or High compression. Filter by size, compression, or availability.{" "}
           {total > 0 && (
             <span className="text-neutral-700">
@@ -76,12 +79,12 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           {result && <Pagination filters={filters} totalPages={result.totalPages} />}
         </>
       ) : (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-16 text-center">
-          <span className="flex size-14 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
+        <div className="flex flex-col items-center gap-4 rounded-[2rem] border border-dashed border-rose-300 bg-white px-6 py-16 text-center shadow-card">
+          <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-800">
             <SearchX className="size-7" aria-hidden />
           </span>
           <div className="space-y-1.5">
-            <h2 className="font-serif text-2xl text-neutral-950">No products found</h2>
+            <h2 className="font-serif text-3xl font-medium text-neutral-950">No products found</h2>
             <p className="mx-auto max-w-sm text-sm text-neutral-500">
               {total === 0 && !filters.q && !filters.size && !filters.compression && !filters.availability
                 ? "The catalog is being prepared. Please check back soon."

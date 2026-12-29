@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-neutral-50">
+    <div className="flex min-h-screen flex-col bg-porcelain">
       <SiteHeader />
       <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-5 py-8 lg:py-10">
         {children}

@@ -9,27 +9,30 @@ import { ROUTES } from "@/lib/config/routes";
  */
 export function FitPanel() {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-neutral-950">
-        <Ruler className="size-4 text-rose-700" aria-hidden /> Find your fit
+    <div className="brand-sheen rounded-[1.75rem] border border-rose-200/70 bg-gradient-to-br from-rose-50 to-cream p-6 shadow-card">
+      <h2 className="flex items-center gap-3 font-serif text-2xl font-semibold text-neutral-950">
+        <span className="flex size-9 items-center justify-center rounded-full bg-rose-700 text-rose-50 shadow-soft">
+          <Ruler className="size-4" aria-hidden />
+        </span>
+        Find your fit
       </h2>
       <ul className="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
         <li>
-          <span className="font-medium text-neutral-900">Light</span> is gentle everyday
+          <span className="font-bold text-rose-800">Light</span> is gentle everyday
           shaping for comfort and light structure.
         </li>
         <li>
-          <span className="font-medium text-neutral-900">Medium</span> is the all-rounder for
+          <span className="font-bold text-rose-800">Medium</span> is the all-rounder for
           training days and a firmer feel.
         </li>
         <li>
-          <span className="font-medium text-neutral-900">High</span> gives the firmest sculpt.
+          <span className="font-bold text-rose-800">High</span> gives the firmest sculpt.
           If you are between sizes, size up in High.
         </li>
       </ul>
       <Link
         href={ROUTES.SIZE_GUIDE}
-        className="mt-3 inline-block text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+        className="mt-4 inline-block text-sm font-bold text-rose-800 underline-offset-4 hover:underline"
       >
         Read the size guide and how to measure
       </Link>
@@ -65,8 +68,10 @@ export function ProductTrustRow() {
   return (
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {TRUST_ITEMS.map((item) => (
-        <li key={item.title} className="flex gap-2.5">
-          <item.icon className="mt-0.5 size-5 shrink-0 text-rose-700" aria-hidden />
+        <li key={item.title} className="flex gap-3">
+          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <item.icon className="size-4" aria-hidden />
+          </span>
           <span>
             <span className="block text-sm font-medium text-neutral-950">{item.title}</span>
             <span className="block text-xs leading-relaxed text-neutral-500">{item.text}</span>
