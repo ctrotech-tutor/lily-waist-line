@@ -78,27 +78,23 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-porcelain">
-      <SiteHeader heroDark />
+      <SiteHeader />
 
       <main id="main-content">
         {/* Hero */}
-        <section className="relative -mt-[var(--hero-under-header)] overflow-hidden bg-neutral-950 text-rose-50">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -left-40 top-0 size-[32rem] rounded-full bg-rose-800/25 blur-3xl"
-          />
-          <div className="absolute inset-y-0 right-0 hidden w-[48%] lg:block">
+        <section className="relative -mt-[var(--hero-under-header)] overflow-hidden">
+          <div className="absolute inset-0 hidden lg:block">
             <Image
-              src="/images/brand/hero.jpg"
-              alt="Woman wearing a black sculpting waist trainer against a warm studio backdrop"
+              src="/images/brand/hero-backdrop.jpg"
+              alt="Woman wearing a black waist trainer, seated on stone steps against a warm beige backdrop"
               fill
               priority
-              sizes="(min-width: 1024px) 48vw, 100vw"
-              className="object-cover object-[70%_25%]"
+              sizes="100vw"
+              className="object-cover object-[72%_30%]"
             />
             <div
               aria-hidden
-              className="absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-neutral-950 to-transparent xl:w-64"
+              className="absolute inset-0 bg-gradient-to-r from-porcelain/45 via-porcelain/10 to-transparent"
             />
             <div
               aria-hidden
@@ -110,13 +106,13 @@ export default async function HomePage() {
             <div className="grid lg:grid-cols-12">
               <div className="animate-fade-up space-y-8 lg:col-span-6">
                 <div className="space-y-5">
-                <h1 className="font-sans text-[2.9rem] font-extrabold uppercase leading-[0.98] tracking-tight text-rose-50 sm:text-6xl xl:text-7xl">
+                <h1 className="font-sans text-[2.9rem] font-extrabold uppercase leading-[0.98] tracking-tight text-neutral-950 sm:text-6xl xl:text-7xl">
                   Sculpt your waist.
-                  <em className="block font-serif font-medium normal-case italic tracking-normal text-gold-soft">
+                  <em className="block font-serif font-medium normal-case italic tracking-normal text-rose-600">
                     Feel confident.
                   </em>
                 </h1>
-                <p className="max-w-lg text-lg leading-relaxed text-rose-100/75">
+                <p className="max-w-lg text-lg leading-relaxed text-neutral-600">
                   Premium waist trainers designed for women who want to look
                   sculpted, feel supported, and move comfortably all day. No
                   rolling, no digging, no constant adjusting.
@@ -150,7 +146,7 @@ export default async function HomePage() {
                 </form>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm text-rose-100/60">Popular:</span>
+                  <span className="text-sm text-neutral-500">Popular:</span>
                   {[
                     { label: "Maximum Sculpt", href: "/collections/sculpt" },
                     { label: "Everyday Comfort", href: "/collections/everyday" },
@@ -160,7 +156,7 @@ export default async function HomePage() {
                     <Link
                       key={pill.href}
                       href={pill.href}
-                      className="rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-rose-100 backdrop-blur transition-colors hover:border-gold-soft/50 hover:bg-white/15 hover:text-white"
+                      className="rounded-full border border-neutral-200 bg-white/80 px-4 py-1.5 text-sm font-medium text-neutral-700 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800"
                     >
                       {pill.label}
                     </Link>
@@ -178,7 +174,7 @@ export default async function HomePage() {
                     ].map((avatar) => (
                       <span
                         key={avatar.initials}
-                        className={`flex size-10 items-center justify-center rounded-full text-xs font-bold ring-2 ring-neutral-950 ${avatar.classes}`}
+                        className={`flex size-10 items-center justify-center rounded-full text-xs font-bold ring-2 ring-porcelain ${avatar.classes}`}
                       >
                         {avatar.initials}
                       </span>
@@ -209,10 +205,10 @@ export default async function HomePage() {
                         />
                       ))}
                     </div>
-                    <p className="text-sm text-rose-100/75">
+                    <p className="text-sm text-neutral-600">
                       {reviewSummary && reviewSummary.count > 0 && reviewSummary.average !== null ? (
                         <>
-                          <span className="font-bold text-white">
+                          <span className="font-bold text-neutral-900">
                             {reviewSummary.average.toFixed(1)}/5
                           </span>{" "}
                           from {reviewSummary.count} customer reviews
@@ -231,12 +227,12 @@ export default async function HomePage() {
               className="animate-fade-up relative -mx-5 mt-10 aspect-[4/3] [animation-delay:120ms] sm:aspect-[16/10] lg:hidden"
             >
               <Image
-                src="/images/brand/hero.jpg"
+                src="/images/brand/hero-backdrop.jpg"
                 alt=""
                 fill
                 loading="eager"
                 sizes="100vw"
-                className="object-cover object-[70%_22%]"
+                className="object-cover object-[68%_32%]"
               />
               <div
                 aria-hidden

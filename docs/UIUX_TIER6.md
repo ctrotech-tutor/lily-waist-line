@@ -268,18 +268,3 @@ mobile) along with its spin utility. A subtle SVG film-grain layer
 editorial finish, and the hero copy stack uses an intentional rhythm
 (headline and subcopy grouped tighter, wider gaps before the search
 pill, pills, and proof row) so the block reads calmer.
-
-### Black-theme hero (client feedback, same day)
-
-Client review of the redesign asked for two changes: no AI imagery
-(use the previous real pictures), and a black theme matching the
-logo colors instead of an all-white presentation. The homepage hero
-now uses the previous studio photograph (black sculpting trainer)
-in a full-height right panel over a deep black-bronze ground
-(`neutral-950`) with a bronze glow, porcelain headline with a
-gold-soft italic accent, glass pills, and the same search, proof,
-and trust card. The generated backdrop image was deleted. To keep
-the navbar readable over the dark hero, `SiteHeader` gained a
-`heroDark` variant: while unscrolled over the hero the bar switches
-to light text (hover in soft gold), then returns to the frosted
-light glass once scrolled. Other pages keep the light header.
