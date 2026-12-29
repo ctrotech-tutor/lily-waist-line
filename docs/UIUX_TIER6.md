@@ -180,3 +180,17 @@ a more compact register.
 - Fail-soft data behavior unchanged; redesigns restyle, never rewire logic.
 - Full test suite, lint, typecheck, and production build green per phase.
 - Each phase ships as its own PR with a live preview for review.
+
+## Gold refresh (2026-12-28)
+
+After the rich demo catalog went live, the brand lead accent moved from
+rosewood to the gold of the script logo: the `rose-*` token values in
+`src/app/globals.css` are now a bronze-gold scale (500 is the deep logo
+gold, 600/700 carry text and button contrast, 950 is the dark bronze
+ground), blush is now a warm gold tint, shadows and the brand sheen
+follow, and `--color-gold` (#a87f4e) stays the brighter metallic accent
+for stars and decoration. Token names were kept so every `rose-*`
+utility across the storefront and admin joins the palette without
+per-page rewrites. The gold logo asset was trimmed to its artwork,
+real favicon and app icons were added (dark bronze rounded tiles), and
+the social share image now shows the gold mark on dark bronze.

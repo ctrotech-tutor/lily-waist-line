@@ -1,27 +1,32 @@
 @import "tailwindcss";
 
 /*
- * Lily Waist Line design system (Tier 6)
- * Soft feminine luxury: warm porcelain surfaces, deep rosewood brand color,
- * warm espresso ink, elegant serif display type paired with a soft sans.
+ * Lily Waist Line design system (Tier 6, gold refresh 2026-12-28)
+ * Soft feminine luxury led by the gold script logo: warm porcelain
+ * surfaces, a bronze-gold brand scale, warm espresso ink, elegant
+ * serif display type paired with a soft sans.
  *
  * The rose and neutral scales are intentionally redefined here so every
  * existing rose-*/neutral-* utility across the storefront and admin joins
- * the brand palette without per-page rewrites.
+ * the brand palette without per-page rewrites. Token names stay "rose"
+ * for compatibility; the values are now the bronze-gold scale (500 is
+ * the deep logo gold, 600/700 carry text and button contrast, 950 is
+ * the dark bronze ground). --color-gold (#a87f4e) remains the brighter
+ * metallic accent for icons and decoration.
  */
 @theme {
-  /* Rosewood brand scale */
-  --color-rose-50: #fcf4f2;
-  --color-rose-100: #f8e6e1;
-  --color-rose-200: #f0cbc2;
-  --color-rose-300: #e2a294;
-  --color-rose-400: #cd7663;
-  --color-rose-500: #b25444;
-  --color-rose-600: #9c443a;
-  --color-rose-700: #86363f;
-  --color-rose-800: #6e2b35;
-  --color-rose-900: #551f29;
-  --color-rose-950: #3b141d;
+  /* Bronze-gold brand scale (token names kept for utility compatibility) */
+  --color-rose-50: #faf5ec;
+  --color-rose-100: #f4ecda;
+  --color-rose-200: #e9d9bc;
+  --color-rose-300: #dec493;
+  --color-rose-400: #c7a15e;
+  --color-rose-500: #8f6a34;
+  --color-rose-600: #7d5a2c;
+  --color-rose-700: #6e4f27;
+  --color-rose-800: #583f20;
+  --color-rose-900: #44301a;
+  --color-rose-950: #2e2113;
 
   /*
    * Warm espresso neutrals. Phase 5 contrast proof shifted the mid scale:
@@ -43,7 +48,7 @@
   /* Brand surfaces and accents */
   --color-porcelain: #fbf7f1;
   --color-cream: #f6efe6;
-  --color-blush: #f6e3de;
+  --color-blush: #f6ead6;
   --color-gold: #a87f4e;
   --color-gold-soft: #e3cb9f;
 
@@ -53,9 +58,9 @@
   --font-display: var(--font-display-loaded), "Cormorant Garamond", Georgia, serif;
 
   /* Soft luxury shadows tinted toward the brand ink */
-  --shadow-soft: 0 10px 40px -12px rgb(59 20 29 / 0.18);
-  --shadow-lift: 0 24px 60px -16px rgb(59 20 29 / 0.28);
-  --shadow-card: 0 2px 20px -6px rgb(59 20 29 / 0.12);
+  --shadow-soft: 0 10px 40px -12px rgb(46 33 19 / 0.18);
+  --shadow-lift: 0 24px 60px -16px rgb(46 33 19 / 0.28);
+  --shadow-card: 0 2px 20px -6px rgb(46 33 19 / 0.12);
 
   /* Phase 5 motion tokens */
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -77,7 +82,7 @@
   --foreground: #2e231b;
   --muted: #f5efe7;
   --muted-foreground: #76634f;
-  --primary: #86363f;
+  --primary: #6e4f27;
   --border: #eae0d3;
   --radius: 1rem;
 }
@@ -87,7 +92,7 @@
   --foreground: #faf6f0;
   --muted: #2e231b;
   --muted-foreground: #b49f88;
-  --primary: #f0cbc2;
+  --primary: #e9d9bc;
   --border: #42352b;
 }
 
@@ -120,7 +125,7 @@
    * keep those because utilities layer above base.
    */
   :focus-visible {
-    outline: 3px solid rgb(156 68 58 / 0.55);
+    outline: 3px solid rgb(125 90 44 / 0.55);
     outline-offset: 3px;
   }
 
@@ -145,5 +150,5 @@
 .brand-sheen {
   background-image:
     linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 42%),
-    radial-gradient(120% 90% at 85% 0%, rgb(226 162 148 / 0.35), rgb(226 162 148 / 0) 55%);
+    radial-gradient(120% 90% at 85% 0%, rgb(222 196 147 / 0.35), rgb(222 196 147 / 0) 55%);
 }
