@@ -236,3 +236,18 @@ line-before-text eyebrow label was removed from the hero entirely,
 and the gold dash line was removed from every remaining eyebrow
 label site-wide (29 occurrences across shop, account, checkout, and
 content pages); the label text itself stays where it names a section.
+
+### Seamless backdrop hero (same day)
+
+Studying the reference sample again: its hero is one seamless photo
+(plain backdrop built into the left of the frame, model seated right)
+and its transparent navbar floats directly on that photo. A second
+generated image was composed that way (empty warm beige negative
+space left, model on stone steps right) and now serves as the full
+hero background on desktop with only a whisper of porcelain gradient
+for text contrast. The homepage hero pulls up under the sticky
+header by a per-breakpoint offset (`--hero-under-header` in
+globals.css, mirroring the unscrolled header height) so the
+transparent nav truly sits on the photo, exactly like the sample.
+The previous steps photo was removed; mobile keeps the photo as an
+edge-to-edge band under the copy.

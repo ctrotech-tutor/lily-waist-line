@@ -106,31 +106,27 @@ export default async function HomePage() {
 
       <main id="main-content">
         {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -left-40 top-10 size-[30rem] rounded-full bg-blush/50 blur-3xl"
-          />
-          <div className="absolute inset-y-0 right-0 hidden w-[57%] lg:block xl:w-[55%]">
+        <section className="relative -mt-[var(--hero-under-header)] overflow-hidden">
+          <div className="absolute inset-0 hidden lg:block">
             <Image
-              src="/images/brand/hero-editorial.jpg"
-              alt="Woman wearing a black waist trainer and leggings, seated on warm stone steps"
+              src="/images/brand/hero-backdrop.jpg"
+              alt="Woman wearing a black waist trainer, seated on stone steps against a warm beige backdrop"
               fill
               priority
-              sizes="(min-width: 1024px) 57vw, 100vw"
-              className="object-cover object-[68%_38%]"
+              sizes="100vw"
+              className="object-cover object-[72%_30%]"
             />
             <div
               aria-hidden
-              className="absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-porcelain via-porcelain/40 to-transparent xl:w-64"
+              className="absolute inset-0 bg-gradient-to-r from-porcelain/45 via-porcelain/10 to-transparent"
             />
             <HeroBadge
               circleId="hero-badge-circle-desktop"
-              className="absolute left-8 top-16 z-10 xl:left-20 xl:top-24"
+              className="absolute right-[5%] top-44 z-10 xl:top-52"
             />
           </div>
 
-          <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-12 sm:pt-16 lg:pb-28 lg:pt-24">
+          <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-[calc(var(--hero-under-header)_+_2.5rem)] lg:pb-28 lg:pt-[calc(var(--hero-under-header)_+_4rem)]">
             <div className="grid lg:grid-cols-12">
               <div className="animate-fade-up space-y-7 lg:col-span-6">
                 <h1 className="font-sans text-[2.9rem] font-extrabold uppercase leading-[0.98] tracking-tight text-neutral-950 sm:text-6xl xl:text-7xl">
@@ -253,12 +249,12 @@ export default async function HomePage() {
               className="animate-fade-up relative -mx-5 mt-10 aspect-[4/3] [animation-delay:120ms] sm:aspect-[16/10] lg:hidden"
             >
               <Image
-                src="/images/brand/hero-editorial.jpg"
+                src="/images/brand/hero-backdrop.jpg"
                 alt=""
                 fill
                 loading="eager"
                 sizes="100vw"
-                className="object-cover object-[65%_32%]"
+                className="object-cover object-[68%_32%]"
               />
               <HeroBadge
                 circleId="hero-badge-circle-mobile"
