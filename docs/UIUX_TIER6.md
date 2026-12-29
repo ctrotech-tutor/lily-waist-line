@@ -211,8 +211,10 @@ kept its current design.
 ### Navbar refresh (same day)
 
 The storefront header lost its bottom border and became transparent
-at rest: a slim dark-bronze announcement bar scrolls away, and the
-sticky bar turns frosted porcelain glass with a soft shadow and
+at rest (the announcement strip that used to sit above it was
+removed entirely later the same day at owner request; the shipping
+and returns facts remain in the hero trust card), and the sticky
+bar turns frosted porcelain glass with a soft shadow and
 slightly tighter padding once the page scrolls. Desktop nav links
 carry a growing gold underline, and Collections gained a hover and
 focus dropdown listing the three goal collections plus a shop-all
