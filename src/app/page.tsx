@@ -5,6 +5,8 @@ import { ArrowRight, BookOpen, Camera, RotateCcw, ShieldCheck, Sparkles, Truck }
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Reveal } from "@/components/ui/reveal";
 import { filterByCollection, GOAL_COLLECTIONS } from "@/features/catalog/collections";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { RecentlyViewedRail } from "@/features/catalog/components/recently-viewed-rail";
@@ -83,7 +85,7 @@ export default async function HomePage() {
             className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-blush/70 blur-3xl"
           />
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-2 lg:pb-24 lg:pt-20">
-            <div className="space-y-7">
+            <div className="animate-fade-up space-y-7">
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
                 <span aria-hidden className="h-px w-10 bg-gold" />
                 Waist trainers & sculptwear
@@ -117,7 +119,7 @@ export default async function HomePage() {
               </ul>
             </div>
 
-            <div className="relative">
+            <div className="animate-fade-up relative [animation-delay:120ms]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-lift">
                 <Image
                   src="/images/brand/hero.jpg"
@@ -172,17 +174,19 @@ export default async function HomePage() {
             {featured.length > 0 ? (
               <ProductGrid products={featured} wishlistIds={wishlistIds} />
             ) : (
-              <div className="rounded-[2rem] border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
-                <p className="font-serif text-2xl text-neutral-900">New styles are on the way</p>
-                <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-neutral-500">
-                  We&apos;re stocking new styles now. Check the shop page for what&apos;s available today.
-                </p>
-              </div>
+              <EmptyState
+                icon={Sparkles}
+                title="New styles are on the way"
+                titleLevel={3}
+                description="We are stocking new styles now. Check the shop page for what is available today."
+              />
             )}
           </div>
         </section>
 
-        <BundleShowcase bundles={bundles} />
+        <Reveal>
+          <BundleShowcase bundles={bundles} />
+        </Reveal>
 
         {/* Shop by goal */}
         <section className="mx-auto max-w-7xl px-5 py-20">
@@ -208,14 +212,14 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {GOAL_COLLECTIONS.map((collection) => {
+            {GOAL_COLLECTIONS.map((collection, index) => {
               const count = filterByCollection(allProducts, collection).length;
               const image = COLLECTION_IMAGES[collection.slug] ?? "/images/brand/product-sculpt.jpg";
               return (
+                <Reveal key={collection.slug} className="h-full" delay={index * 70}>
                 <Link
-                  key={collection.slug}
                   href={ROUTE_BUILDERS.collection(collection.slug)}
-                  className="group overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                  className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
                   <span className="relative block aspect-[16/10] overflow-hidden bg-blush">
                     <Image
@@ -226,7 +230,7 @@ export default async function HomePage() {
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </span>
-                  <span className="block p-6">
+                  <span className="block flex-1 p-6">
                     <span className="font-serif text-3xl font-medium text-neutral-950">
                       {collection.name}
                     </span>
@@ -244,11 +248,13 @@ export default async function HomePage() {
                     </span>
                   </span>
                 </Link>
+                </Reveal>
               );
             })}
           </div>
 
           {/* Fit finder band */}
+          <Reveal>
           <div className="brand-sheen mt-14 grid overflow-hidden rounded-[2.5rem] bg-neutral-950 text-white shadow-lift lg:grid-cols-2">
             <div className="relative min-h-64">
               <Image
@@ -281,18 +287,21 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </section>
 
         {/* Perks */}
         <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 sm:grid-cols-3">
-          {PERKS.map((perk) => (
-            <div key={perk.title} className="flex flex-col items-center gap-3 text-center">
+          {PERKS.map((perk, index) => (
+            <Reveal key={perk.title} delay={index * 80}>
+            <div className="flex flex-col items-center gap-3 text-center">
               <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-800 shadow-card">
                 <perk.icon className="size-6" aria-hidden />
               </span>
               <h3 className="font-serif text-2xl font-medium text-neutral-950">{perk.title}</h3>
               <p className="max-w-xs text-sm leading-relaxed text-neutral-500">{perk.text}</p>
             </div>
+            </Reveal>
           ))}
         </section>
 
@@ -300,6 +309,7 @@ export default async function HomePage() {
           <section className="border-t border-neutral-200/70 bg-cream/70">
             <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-2">
               {latestPost && (
+                <Reveal>
                 <div>
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
                     <BookOpen className="size-4" aria-hidden /> From the journal
@@ -319,9 +329,11 @@ export default async function HomePage() {
                     </Link>
                   </div>
                 </div>
+                </Reveal>
               )}
 
               {customerPhotos.length > 0 && (
+                <Reveal delay={90}>
                 <div>
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
                     <Camera className="size-4" aria-hidden /> Worn by customers
@@ -352,6 +364,7 @@ export default async function HomePage() {
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                   </Link>
                 </div>
+                </Reveal>
               )}
             </div>
           </section>

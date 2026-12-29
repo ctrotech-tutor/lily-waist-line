@@ -32,7 +32,7 @@ export function TrackingTimeline({ order }: TrackingTimelineProps) {
   if (order.fulfillmentStatus === "CANCELLED") {
     return (
       <div className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-cream px-4 py-3.5 text-sm leading-relaxed text-neutral-600">
-        <XCircle className="size-5 shrink-0 text-neutral-400" aria-hidden />
+        <XCircle className="size-5 shrink-0 text-neutral-500" aria-hidden />
         This order was cancelled. If you paid and need help, please contact support.
       </div>
     );
@@ -108,7 +108,7 @@ export function TrackingTimeline({ order }: TrackingTimelineProps) {
             <span
               className={cn(
                 "block text-sm font-semibold tracking-tight",
-                step.state === "upcoming" ? "text-neutral-400" : "text-neutral-950",
+                step.state === "upcoming" ? "text-neutral-500" : "text-neutral-950",
               )}
             >
               {step.label}

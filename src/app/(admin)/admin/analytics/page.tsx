@@ -406,7 +406,7 @@ export default async function AdminAnalyticsPage() {
                         >
                           {run.status}
                         </span>
-                        <span className="ml-auto text-xs text-neutral-400">
+                        <span className="ml-auto text-xs text-neutral-500">
                           {formatDateTime(run.startedAt)}
                         </span>
                       </div>
@@ -455,7 +455,7 @@ export default async function AdminAnalyticsPage() {
                     <li key={`${failure.createdAt}-${index}`} className="py-2.5 text-sm">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-medium text-neutral-950">{failure.triggerName}</span>
-                        <span className="ml-auto text-xs text-neutral-400">
+                        <span className="ml-auto text-xs text-neutral-500">
                           {formatDateTime(failure.createdAt)}
                         </span>
                       </div>

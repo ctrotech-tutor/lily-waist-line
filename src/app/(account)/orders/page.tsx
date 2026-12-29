@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, PackageSearch } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { OrderCard } from "@/features/orders/components/order-card";
 import { getUserOrders } from "@/features/orders/queries";
 import { requireUser } from "@/lib/auth";
@@ -39,17 +40,12 @@ export default async function OrdersPage() {
       </div>
 
       {orders.length === 0 ? (
-        <div className="brand-sheen flex flex-col items-center gap-5 rounded-[2rem] border border-rose-100 bg-gradient-to-br from-white to-blush/50 px-6 py-16 text-center shadow-soft">
-          <span className="flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-800">
-            <PackageSearch className="size-7" aria-hidden />
-          </span>
-          <div className="space-y-2">
-            <h3 className="font-serif text-3xl tracking-tight text-neutral-950">No orders yet</h3>
-            <p className="mx-auto max-w-sm text-sm leading-relaxed text-neutral-500">
-              When you place an order it will show up here with live payment and tracking
-              status.
-            </p>
-          </div>
+        <EmptyState
+          icon={PackageSearch}
+          title="No orders yet"
+          titleLevel={3}
+          description="When you place an order it will show up here with live payment and tracking status."
+        >
           <div className="flex flex-wrap justify-center gap-3">
             <Link href={ROUTES.SHOP} className={cn(buttonVariants({ size: "lg" }))}>
               Browse the shop <ArrowRight className="size-4" aria-hidden />
@@ -58,7 +54,7 @@ export default async function OrdersPage() {
               Find your fit first
             </Link>
           </div>
-        </div>
+        </EmptyState>
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (

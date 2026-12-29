@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Camera } from "lucide-react";
 
+import { EmptyState } from "@/components/ui/empty-state";
+import { Reveal } from "@/components/ui/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { getPublishedPhotos } from "@/features/photos/queries";
 import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
@@ -36,25 +38,18 @@ export default async function GalleryPage() {
       </div>
 
       {photos.length === 0 ? (
-        <div className="brand-sheen flex flex-col items-center gap-5 rounded-[2rem] border border-rose-100 bg-gradient-to-br from-white to-blush/50 px-6 py-16 text-center shadow-soft">
-          <span className="flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-800">
-            <Camera className="size-7" aria-hidden />
-          </span>
-          <div className="space-y-2">
-            <h2 className="font-serif text-3xl tracking-tight text-neutral-950">
-              The wall is waiting for its first fits
-            </h2>
-            <p className="mx-auto max-w-sm text-sm leading-relaxed text-neutral-500">
-              Delivered customers can share a fit photo from their order page. Order yours,
-              wear it, and this wall could have your first entry.
-            </p>
-          </div>
+        <EmptyState
+          icon={Camera}
+          title="The wall is waiting for its first fits"
+          description="Delivered customers can share a fit photo from their order page. Order yours, wear it, and this wall could have your first entry."
+        >
           <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
             Shop waist trainers <ArrowRight className="size-4" aria-hidden />
           </Link>
-        </div>
+        </EmptyState>
       ) : (
         <>
+          <Reveal>
           <div className="columns-2 gap-5 lg:columns-3 [&_figure]:mb-5">
             {photos.map((photo) => (
               <figure
@@ -90,7 +85,9 @@ export default async function GalleryPage() {
               </figure>
             ))}
           </div>
+          </Reveal>
 
+          <Reveal>
           <div className="brand-sheen flex flex-col items-start justify-between gap-5 overflow-hidden rounded-[2rem] bg-rose-950 px-7 py-9 text-white shadow-lift sm:flex-row sm:items-center sm:px-10">
             <div className="space-y-1.5">
               <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">
@@ -108,6 +105,7 @@ export default async function GalleryPage() {
               Shop trainers <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
+          </Reveal>
         </>
       )}
     </div>

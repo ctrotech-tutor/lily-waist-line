@@ -22,7 +22,7 @@ interface ShopFiltersProps {
 }
 
 const selectClassName =
-  "h-11 rounded-full border border-neutral-300 bg-white px-4 text-sm text-neutral-900 shadow-sm focus-visible:outline-none focus-visible:border-rose-600 focus-visible:ring-2 focus-visible:ring-rose-600/25";
+  "h-11 rounded-full border border-neutral-300 bg-white px-4 text-sm font-medium text-neutral-900 shadow-sm transition-all hover:border-rose-300 focus-visible:outline-none focus-visible:border-rose-700 focus-visible:ring-4 focus-visible:ring-rose-600/20";
 
 const labelClassName = "text-xs font-medium uppercase tracking-wide text-neutral-500";
 
@@ -54,7 +54,7 @@ export function ShopFilters({ filters, facets }: ShopFiltersProps) {
       <form onSubmit={submitSearch} role="search" className="flex gap-2">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-neutral-400"
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-neutral-500"
             aria-hidden
           />
           <input
@@ -63,7 +63,7 @@ export function ShopFilters({ filters, facets }: ShopFiltersProps) {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search waist trainers…"
             aria-label="Search products"
-            className="h-11 w-full rounded-full border border-neutral-300 bg-porcelain pl-10 pr-4 text-sm shadow-sm transition-colors placeholder:text-neutral-400 hover:border-rose-300 focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
+            className="h-11 w-full rounded-full border border-neutral-300 bg-porcelain pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
           />
         </div>
         <Button type="submit" variant="secondary">Search</Button>
@@ -143,7 +143,7 @@ export function ShopFilters({ filters, facets }: ShopFiltersProps) {
               setSearchInput("");
               router.push(ROUTES.SHOP, { scroll: false });
             }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-rose-800 underline-offset-4 hover:bg-rose-50 hover:underline"
           >
             <X className="size-3.5" aria-hidden /> Clear all filters
           </button>

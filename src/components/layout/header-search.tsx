@@ -27,6 +27,12 @@ export function HeaderSearch({ className }: { className?: string }) {
   const [suggestions, setSuggestions] = React.useState<Suggestion[] | null>(null);
   const [open, setOpen] = React.useState(false);
   const wrapperRef = React.useRef<HTMLDivElement | null>(null);
+  const inputRef = React.useRef<HTMLInputElement | null>(null);
+  // The header renders this component twice (desktop + mobile rows), so
+  // ids must be unique per instance for label/ARIA references to be valid.
+  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const inputId = `header-search-input-${uid}`;
+  const panelId = `header-search-panel-${uid}`;
 
   React.useEffect(() => {
     const trimmed = query.trim();
@@ -76,15 +82,16 @@ export function HeaderSearch({ className }: { className?: string }) {
   return (
     <div ref={wrapperRef} className={cn("relative", className)}>
       <form onSubmit={submit} role="search">
-        <label htmlFor="header-search-input" className="sr-only">
+        <label htmlFor={inputId} className="sr-only">
           Search trainers
         </label>
         <Search
-          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-neutral-400"
+          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-neutral-500"
           aria-hidden
         />
         <input
-          id="header-search-input"
+          ref={inputRef}
+          id={inputId}
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -94,12 +101,23 @@ export function HeaderSearch({ className }: { className?: string }) {
           }}
           placeholder="Search trainers"
           autoComplete="off"
-          className="w-full rounded-full border border-neutral-300 bg-white py-2 pl-10 pr-4 text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-rose-700 focus:ring-2 focus:ring-rose-100"
+          className="h-11 w-full rounded-full border border-neutral-300 bg-white pl-10 pr-4 text-sm text-neutral-900 shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         />
       </form>
 
       {showPanel && (
-        <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl">
+        <div
+          id={panelId}
+          role="region"
+          aria-label="Search suggestions"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setOpen(false);
+              inputRef.current?.focus();
+            }
+          }}
+          className="animate-fade-up absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-rose-100 bg-white shadow-lift"
+        >
           {suggestions.length > 0 ? (
             <>
               <ul className="max-h-80 divide-y divide-neutral-100 overflow-y-auto">
@@ -108,7 +126,7 @@ export function HeaderSearch({ className }: { className?: string }) {
                     <Link
                       href={ROUTE_BUILDERS.product(suggestion.id, suggestion.slug)}
                       onClick={() => setOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-rose-50"
+                      className="flex min-h-14 items-center gap-3 rounded-xl px-4 py-2.5 transition-colors hover:bg-rose-50 focus-visible:bg-rose-50"
                     >
                       {suggestion.imageUrl ? (
                         <Image
@@ -119,7 +137,7 @@ export function HeaderSearch({ className }: { className?: string }) {
                           className="size-10 shrink-0 rounded-lg object-cover"
                         />
                       ) : (
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-400">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-500">
                           <Search className="size-4" aria-hidden />
                         </span>
                       )}
@@ -139,14 +157,14 @@ export function HeaderSearch({ className }: { className?: string }) {
               <Link
                 href={`${ROUTES.SHOP}?q=${encodeURIComponent(query.trim())}`}
                 onClick={() => setOpen(false)}
-                className="block bg-neutral-50 px-4 py-2.5 text-center text-sm font-semibold text-rose-700 transition-colors hover:bg-rose-50"
+                className="block bg-rose-50/70 px-4 py-3 text-center text-sm font-semibold text-rose-700 transition-colors hover:bg-rose-50"
               >
                 See all results for “{query.trim()}”
               </Link>
             </>
           ) : (
             <div className="flex items-center gap-3 px-4 py-4 text-sm text-neutral-600">
-              <SearchX className="size-5 shrink-0 text-neutral-400" aria-hidden />
+              <SearchX className="size-5 shrink-0 text-neutral-500" aria-hidden />
               <span>
                 Nothing matches “{query.trim()}” yet. Try “sculpt”, “comfort”, or browse the{" "}
                 <Link

@@ -190,7 +190,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
               <dd className="font-semibold text-neutral-950">{formatPrice(total)}</dd>
             </div>
           </dl>
-          <p className="text-xs leading-relaxed text-neutral-400">
+          <p className="text-xs leading-relaxed text-neutral-500">
             Shipping to {String(order.shippingFirstName)} {String(order.shippingLastName)},{" "}
             {String(order.shippingAddressLine1)}, {String(order.shippingCity)},{" "}
             {String(order.shippingState)} {String(order.shippingPostalCode)},{" "}
@@ -216,7 +216,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
                       key={proof.id}
                       className="flex flex-wrap items-center gap-3 rounded-xl border border-neutral-200 px-4 py-3 text-sm"
                     >
-                      <ImageIcon className="size-4 shrink-0 text-neutral-400" aria-hidden />
+                      <ImageIcon className="size-4 shrink-0 text-neutral-500" aria-hidden />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium text-neutral-900">
                           {proof.fileName}

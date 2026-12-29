@@ -58,7 +58,7 @@ export function RecentlyViewedRail({
                   className="aspect-square w-full rounded-2xl bg-neutral-100 object-cover transition-transform group-hover:scale-[1.02]"
                 />
               ) : (
-                <span className="flex aspect-square w-full items-center justify-center rounded-2xl bg-neutral-100 text-neutral-400">
+                <span className="flex aspect-square w-full items-center justify-center rounded-2xl bg-neutral-100 text-neutral-500">
                   <Search className="size-6" aria-hidden />
                 </span>
               )}

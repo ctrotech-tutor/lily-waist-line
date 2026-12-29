@@ -66,6 +66,7 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
           width={1200}
           height={675}
           priority
+          sizes="(max-width: 768px) calc(100vw - 40px), 672px"
           className="aspect-[16/9] w-full rounded-[2rem] object-cover shadow-lift"
         />
       )}

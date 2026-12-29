@@ -78,7 +78,7 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
 
       <ResendVerificationForm defaultEmail={knownEmail} />
 
-      <p className="text-center text-xs leading-relaxed text-neutral-400">
+      <p className="text-center text-xs leading-relaxed text-neutral-500">
         Can&apos;t find it? Check spam or promotions, then resend above.
       </p>
 

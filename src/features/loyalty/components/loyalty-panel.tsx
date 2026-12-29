@@ -115,7 +115,7 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
                   {transaction.note && (
                     <span className="mt-0.5 block text-sm text-neutral-500">{transaction.note}</span>
                   )}
-                  <span className="mt-0.5 block text-xs text-neutral-400">
+                  <span className="mt-0.5 block text-xs text-neutral-500">
                     {new Date(transaction.createdAt).toLocaleDateString("en-US", {
                       month: "short",
                       day: "numeric",

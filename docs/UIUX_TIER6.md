@@ -37,8 +37,8 @@ stars, thin dividers) so it stays precious.
   detail shots, rosewood selected pills, sheen fit panel), shop and
   collection listings (image cards, split collection hero), cart, checkout
   heading and summary polish, confirmation gold-kissed success moment.
-- Supporting, account, and admin pages shipped in Phases 2, 3, and 4
-  below. Next: the motion, accessibility, and performance proof pass.
+- Supporting, account, admin, and polish pages shipped in Phases 2, 3,
+  4, and 5 below. The Tier 6 sequence is complete.
 
 ## Phase 2: storefront supporting pages (done)
 
@@ -118,12 +118,61 @@ a more compact register.
   moderation, payment verification, fulfillment, and export behavior are
   unchanged. Only presentation, labels, and focus/hover styling moved.
 
-## Phase 5: motion, accessibility, performance proof
+## Phase 5: motion, accessibility, performance proof (done)
 
-Scroll reveals and micro-interactions (respecting reduced motion), skeleton
-loading states, empty states everywhere, keyboard/focus audit, contrast
-checks on the new palette, Lighthouse targets (no CLS from imagery, font
-display swap), mobile pass on every redesigned page.
+- Motion system: `fade-up` keyframes and a progressive `Reveal`
+  component (IntersectionObserver, opacity and transform only, visible
+  by default when JavaScript is unavailable). Applied to the homepage
+  hero and sections, product grids with a short stagger, collections,
+  and the gallery. A global reduced-motion guard collapses animation
+  and transition durations and disables smooth scrolling.
+- Keyboard and focus audit: one base `:focus-visible` outline for every
+  interactive element, with component rings layering above it. The
+  product gallery now implements the full tabs pattern (roving
+  tabindex, arrow/Home/End keys, a labelled tabpanel). Size,
+  compression, color, and star rating groups implement the radio
+  pattern with roving tabindex and disabled skipping. Quantity
+  controls gain a focus-within ring. Remaining light `rose-100` focus
+  rings on hand-rolled fields and selects were normalized to the
+  standard rosewood ring.
+- Mobile navigation: the desktop store nav was hidden below lg with no
+  alternative, so small screens now get an accessible disclosure menu
+  (aria-expanded, Escape to close with focus return, outside-click
+  close, active route highlighting). Header search instances get
+  unique per-instance ids. Touch targets were raised to 44px on header
+  actions, variant pills, star buttons, pagination, shop filters, and
+  account/admin nav rows; pagination wraps instead of overflowing.
+- Contrast proof: the mid neutral scale shifted so body text passes
+  WCAG AA on every light surface. neutral-500 (#76634f) measures 5.36
+  on porcelain, 5.02 on cream, and 4.62 on blush. neutral-400
+  (#97805f) clears 3:1 on porcelain for icons and decoration, and
+  informational small text was swept from neutral-400 to the passing
+  neutral-500. rose-700 measures 7.53 on porcelain and rose-600 5.96.
+  Dark-surface footer text moved to passing neutral steps. Filled
+  stars use the brand gold token (3.61 on white) instead of pale
+  amber. Guarded by `tests/ui/design-system.test.ts`, which parses the
+  palette tokens and asserts these ratios on every change.
+- Loading and empty states: shared rose/blush skeletons
+  (product grid, detail, list, form, checkout) now cover the root,
+  shop, account, checkout, and auth route segments, reserving final
+  layout space. A shared storefront `EmptyState` (brand sheen,
+  circled icon, serif title) replaced the remaining bespoke and plain
+  empty notes across shop, collections, cart, wishlist, account
+  orders, home, reviews, and gallery.
+- Performance proof: every `next/image` fill usage now carries a
+  `sizes` hint (fixed-ratio journal, about, fit finder, size guide,
+  and customer photo images gained correct sizes), every non-fill
+  image carries explicit dimensions, and no raw `img` tags remain.
+  Fill containers keep fixed aspect ratios and brand-tinted grounds,
+  so imagery reserves its space before it loads, and the auth split
+  keeps `priority` on its hero image only (the small logos load
+  normally). Fonts were already
+  on `display: swap` with automatic fallback adjustment. The new UI
+  test scans all source files for raw img tags and unsized fill
+  images, keeping CLS regressions out of future edits.
+- Logic guardrail held: no queries, actions, schemas, prices, stock,
+  cart, checkout, or analytics behavior changed. Interaction patches
+  preserve every existing selection, navigation, and submit path.
 
 ## Guardrails
 

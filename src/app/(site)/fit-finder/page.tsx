@@ -76,6 +76,7 @@ export default async function FitFinderPage({ searchParams }: FitFinderPageProps
               width={1200}
               height={1200}
               priority
+              sizes="(max-width: 1024px) calc(100vw - 40px), 50vw"
               className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
             />
           </div>

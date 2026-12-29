@@ -39,7 +39,7 @@ export function AuthShell({
             alt="A customer in a nude waist trainer and cream cardigan by a sunlit arched window"
             fill
             priority
-            sizes="50vw"
+            sizes="(min-width: 1280px) 50vw, 46vw"
             className="object-cover object-[62%_center]"
           />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-rose-950/30 via-transparent to-porcelain/60" />
@@ -57,7 +57,6 @@ export function AuthShell({
                   alt="Lily Waist Line"
                   width={180}
                   height={60}
-                  priority
                   className="h-10 w-auto object-contain xl:h-11"
                 />
               </Link>
@@ -110,7 +109,6 @@ export function AuthShell({
                 alt="Lily Waist Line"
                 width={140}
                 height={48}
-                priority
                 className="h-11 w-auto object-contain"
               />
             </Link>

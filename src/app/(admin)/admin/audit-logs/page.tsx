@@ -90,7 +90,7 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
 
       <form method="get" action={ROUTES.ADMIN_AUDIT_LOGS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-100/80 bg-white p-3 shadow-card">
         <div className="relative min-w-56 flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" aria-hidden />
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" aria-hidden />
           <Input name="q" defaultValue={filter.q} placeholder="Search entity ID or actor email…" className="pl-9" />
         </div>
         <select name="entity" defaultValue={filter.entity} aria-label="Entity" className={selectClassName}>
@@ -134,13 +134,13 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
                       {log.actorEmail ?? "system"}
                       {log.actorRole ? ` (${log.actorRole.toLowerCase()})` : ""}
                     </span>
-                    <span className="ml-auto text-xs text-neutral-400">
+                    <span className="ml-auto text-xs text-neutral-500">
                       {new Date(log.createdAt).toLocaleString("en-US")}
                       {log.ip ? ` · ${log.ip}` : ""}
                     </span>
                   </div>
                   {log.entityId && (
-                    <p className="mt-1 truncate font-mono text-xs text-neutral-400">{log.entityId}</p>
+                    <p className="mt-1 truncate font-mono text-xs text-neutral-500">{log.entityId}</p>
                   )}
                   <JsonDetails label="After" value={log.after} />
                   <JsonDetails label="Before" value={log.before} />

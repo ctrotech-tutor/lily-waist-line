@@ -84,7 +84,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
 
       <form method="get" action={ROUTES.ADMIN_PRODUCTS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-100/80 bg-white p-3 shadow-card">
         <div className="relative min-w-56 flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" aria-hidden />
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" aria-hidden />
           <Input name="q" defaultValue={filter.q} placeholder="Search name or slug…" className="pl-9" />
         </div>
         <select
@@ -155,7 +155,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
                     >
                       {product.name}
                     </Link>
-                    <span className="block truncate font-mono text-xs text-neutral-400">/{product.slug}</span>
+                    <span className="block truncate font-mono text-xs text-neutral-500">/{product.slug}</span>
                   </span>
                   <span className={productStatusClassName(product.status)}>{product.status}</span>
                   <span className="text-sm text-neutral-500">
@@ -164,7 +164,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
                   <span className="font-serif text-lg font-semibold tracking-tight text-rose-950">
                     {formatPrice(product.basePrice)}
                     {product.compareAtPrice != null && (
-                      <span className="ml-1.5 text-sm font-normal text-neutral-400 line-through">
+                      <span className="ml-1.5 text-sm font-normal text-neutral-500 line-through">
                         {formatPrice(product.compareAtPrice)}
                       </span>
                     )}

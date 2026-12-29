@@ -18,7 +18,7 @@ interface ProductCardProps {
 const STOCK_LABEL = {
   "in-stock": { text: "In stock", dot: "bg-emerald-500", className: "text-emerald-700" },
   "low-stock": { text: "Low stock", dot: "bg-amber-500", className: "text-amber-700" },
-  "out-of-stock": { text: "Out of stock", dot: "bg-neutral-300", className: "text-neutral-400" },
+  "out-of-stock": { text: "Out of stock", dot: "bg-neutral-300", className: "text-neutral-500" },
 } as const;
 
 /** Storefront product card (grid item). Server component + client heart. */
@@ -30,7 +30,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
   const hasPriceRange = product.maxPrice > product.minPrice;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative aspect-[4/5] overflow-hidden bg-blush">
         <Link href={href} aria-label={product.name} className="block size-full">
           {product.defaultImageUrl ? (
@@ -87,21 +87,21 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
         )}
 
         {sizes.length > 0 && (
-          <p className="text-xs uppercase tracking-wide text-neutral-400">
+          <p className="text-xs uppercase tracking-wide text-neutral-500">
             Sizes {sizes.join(" · ")}
           </p>
         )}
 
         <div className="mt-auto flex items-baseline gap-2 pt-1">
           <span className="text-lg font-bold text-neutral-950">
-            {hasPriceRange && <span className="mr-1 text-xs font-normal text-neutral-400">from</span>}
+            {hasPriceRange && <span className="mr-1 text-xs font-normal text-neutral-500">from</span>}
             {formatPrice(product.minPrice, product.currency)}
             {hasPriceRange && (
               <span className="text-neutral-500"> – {formatPrice(product.maxPrice, product.currency)}</span>
             )}
           </span>
           {product.compareAtPrice && product.compareAtPrice > product.minPrice && (
-            <span className="text-sm text-neutral-400 line-through">
+            <span className="text-sm text-neutral-500 line-through">
               {formatPrice(product.compareAtPrice, product.currency)}
             </span>
           )}

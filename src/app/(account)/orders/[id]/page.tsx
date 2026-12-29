@@ -116,7 +116,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
                       <span className="min-w-0 flex-1 truncate font-medium text-neutral-900">
                         {proof.fileName}
                       </span>
-                      <span className="text-xs text-neutral-400">
+                      <span className="text-xs text-neutral-500">
                         {new Date(proof.uploadedAt).toLocaleString("en-US")}
                       </span>
                       <span

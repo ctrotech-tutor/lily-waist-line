@@ -117,7 +117,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
                   {auditLogs.map((log) => (
                     <li key={log.id} className="flex flex-wrap justify-between gap-2">
                       <span className="rounded-lg bg-rose-950 px-2.5 py-1 font-mono text-xs font-bold text-white shadow-sm">{log.action}</span>
-                      <span className="text-xs text-neutral-400">
+                      <span className="text-xs text-neutral-500">
                         {log.actorEmail ? `${log.actorEmail} · ` : ""}
                         {new Date(log.createdAt).toLocaleString("en-US")}
                       </span>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Heart } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getWishlistProducts } from "@/features/catalog/queries";
 import { requireUser } from "@/lib/auth";
@@ -42,18 +43,11 @@ export default async function WishlistPage() {
       {products.length > 0 ? (
         <ProductGrid products={products} wishlistIds={products.map((p) => p.id)} />
       ) : (
-        <div className="brand-sheen flex flex-col items-center gap-5 rounded-[2rem] border border-rose-100 bg-gradient-to-br from-white to-blush/50 px-6 py-16 text-center shadow-soft">
-          <span className="flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-800">
-            <Heart className="size-7" aria-hidden />
-          </span>
-          <div className="space-y-2">
-            <h2 className="font-serif text-3xl tracking-tight text-neutral-950">
-              Nothing saved yet
-            </h2>
-            <p className="mx-auto max-w-sm text-sm leading-relaxed text-neutral-500">
-              Tap the heart on any product to save it here for later.
-            </p>
-          </div>
+        <EmptyState
+          icon={Heart}
+          title="Nothing saved yet"
+          description="Tap the heart on any product to save it here for later."
+        >
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href={ROUTES.SHOP} className={cn(buttonVariants({ size: "lg" }))}>
               Start shopping <ArrowRight className="size-4" aria-hidden />
@@ -62,7 +56,7 @@ export default async function WishlistPage() {
               Browse collections
             </Link>
           </div>
-        </div>
+        </EmptyState>
       )}
     </div>
   );

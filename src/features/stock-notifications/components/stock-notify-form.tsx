@@ -72,7 +72,7 @@ export function StockNotifyForm({ productId, variantId, variantLabel }: StockNot
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@example.com"
           autoComplete="email"
-          className="min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-rose-700 focus:ring-2 focus:ring-rose-100"
+          className="min-h-11 min-w-0 flex-1 rounded-full border border-neutral-300 bg-white px-4 text-sm shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         />
         <Button type="submit" disabled={submitting} className="shrink-0">
           {submitting ? (

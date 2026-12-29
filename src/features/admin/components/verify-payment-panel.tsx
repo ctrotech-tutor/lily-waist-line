@@ -123,7 +123,7 @@ export function VerifyPaymentPanel({ orderId, proofs }: VerifyPaymentPanelProps)
                       rows={2}
                       maxLength={500}
                       placeholder="e.g. Amount doesn't match the order total"
-                      className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-400 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+                      className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
                     />
                     <div className="flex gap-2">
                       <Button

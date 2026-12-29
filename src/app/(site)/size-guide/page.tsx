@@ -106,6 +106,7 @@ export default function SizeGuidePage() {
             width={1200}
             height={1200}
             priority
+            sizes="(max-width: 1024px) calc(100vw - 40px), 50vw"
             className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
           />
         </div>
@@ -212,7 +213,7 @@ export default function SizeGuidePage() {
                       )}
                     />
                   ))}
-                  <span className="ml-2 text-xs font-semibold uppercase tracking-widest text-neutral-400">
+                  <span className="ml-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
                     Firmness
                   </span>
                 </div>
@@ -256,6 +257,7 @@ export default function SizeGuidePage() {
             alt="Close up of soft blush waist trainer fabric and stitching"
             width={900}
             height={1100}
+            sizes="(max-width: 1024px) calc(100vw - 40px), 50vw"
             className="h-full min-h-64 w-full object-cover"
           />
         </div>

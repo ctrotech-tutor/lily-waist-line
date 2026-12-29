@@ -7,6 +7,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
 import { HeaderSearch } from "./header-search";
+import { MobileNav } from "./mobile-nav";
 
 const NAV_LINKS = [
   { href: ROUTES.SHOP, label: "Shop" },
@@ -30,13 +31,13 @@ export async function SiteHeader() {
 
   return (
     <>
-      <div className="bg-neutral-950 px-5 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-100">
+      <div className="bg-neutral-950 px-5 py-2.5 text-center text-[11px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-rose-100">
         Flat $10 tracked shipping on every order
         <span aria-hidden className="mx-3 text-gold-soft">✦</span>
         30-day returns
       </div>
       <header className="sticky top-0 z-40 border-b border-neutral-200/70 bg-porcelain/85 backdrop-blur-md">
-        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-5">
           <Link href={ROUTES.HOME} aria-label="Lily Waist Line home" className="shrink-0">
             <Image
               src="/logo-gold.png"
@@ -44,7 +45,7 @@ export async function SiteHeader() {
               width={160}
               height={54}
               priority
-              className="h-12 w-auto object-contain"
+              className="h-9 w-auto object-contain sm:h-12"
             />
           </Link>
 
@@ -53,7 +54,7 @@ export async function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-rose-700 after:transition-transform after:duration-300 hover:text-rose-800 hover:after:scale-x-100"
+                className="relative rounded-full px-1 py-1 transition-colors after:absolute after:inset-x-1 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-rose-700 after:transition-transform after:duration-300 hover:text-rose-800 hover:bg-rose-50/70 focus-visible:text-rose-800 focus-visible:after:scale-x-100"
               >
                 {link.label}
               </Link>
@@ -65,17 +66,18 @@ export async function SiteHeader() {
           </div>
 
           <div className="flex items-center gap-1.5">
+            <MobileNav links={NAV_LINKS} />
             <Link
               href={ROUTES.WISHLIST}
               aria-label="Wishlist"
-              className="flex size-10 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800"
+              className="hidden size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:bg-rose-50 focus-visible:text-rose-800 sm:flex"
             >
               <Heart className="size-5" aria-hidden />
             </Link>
             <Link
               href={ROUTES.CART}
               aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"}
-              className="relative flex size-10 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800"
+              className="relative flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:bg-rose-50 focus-visible:text-rose-800"
             >
               <ShoppingBag className="size-5" aria-hidden />
               {cartCount > 0 && (
@@ -88,14 +90,14 @@ export async function SiteHeader() {
               <Link
                 href={ROUTES.ACCOUNT}
                 aria-label={`Your account (${user.email})`}
-                className="flex size-10 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800"
+                className="flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:bg-rose-50 focus-visible:text-rose-800"
               >
                 <User className="size-5" aria-hidden />
               </Link>
             ) : (
               <Link
                 href={ROUTES.LOGIN}
-                className="ml-1 hidden rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-rose-50 shadow-soft transition-all hover:-translate-y-px hover:bg-rose-900 sm:block"
+                className="ml-1 hidden min-h-11 items-center rounded-full bg-neutral-950 px-5 text-sm font-semibold text-rose-50 shadow-soft transition-all hover:-translate-y-px hover:bg-rose-900 sm:inline-flex"
               >
                 Sign in
               </Link>

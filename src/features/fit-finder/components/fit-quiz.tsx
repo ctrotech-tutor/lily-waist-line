@@ -262,7 +262,7 @@ export function FitQuiz() {
                 value={waist}
                 onChange={(event) => handleWaistChange(event.target.value)}
                 placeholder="e.g. 30"
-                className="mt-3 w-full max-w-44 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base shadow-card outline-none focus:border-rose-700 focus:ring-4 focus:ring-rose-100"
+                className="mt-3 w-full max-w-44 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base shadow-card outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
               />
               {waistError && <p className="mt-2 text-sm text-rose-700">{waistError}</p>}
             </div>
