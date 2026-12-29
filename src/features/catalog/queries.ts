@@ -305,15 +305,19 @@ export async function getWishlistProducts(userId: string): Promise<ProductSummar
     where: { userId },
     include: {
       product: {
-        where: { status: "ACTIVE", deletedAt: null },
         include: PRODUCT_INCLUDE,
       },
     },
     orderBy: { createdAt: "desc" },
   })) as unknown as Array<{ product: Row | null }>;
 
+  // Prisma 7 cannot filter a to-one relation with `where` in `include`,
+  // so ACTIVE/non-deleted filtering happens here instead.
   return rows
     .map((row) => row.product)
-    .filter((product): product is Row => Boolean(product))
+    .filter(
+      (product): product is Row =>
+        Boolean(product) && product?.status === "ACTIVE" && product?.deletedAt == null,
+    )
     .map((product) => mapProduct(product));
 }
