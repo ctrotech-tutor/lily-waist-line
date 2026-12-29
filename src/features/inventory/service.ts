@@ -4,6 +4,7 @@ import prisma from "@/lib/db/prisma";
 import { ActionError, ERROR_CODES } from "@/lib/security";
 
 import {
+  sendBackInStockEmail,
   sendOrderCancelledEmail,
   sendPaymentReminderEmail,
 } from "@/features/notifications/triggers";
@@ -350,3 +351,101 @@ export async function sendPaymentReminders(now: Date = new Date()): Promise<numb
   }
   return sent;
 }
+
+/**
+ * Email customers who asked for a back-in-stock alert and whose variant
+ * (or, for product-wide signups, any variant) is available again.
+ * Each signup is stamped notifiedAt after sending, so repeated runs
+ * never double-email. Best effort per row.
+ */
+export async function sendBackInStockAlerts(now: Date = new Date()): Promise<number> {
+  const pending = (await prisma.stockNotification.findMany({
+    where: { notifiedAt: null },
+    include: {
+      product: {
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          status: true,
+          variants: {
+            where: { deletedAt: null },
+            select: { stockQuantity: true },
+          },
+        },
+      },
+      variant: {
+        select: {
+          size: true,
+          compressionLevel: true,
+          color: true,
+          stockQuantity: true,
+          deletedAt: true,
+        },
+      },
+    },
+    orderBy: { createdAt: "asc" },
+    take: 100,
+  })) as unknown as Array<{
+    id: string;
+    email: string;
+    productId: string;
+    variantId: string | null;
+    product: {
+      id: string;
+      name: string;
+      slug: string;
+      status: string;
+      variants: Array<{ stockQuantity: number }>;
+    } | null;
+    variant: {
+      size: string;
+      compressionLevel: string;
+      color: string | null;
+      stockQuantity: number;
+      deletedAt: Date | string | null;
+    } | null;
+  }>;
+
+  let sent = 0;
+  for (const signup of pending) {
+    const product = signup.product;
+    if (!product || product.status !== "ACTIVE") continue;
+
+    let variantLabel: string | null = null;
+    let eligible = false;
+    if (signup.variantId) {
+      const variant = signup.variant;
+      if (!variant || variant.deletedAt) continue;
+      eligible = variant.stockQuantity > 0;
+      variantLabel = `${variant.size} · ${variant.compressionLevel}${
+        variant.color ? ` · ${variant.color}` : ""
+      }`;
+    } else {
+      eligible = product.variants.some((variant) => variant.stockQuantity > 0);
+    }
+    if (!eligible) continue;
+
+    try {
+      await sendBackInStockEmail({
+        email: signup.email,
+        productId: product.id,
+        productSlug: product.slug,
+        productName: product.name,
+        variantLabel,
+      });
+      await prisma.stockNotification.update({
+        where: { id: signup.id },
+        data: { notifiedAt: now },
+      });
+      sent += 1;
+    } catch (error) {
+      console.error("[back-in-stock] failed for signup", signup.id, error);
+    }
+  }
+  return sent;
+}
+
+// Abandoned-cart reminders live with the cart feature; re-exported so
+// the cron route has a single sweep surface.
+export { sendCartReminders } from "@/features/cart/reminders";

@@ -6,6 +6,8 @@ import { getCartCount } from "@/features/cart/queries";
 import { getCurrentUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
+import { HeaderSearch } from "./header-search";
+
 /**
  * Storefront header (server component). Shows cart count for signed-in
  * users; cart page itself lands in Phase 5 (badge is live already).
@@ -37,9 +39,15 @@ export async function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Store" className="hidden items-center gap-7 text-sm font-medium text-neutral-700 sm:flex">
+        <nav aria-label="Store" className="hidden items-center gap-6 text-sm font-medium text-neutral-700 lg:flex">
           <Link href={ROUTES.SHOP} className="transition-colors hover:text-rose-800">
             Shop
+          </Link>
+          <Link href={ROUTES.COLLECTIONS} className="transition-colors hover:text-rose-800">
+            Collections
+          </Link>
+          <Link href={ROUTES.FIT_FINDER} className="transition-colors hover:text-rose-800">
+            Fit finder
           </Link>
           <Link href={ROUTES.WISHLIST} className="transition-colors hover:text-rose-800">
             Wishlist
@@ -51,6 +59,10 @@ export async function SiteHeader() {
             About
           </Link>
         </nav>
+
+        <div className="hidden min-w-0 flex-1 px-3 md:block lg:max-w-sm">
+          <HeaderSearch />
+        </div>
 
         <div className="flex items-center gap-1.5">
           <Link
@@ -89,6 +101,9 @@ export async function SiteHeader() {
             </Link>
           )}
         </div>
+        </div>
+        <div className="border-t border-neutral-100 px-5 py-2.5 md:hidden">
+          <HeaderSearch />
         </div>
       </header>
     </>

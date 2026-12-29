@@ -1,0 +1,167 @@
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Search, SearchX } from "lucide-react";
+
+import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
+import { cn } from "@/lib/utils";
+
+interface Suggestion {
+  id: string;
+  name: string;
+  slug: string;
+  imageUrl: string | null;
+  priceLabel: string;
+}
+
+/**
+ * Header search box with live product suggestions. Typing fetches up to
+ * six matching trainers; Enter or "See all results" lands on /shop?q=.
+ */
+export function HeaderSearch({ className }: { className?: string }) {
+  const router = useRouter();
+  const [query, setQuery] = React.useState("");
+  const [suggestions, setSuggestions] = React.useState<Suggestion[] | null>(null);
+  const [open, setOpen] = React.useState(false);
+  const wrapperRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    const trimmed = query.trim();
+    // Panel visibility already requires 2+ chars, so stale results can
+    // stay cached while the box is effectively empty.
+    if (trimmed.length < 2) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      fetch(`/api/search/suggestions?q=${encodeURIComponent(trimmed)}`, {
+        signal: controller.signal,
+      })
+        .then((response) => (response.ok ? response.json() : { suggestions: [] }))
+        .then((data: { suggestions?: Suggestion[] }) => {
+          setSuggestions(data.suggestions ?? []);
+          setOpen(true);
+        })
+        .catch(() => {
+          // Aborted (newer keystroke) or offline: keep the last state.
+        });
+    }, 200);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  React.useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, []);
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    setOpen(false);
+    router.push(`${ROUTES.SHOP}?q=${encodeURIComponent(trimmed)}`);
+  };
+
+  const showPanel = open && query.trim().length >= 2 && suggestions !== null;
+
+  return (
+    <div ref={wrapperRef} className={cn("relative", className)}>
+      <form onSubmit={submit} role="search">
+        <label htmlFor="header-search-input" className="sr-only">
+          Search trainers
+        </label>
+        <Search
+          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-neutral-400"
+          aria-hidden
+        />
+        <input
+          id="header-search-input"
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          onFocus={() => suggestions !== null && setOpen(true)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setOpen(false);
+          }}
+          placeholder="Search trainers"
+          autoComplete="off"
+          className="w-full rounded-full border border-neutral-300 bg-white py-2 pl-10 pr-4 text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-rose-700 focus:ring-2 focus:ring-rose-100"
+        />
+      </form>
+
+      {showPanel && (
+        <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl">
+          {suggestions.length > 0 ? (
+            <>
+              <ul className="max-h-80 divide-y divide-neutral-100 overflow-y-auto">
+                {suggestions.map((suggestion) => (
+                  <li key={suggestion.id}>
+                    <Link
+                      href={ROUTE_BUILDERS.product(suggestion.id, suggestion.slug)}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-rose-50"
+                    >
+                      {suggestion.imageUrl ? (
+                        <Image
+                          src={suggestion.imageUrl}
+                          alt=""
+                          width={40}
+                          height={40}
+                          className="size-10 shrink-0 rounded-lg object-cover"
+                        />
+                      ) : (
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-400">
+                          <Search className="size-4" aria-hidden />
+                        </span>
+                      )}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-neutral-950">
+                          {suggestion.name}
+                        </span>
+                        <span className="block text-xs text-neutral-500">
+                          from {suggestion.priceLabel}
+                        </span>
+                      </span>
+                      <ArrowRight className="size-4 shrink-0 text-neutral-300" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={`${ROUTES.SHOP}?q=${encodeURIComponent(query.trim())}`}
+                onClick={() => setOpen(false)}
+                className="block bg-neutral-50 px-4 py-2.5 text-center text-sm font-semibold text-rose-700 transition-colors hover:bg-rose-50"
+              >
+                See all results for “{query.trim()}”
+              </Link>
+            </>
+          ) : (
+            <div className="flex items-center gap-3 px-4 py-4 text-sm text-neutral-600">
+              <SearchX className="size-5 shrink-0 text-neutral-400" aria-hidden />
+              <span>
+                Nothing matches “{query.trim()}” yet. Try “sculpt”, “comfort”, or browse the{" "}
+                <Link
+                  href={ROUTES.SHOP}
+                  onClick={() => setOpen(false)}
+                  className="font-semibold text-rose-700 underline-offset-4 hover:underline"
+                >
+                  full shop
+                </Link>
+                .
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

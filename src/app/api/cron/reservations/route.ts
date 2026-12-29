@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import {
   expireUnpaidOrders,
+  sendBackInStockAlerts,
+  sendCartReminders,
   sendPaymentReminders,
   sweepExpiredReservations,
 } from "@/features/inventory/service";
@@ -41,9 +43,24 @@ export async function GET(request: NextRequest) {
       console.error("[cron:reservations] payment reminders failed:", error);
       return 0;
     });
+    const backInStockSent = await sendBackInStockAlerts().catch((error) => {
+      console.error("[cron:reservations] back-in-stock alerts failed:", error);
+      return 0;
+    });
+    const cartRemindersSent = await sendCartReminders().catch((error) => {
+      console.error("[cron:reservations] cart reminders failed:", error);
+      return 0;
+    });
     const expiredHolds = await sweepExpiredReservations();
     const expiredOrders = await expireUnpaidOrders();
-    return NextResponse.json({ ok: true, expiredHolds, expiredOrders, remindersSent });
+    return NextResponse.json({
+      ok: true,
+      expiredHolds,
+      expiredOrders,
+      remindersSent,
+      backInStockSent,
+      cartRemindersSent,
+    });
   } catch (error) {
     console.error("[cron:reservations] sweep failed:", error);
     return NextResponse.json({ error: "Sweep failed" }, { status: 500 });

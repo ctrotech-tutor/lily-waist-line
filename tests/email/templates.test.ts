@@ -11,6 +11,8 @@ import {
   getPasswordResetSuccessEmailTemplate,
   getPaymentInstructionsTemplate,
   getPaymentReminderTemplate,
+  getBackInStockTemplate,
+  getCartReminderTemplate,
   getPaymentReceivedTemplate,
   getPaymentRejectedTemplate,
   getShippingUpdateTemplate,
@@ -212,5 +214,46 @@ describe('payment reminder email template', () => {
     const rendered = getPaymentReminderTemplate({ ...reminderBase, stage: 'FINAL' })
     assertRendered('payment reminder final', rendered, ['LWL-2026-TEST01'])
     assert.ok(rendered.subject.includes('Final reminder'))
+  })
+})
+
+describe('back in stock email template', () => {
+  it('renders product, variant, and shop link', () => {
+    const rendered = getBackInStockTemplate({
+      ...base,
+      productName: 'Sculpting Classic Waist Trainer',
+      productUrl: 'https://lilywaistline.com/product/p1/sculpting-classic',
+      variantLabel: 'M · HIGH',
+    })
+    assertRendered('back in stock', rendered, ['Sculpting Classic Waist Trainer', 'M · HIGH', '/product/p1/'])
+    assert.ok(rendered.subject.includes('back in stock'))
+  })
+
+  it('renders without a variant label', () => {
+    const rendered = getBackInStockTemplate({
+      ...base,
+      productName: 'Everyday Comfort Waist Trainer',
+      productUrl: 'https://lilywaistline.com/product/p2/everyday-comfort',
+      variantLabel: null,
+    })
+    assertRendered('back in stock product-wide', rendered, ['Everyday Comfort Waist Trainer'])
+  })
+})
+
+describe('cart reminder email template', () => {
+  const cartBase = {
+    ...base,
+    cartUrl: 'https://lilywaistline.com/cart',
+    items: [
+      { name: 'Everyday Comfort Waist Trainer', variantLabel: 'M · MEDIUM', quantity: 1, lineLabel: '$44.99' },
+      { name: 'Postpartum Recovery Trainer', variantLabel: 'L · LIGHT', quantity: 2, lineLabel: '$139.98' },
+    ],
+    subtotalLabel: '$184.97',
+  }
+
+  it('renders items, subtotal, and cart link', () => {
+    const rendered = getCartReminderTemplate(cartBase)
+    assertRendered('cart reminder', rendered, ['Everyday Comfort Waist Trainer', 'L · LIGHT', '$184.97', '/cart'])
+    assert.ok(rendered.subject.includes('left something'))
   })
 })

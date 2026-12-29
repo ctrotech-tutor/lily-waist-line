@@ -1,14 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, RotateCcw, ShieldCheck, Sparkles, Truck } from "lucide-react";
 
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { buttonVariants } from "@/components/ui/button";
+import { filterByCollection, GOAL_COLLECTIONS } from "@/features/catalog/collections";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
-import { getFeaturedProducts, getWishlistProductIds } from "@/features/catalog/queries";
+import { RecentlyViewedRail } from "@/features/catalog/components/recently-viewed-rail";
+import {
+  getCatalogProducts,
+  getFeaturedProducts,
+  getWishlistProductIds,
+} from "@/features/catalog/queries";
 import { getCurrentUser } from "@/lib/auth";
-import { ROUTES } from "@/lib/config/routes";
+import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
 
 const PERKS = [
   {
@@ -35,6 +41,13 @@ export default async function HomePage() {
   } catch (error) {
     console.error("[home] featured products query failed:", error);
   }
+
+  const catalog = await getCatalogProducts({
+    sort: "featured",
+    page: 1,
+    pageSize: 48,
+  }).catch(() => null);
+  const allProducts = catalog?.products ?? [];
 
   const user = await getCurrentUser().catch(() => null);
   const wishlistIds = user
@@ -113,6 +126,65 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* Shop by goal */}
+        <section className="mx-auto max-w-7xl px-5 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <h2 className="font-serif text-3xl tracking-tight text-neutral-950">Shop by goal</h2>
+              <p className="text-sm text-neutral-500">
+                Start with what your body needs. Every trainer here was picked for a purpose.
+              </p>
+            </div>
+            <Link
+              href={ROUTES.COLLECTIONS}
+              className="text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+            >
+              All collections
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            {GOAL_COLLECTIONS.map((collection) => {
+              const count = filterByCollection(allProducts, collection).length;
+              return (
+                <Link
+                  key={collection.slug}
+                  href={ROUTE_BUILDERS.collection(collection.slug)}
+                  className="group rounded-2xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-lg"
+                >
+                  <h3 className="font-serif text-2xl text-neutral-950">{collection.name}</h3>
+                  <p className="mt-1 text-sm font-medium text-rose-700">{collection.tagline}</p>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-neutral-600">
+                    {collection.description}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-950">
+                    {count > 0
+                      ? `Shop ${count} ${count === 1 ? "trainer" : "trainers"}`
+                      : "Explore"}
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+
+          <Link
+            href={ROUTES.FIT_FINDER}
+            className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-neutral-950 px-6 py-5 text-white transition-colors hover:bg-neutral-900"
+          >
+            <span className="flex items-center gap-3">
+              <Sparkles className="size-6 shrink-0 text-rose-300" aria-hidden />
+              <span>
+                <span className="block font-serif text-lg">Not sure where to start?</span>
+                <span className="block text-sm text-white/70">
+                  The 30-second fit finder matches you with a trainer, compression, and size.
+                </span>
+              </span>
+            </span>
+            <ArrowRight className="size-5 shrink-0" aria-hidden />
+          </Link>
+        </section>
+
         {/* Perks */}
         <section className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:grid-cols-3">
           {PERKS.map((perk) => (
@@ -125,6 +197,8 @@ export default async function HomePage() {
             </div>
           ))}
         </section>
+
+        <RecentlyViewedRail />
       </main>
 
       <SiteFooter />

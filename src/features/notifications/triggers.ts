@@ -19,6 +19,9 @@ import {
   getPaymentInstructionsTemplate,
   getPaymentReminderTemplate,
   type PaymentReminderStage,
+  getBackInStockTemplate,
+  getCartReminderTemplate,
+  type CartReminderItem,
   getPaymentReceivedTemplate,
   getPaymentRejectedTemplate,
   getShippingUpdateTemplate,
@@ -372,4 +375,52 @@ export async function sendShippingUpdateEmail(
     items: itemNames(order),
   });
   await deliver(customer.email, template, "shipping update");
+}
+
+/**
+ * Back-in-stock alert for one waitlist signup. Never throws. Caller
+ * passes already-escaped values where the template inserts them raw.
+ */
+export async function sendBackInStockEmail(input: {
+  email: string;
+  productId: string;
+  productSlug: string;
+  productName: string;
+  variantLabel?: string | null;
+}) {
+  const appUrl = getAppUrl();
+  const template = getBackInStockTemplate({
+    appUrl,
+    email: input.email,
+    productName: esc(input.productName),
+    productUrl: `${appUrl}/product/${input.productId}/${input.productSlug}`,
+    variantLabel: input.variantLabel ? esc(input.variantLabel) : null,
+  });
+  await deliver(input.email, template, "back in stock");
+}
+
+/**
+ * Abandoned-cart reminder with the saved items listed. Never throws;
+ * labels are pre-formatted by the caller (see cart reminders sweep).
+ */
+export async function sendCartReminderEmail(
+  customer: EmailCustomer,
+  items: CartReminderItem[],
+  subtotalLabel: string,
+) {
+  const appUrl = getAppUrl();
+  const template = getCartReminderTemplate({
+    appUrl,
+    firstName: esc(firstNameOf(customer.fullName)),
+    email: customer.email,
+    cartUrl: `${appUrl}/cart`,
+    items: items.map((item) => ({
+      name: esc(item.name),
+      variantLabel: esc(item.variantLabel),
+      quantity: item.quantity,
+      lineLabel: esc(item.lineLabel),
+    })),
+    subtotalLabel: esc(subtotalLabel),
+  });
+  await deliver(customer.email, template, "cart reminder");
 }
