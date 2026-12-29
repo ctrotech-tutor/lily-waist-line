@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { Store } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { AdminNav } from "@/features/admin/components/admin-nav";
 import { requireAdminPage } from "@/features/admin/guards";
+import { isAdminHost } from "@/lib/config/admin-host";
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +21,12 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   const user = await requireAdminPage();
+  // On the admin subdomain "/" rewrites back to /admin, so "View store"
+  // points at the canonical storefront host instead.
+  const onAdminHost = isAdminHost((await headers()).get("host"));
+  const storeHref = onAdminHost
+    ? (process.env.NEXT_PUBLIC_APP_URL ?? "https://www.lilywaistline.com").replace(/\/$/, "")
+    : ROUTES.HOME;
 
   return (
     <div className="min-h-screen bg-porcelain">
@@ -39,7 +47,7 @@ export default async function AdminLayout({
           </Link>
           <div className="flex items-center gap-2.5">
             <Link
-              href={ROUTES.HOME}
+              href={storeHref}
               className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hidden sm:inline-flex")}
             >
               <Store aria-hidden /> View store
