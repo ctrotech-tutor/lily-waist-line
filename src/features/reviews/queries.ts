@@ -107,3 +107,28 @@ export async function getReviewEligibility(
     return NO_ELIGIBILITY;
   }
 }
+
+
+export interface StoreReviewSummary {
+  average: number | null;
+  count: number;
+}
+
+/**
+ * Site-wide published-review summary for social proof (homepage hero).
+ * Throws on query failure like the other read models; callers fail soft.
+ */
+export async function getReviewSummary(): Promise<StoreReviewSummary> {
+  const [count, aggregate] = await Promise.all([
+    prisma.review.count({ where: { isPublished: true } }) as unknown as Promise<number>,
+    prisma.review.aggregate({
+      where: { isPublished: true },
+      _avg: { rating: true },
+    }) as unknown as Promise<{ _avg: { rating: number | null } }>,
+  ]);
+  const average =
+    aggregate._avg.rating === null
+      ? null
+      : Math.round(aggregate._avg.rating * 10) / 10;
+  return { average, count };
+}
