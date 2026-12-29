@@ -4,7 +4,18 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { restockOrderInTransaction } from "@/features/inventory/service";
+import {
+  sendOrderCancelledEmail,
+  sendOrderDeliveredEmail,
+  sendOrderProcessingEmail,
+  sendOrderShippedEmail,
+  sendPaymentReceivedEmail,
+  sendPaymentRejectedEmail,
+  sendShippingUpdateEmail,
+} from "@/features/notifications/triggers";
+import { getOrderDetailForViewer } from "@/features/orders/queries";
 import { canTransitionFulfillment, type FulfillmentStatus } from "@/features/orders/policy";
+import type { OrderDetail } from "@/features/orders/types";
 import { verifyPaymentSchema, type VerifyPaymentInput } from "@/features/payments/schemas";
 import prisma from "@/lib/db/prisma";
 import {
@@ -14,6 +25,28 @@ import {
   withAdminAction,
   writeAuditLog,
 } from "@/lib/security";
+
+/** Load order detail + customer for post-action emails (best-effort). */
+async function loadEmailContext(
+  orderId: string,
+  viewer: { id: string; role: string },
+): Promise<{ order: OrderDetail; customer: { fullName: string; email: string } } | null> {
+  const order = await getOrderDetailForViewer(orderId, viewer).catch(() => null);
+  if (!order) return null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const db = prisma as any;
+  const customerRow = await db.user
+    .findUnique({
+      where: { id: order.userId },
+      select: { fullName: true, email: true },
+    })
+    .catch(() => null);
+  if (!customerRow) return null;
+  return {
+    order,
+    customer: { fullName: String(customerRow.fullName), email: String(customerRow.email) },
+  };
+}
 
 function revalidateOrderPaths(orderId?: string): void {
   revalidatePath("/admin/orders");
@@ -157,6 +190,22 @@ export async function verifyPaymentAction(input: VerifyPaymentInput) {
         ...meta,
       });
 
+      const verifyEmail = await loadEmailContext(data.orderId, {
+        id: user.id,
+        role: user.role,
+      });
+      if (verifyEmail) {
+        if (data.action === "APPROVE") {
+          await sendPaymentReceivedEmail(verifyEmail.order, verifyEmail.customer);
+        } else {
+          await sendPaymentRejectedEmail(
+            verifyEmail.order,
+            verifyEmail.customer,
+            data.reason,
+          );
+        }
+      }
+
       revalidateOrderPaths(data.orderId);
       return {
         newPaymentStatus: outcome.newPaymentStatus,
@@ -286,6 +335,26 @@ export async function updateFulfillmentAction(
         after: { fulfillmentStatus: newStatus },
         ...meta,
       });
+
+      const fulfillmentEmail = await loadEmailContext(data.orderId, {
+        id: user.id,
+        role: user.role,
+      });
+      if (fulfillmentEmail) {
+        if (newStatus === "PROCESSING") {
+          await sendOrderProcessingEmail(fulfillmentEmail.order, fulfillmentEmail.customer);
+        } else if (newStatus === "SHIPPED") {
+          await sendOrderShippedEmail(fulfillmentEmail.order, fulfillmentEmail.customer);
+        } else if (newStatus === "DELIVERED") {
+          await sendOrderDeliveredEmail(fulfillmentEmail.order, fulfillmentEmail.customer);
+        } else if (newStatus === "CANCELLED") {
+          await sendOrderCancelledEmail(
+            fulfillmentEmail.order,
+            fulfillmentEmail.customer,
+            "Your order was cancelled by our team. If you already paid, a refund will be arranged — please contact support.",
+          );
+        }
+      }
 
       revalidateOrderPaths(data.orderId);
       return {
@@ -419,6 +488,18 @@ export async function addTrackingAction(input: z.infer<typeof addTrackingSchema>
         },
         ...meta,
       });
+
+      const trackingEmail = await loadEmailContext(data.orderId, {
+        id: user.id,
+        role: user.role,
+      });
+      if (trackingEmail) {
+        await sendShippingUpdateEmail(trackingEmail.order, trackingEmail.customer, {
+          carrier: data.carrier,
+          trackingNumber: data.trackingNumber,
+          estimatedDelivery,
+        });
+      }
 
       revalidateOrderPaths(data.orderId);
       return {

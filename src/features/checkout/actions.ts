@@ -16,6 +16,8 @@ import {
   isPaymentMethodAllowedForCountry,
   type PaymentMethodConfiguration,
 } from "@/features/payments/policy";
+import { sendOrderPlacedEmails } from "@/features/notifications/triggers";
+import { getOrderDetailForViewer } from "@/features/orders/queries";
 import prisma from "@/lib/db/prisma";
 import {
   ActionError,
@@ -397,16 +399,18 @@ export async function placeOrderAction(input: PlaceOrderInput) {
             idempotencyKey: data.idempotencyKey,
             userId: user.id,
             addressId: String(address.id),
-            shippingFirstName: address.firstName,
-            shippingLastName: address.lastName,
-            shippingCompany: address.company ?? null,
-            shippingAddressLine1: address.addressLine1,
-            shippingAddressLine2: address.addressLine2 ?? null,
-            shippingCity: address.city,
-            shippingState: address.state,
-            shippingPostalCode: address.postalCode,
-            shippingCountry: address.country,
-            shippingPhone: address.phone ?? null,
+            ...createShippingAddressSnapshot({
+              firstName: String(address.firstName),
+              lastName: String(address.lastName),
+              company: (address.company as string | null) ?? null,
+              addressLine1: String(address.addressLine1),
+              addressLine2: (address.addressLine2 as string | null) ?? null,
+              city: String(address.city),
+              state: String(address.state),
+              postalCode: String(address.postalCode),
+              country: String(address.country),
+              phone: (address.phone as string | null) ?? null,
+            }),
             subtotal: totals.subtotal,
             shippingFee: totals.shippingFee,
             taxAmount: totals.taxAmount,
@@ -429,11 +433,12 @@ export async function placeOrderAction(input: PlaceOrderInput) {
               orderId: order.id,
               productId: line.productId,
               variantId: line.variantId,
-              productNameSnapshot: line.productName,
-              variantSizeSnapshot: line.size,
-              variantCompressionLevelSnapshot: line.compressionLevel,
-              variantColorSnapshot: line.color,
-              variantSkuSnapshot: line.sku,
+              ...createOrderItemSnapshot(line.productName, {
+                size: line.size,
+                compressionLevel: line.compressionLevel,
+                color: line.color,
+                sku: line.sku,
+              }),
               quantity: line.quantity,
               unitPrice: line.unitPrice,
               discountAmount: 0,
@@ -504,6 +509,18 @@ export async function placeOrderAction(input: PlaceOrderInput) {
         },
         ...meta,
       });
+
+      // Order confirmation + payment instructions (never throws).
+      const placedOrder = await getOrderDetailForViewer(result.orderId, {
+        id: user.id,
+        role: user.role,
+      }).catch(() => null);
+      if (placedOrder) {
+        await sendOrderPlacedEmails(placedOrder, {
+          fullName: user.fullName,
+          email: user.email,
+        });
+      }
 
       const cookieStore = await cookies();
       cookieStore.delete(CHECKOUT_SESSION_COOKIE);

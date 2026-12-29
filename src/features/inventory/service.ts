@@ -3,6 +3,7 @@ import "server-only";
 import prisma from "@/lib/db/prisma";
 import { ActionError, ERROR_CODES } from "@/lib/security";
 
+import { sendOrderCancelledEmail } from "@/features/notifications/triggers";
 import { canExpireUnpaidOrder } from "@/features/orders/policy";
 
 import {
@@ -187,6 +188,8 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
     },
     select: {
       id: true,
+      orderNumber: true,
+      userId: true,
       paymentStatus: true,
       fulfillmentStatus: true,
       createdAt: true,
@@ -194,6 +197,8 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
     },
   })) as unknown as Array<{
     id: string;
+    orderNumber: string;
+    userId: string;
     paymentStatus: string;
     fulfillmentStatus: string;
     createdAt: Date | string;
@@ -212,6 +217,7 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
       continue;
     }
 
+    let expiredThisRun = false;
     await prisma.$transaction(async (tx: never) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const client = tx as any;
@@ -225,9 +231,33 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
       });
       if (updated.count === 1) {
         await restockOrderInTransaction(client, candidate.id, now);
-        expired += 1;
+        expiredThisRun = true;
       }
     });
+
+    if (expiredThisRun) {
+      expired += 1;
+      // Cancellation email for the expired unpaid order (best-effort).
+      const customer = (await prisma.user
+        .findUnique({
+          where: { id: candidate.userId },
+          select: { fullName: true, email: true },
+        })
+        .catch(() => null)) as unknown as {
+        fullName?: unknown;
+        email?: unknown;
+      } | null;
+      if (customer?.email) {
+        await sendOrderCancelledEmail(
+          { orderNumber: candidate.orderNumber },
+          {
+            fullName: String(customer.fullName ?? ""),
+            email: String(customer.email),
+          },
+          "This order was cancelled because payment wasn't completed within 24 hours. You're welcome to place a new order anytime.",
+        );
+      }
+    }
   }
 
   return expired;

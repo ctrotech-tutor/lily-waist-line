@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { restockOrderInTransaction } from "@/features/inventory/service";
+import { sendOrderCancelledEmail } from "@/features/notifications/triggers";
 import prisma from "@/lib/db/prisma";
 import {
   ActionError,
@@ -87,6 +88,23 @@ export async function cancelOrderAction(input: z.infer<typeof cancelOrderSchema>
         entityId: data.orderId,
         ...meta,
       });
+
+      // Cancellation confirmation email (never throws).
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const db = prisma as any;
+      const cancelledOrder = await db.order
+        .findUnique({
+          where: { id: data.orderId },
+          select: { orderNumber: true },
+        })
+        .catch(() => null);
+      if (cancelledOrder) {
+        await sendOrderCancelledEmail(
+          { orderNumber: String(cancelledOrder.orderNumber) },
+          { fullName: user.fullName, email: user.email },
+          "You cancelled this order online. If you've already paid, please contact support to arrange a refund.",
+        );
+      }
 
       revalidatePath("/orders");
       revalidatePath(`/orders/${data.orderId}`);

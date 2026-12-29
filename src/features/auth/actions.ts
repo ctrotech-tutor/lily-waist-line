@@ -19,6 +19,15 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
+import { deviceFromUserAgent, firstNameOf } from "@/features/notifications/escape";
+import {
+  sendCustomPasswordResetEmail,
+  sendCustomVerificationEmail,
+  sendLoginAlertEmail,
+  sendPasswordResetSuccessEmail,
+  sendWelcomeEmail,
+} from "@/features/notifications/triggers";
+
 import { syncAuthUserProfile } from "./queries";
 import {
   forgotPasswordSchema,
@@ -85,10 +94,28 @@ export async function loginAction(
     }
 
     if (data.user) {
-      await syncAuthUserProfile(data.user).catch((syncError) =>
-        console.error("[auth] profile sync failed after login:", syncError),
-      );
+      const profile = await syncAuthUserProfile(data.user).catch((syncError) => {
+        console.error("[auth] profile sync failed after login:", syncError);
+        return null;
+      });
       logSuccessfulLogin(data.user.id, email);
+
+      // Login alert (legacy: non-blocking, must never break sign-in).
+      try {
+        const { headers } = await import("next/headers");
+        const userAgent = (await headers()).get("user-agent");
+        await sendLoginAlertEmail({
+          firstName: firstNameOf(
+            profile?.fullName ??
+              (data.user.user_metadata?.full_name as string | undefined),
+          ),
+          email,
+          loginTime: new Date().toLocaleString("en-US"),
+          device: deviceFromUserAgent(userAgent),
+        });
+      } catch (alertError) {
+        console.error("[auth] login alert failed:", alertError);
+      }
     }
 
     await resetRateLimit(email, "login");
@@ -169,6 +196,10 @@ export async function signupAction(
       return { success: false, error: "We couldn't finish setting up your account. Please try again." };
     }
 
+    // Welcome email (legacy: non-blocking). The confirmation email
+    // itself is sent by Supabase Auth (mailer_autoconfirm is OFF).
+    await sendWelcomeEmail(data.firstName, data.email);
+
     revalidatePath(ROUTES.SIGNUP);
     return {
       success: true,
@@ -212,10 +243,14 @@ export async function forgotPasswordAction(
       return { success: true, error: genericMessage };
     }
 
-    const supabase = await createClient();
-    await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: authCallbackUrl(ROUTES.RESET_PASSWORD, getAppUrl()),
-    });
+    // Branded reset email via generated recovery link (legacy flow).
+    // Only sent when a profile exists; the response stays generic.
+    const profile = await prisma.user
+      .findUnique({ where: { email }, select: { fullName: true } })
+      .catch(() => null);
+    if (profile) {
+      await sendCustomPasswordResetEmail(firstNameOf(profile.fullName), email);
+    }
 
     revalidatePath(ROUTES.FORGOT_PASSWORD);
     return { success: true, error: genericMessage };
@@ -252,8 +287,17 @@ export async function resetPasswordAction(
       return { success: false, error: "We couldn't update your password. Please try again." };
     }
 
-    // Recovery implies a verified mailbox — keep the profile in sync.
-    await syncAuthUserProfile(user).catch(() => undefined);
+    // Recovery implies a verified mailbox — keep the profile in sync,
+    // then send the password-changed confirmation (legacy trigger).
+    const profile = await syncAuthUserProfile(user).catch(() => null);
+    if (user.email) {
+      await sendPasswordResetSuccessEmail(
+        firstNameOf(
+          profile?.fullName ?? (user.user_metadata?.full_name as string | undefined),
+        ),
+        user.email,
+      );
+    }
 
     revalidatePath(ROUTES.RESET_PASSWORD);
     return { success: true };
@@ -276,12 +320,18 @@ export async function resendVerificationAction(
       return { success: true, error: genericMessage };
     }
 
-    const supabase = await createClient();
-    await supabase.auth.resend({
-      type: "signup",
-      email,
-      options: { emailRedirectTo: authCallbackUrl(ROUTES.ACCOUNT, getAppUrl()) },
-    });
+    // Branded verification email via generated signup link (legacy
+    // flow), only for profiles that still need verification. The
+    // response stays generic either way.
+    const profile = await prisma.user
+      .findUnique({
+        where: { email },
+        select: { fullName: true, emailVerified: true },
+      })
+      .catch(() => null);
+    if (profile && !profile.emailVerified) {
+      await sendCustomVerificationEmail(firstNameOf(profile.fullName), email);
+    }
 
     revalidatePath(ROUTES.VERIFY_EMAIL);
     return { success: true, error: genericMessage };
