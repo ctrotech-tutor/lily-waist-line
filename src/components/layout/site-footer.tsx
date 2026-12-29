@@ -4,6 +4,8 @@ import { ROUTES } from "@/lib/config/routes";
 
 const FOOTER_LINKS = [
   { href: ROUTES.SHOP, label: "Shop" },
+  { href: ROUTES.SIZE_GUIDE, label: "Size guide" },
+  { href: ROUTES.FAQ, label: "FAQ" },
   { href: ROUTES.ABOUT, label: "About" },
   { href: ROUTES.CONTACT, label: "Contact" },
   { href: ROUTES.SHIPPING, label: "Shipping" },

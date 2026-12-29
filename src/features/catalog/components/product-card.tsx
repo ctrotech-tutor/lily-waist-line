@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Package } from "lucide-react";
 
+import { StarRating } from "@/features/reviews/components/star-rating";
 import { ROUTE_BUILDERS } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
@@ -73,6 +74,16 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
         </Link>
         {product.shortDescription && (
           <p className="line-clamp-2 text-sm text-neutral-500">{product.shortDescription}</p>
+        )}
+
+        {product.ratingCount > 0 && (
+          <p className="flex items-center gap-1.5 text-xs text-neutral-500">
+            <StarRating value={product.ratingAverage} sizeClass="size-3.5" />
+            <span className="font-medium text-neutral-700">
+              {product.ratingAverage?.toFixed(1)}
+            </span>
+            <span>({product.ratingCount} reviews)</span>
+          </p>
         )}
 
         {sizes.length > 0 && (

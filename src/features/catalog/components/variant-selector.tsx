@@ -53,6 +53,19 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
   const [color, setColor] = React.useState<string | null>(defaultVariant?.color ?? null);
   const [quantity, setQuantity] = React.useState(1);
   const [adding, setAdding] = React.useState(false);
+  const buyBoxRef = React.useRef<HTMLDivElement | null>(null);
+  const [buyBoxOnScreen, setBuyBoxOnScreen] = React.useState(true);
+
+  React.useEffect(() => {
+    const node = buyBoxRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setBuyBoxOnScreen(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const hasColors = variants.some((v) => v.color);
 
@@ -158,8 +171,9 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
   }
 
   return (
-    <div className="space-y-6">
-      {/* Price */}
+    <>
+      <div className="space-y-6">
+        {/* Price */}
       <div className="flex flex-wrap items-baseline gap-2.5">
         <span className="text-3xl font-semibold tracking-tight text-neutral-950">
           {formatPrice(effectivePrice, product.currency)}
@@ -284,7 +298,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
       </div>
 
       {/* Quantity + actions */}
-      <div className="flex flex-wrap items-stretch gap-3">
+      <div ref={buyBoxRef} className="flex flex-wrap items-stretch gap-3">
         <div className="flex items-center rounded-full border border-neutral-300 bg-white">
           <button
             type="button"
@@ -338,9 +352,40 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
         <WishlistButton productId={product.id} initialWishlisted={isWishlisted} size="lg" />
       </div>
 
-      <p className="text-xs text-neutral-400">
-        Free returns within 30 days. Cart quantities are capped at available stock.
-      </p>
-    </div>
+        <p className="text-xs text-neutral-400">
+          Free returns within 30 days. Cart quantities are capped at available stock.
+        </p>
+      </div>
+
+      {selectedVariant && !buyBoxOnScreen && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
+          <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-neutral-950">{product.name}</p>
+              <p className="truncate text-xs text-neutral-500">
+                {selectedVariant.size} · {selectedVariant.compressionLevel}
+                {selectedVariant.color ? ` · ${selectedVariant.color}` : ""}
+              </p>
+            </div>
+            <span className="shrink-0 text-sm font-semibold text-neutral-950">
+              {formatPrice(effectivePrice, product.currency)}
+            </span>
+            <Button
+              type="button"
+              onClick={handleAddToCart}
+              disabled={stock <= 0 || adding}
+              className="shrink-0"
+            >
+              {adding ? (
+                <Loader2 className="animate-spin" aria-hidden />
+              ) : (
+                <ShoppingBag aria-hidden />
+              )}
+              {stock <= 0 ? "Out of stock" : "Add to cart"}
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

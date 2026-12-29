@@ -9,6 +9,7 @@ import { formatPrice, moneyToNumber } from "@/features/catalog/pricing";
 import { getOrderPaymentProofs } from "@/features/payments/queries";
 import { ProofUploadForm } from "@/features/payments/components/proof-upload-form";
 import { ORDER_PAYMENT_PROOF_WINDOW_MS } from "@/features/inventory/policy";
+import { WhatHappensNext } from "@/features/orders/components/what-happens-next";
 import { requireUser } from "@/lib/auth";
 import prisma from "@/lib/db/prisma";
 import { ROUTES } from "@/lib/config/routes";
@@ -125,6 +126,8 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
           </CardContent>
         </Card>
       )}
+
+      <WhatHappensNext isPaid={paymentStatus === "PAID"} proofUploaded={proofs.length > 0} />
 
       <Card>
         <CardHeader>

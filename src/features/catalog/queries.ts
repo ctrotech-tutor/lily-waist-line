@@ -87,6 +87,8 @@ function mapProduct(row: Row, includeDescription = false): ProductSummary {
     maxPrice,
     totalStock,
     defaultImageUrl: sortedImages[0]?.url ?? null,
+    ratingAverage: null,
+    ratingCount: 0,
   };
 
   if (includeDescription) {
@@ -94,6 +96,39 @@ function mapProduct(row: Row, includeDescription = false): ProductSummary {
     (summary as ProductDetail).status = String(row.status ?? "");
   }
   return summary;
+}
+
+async function attachReviewRatings<T extends ProductSummary>(products: T[]): Promise<T[]> {
+  if (products.length === 0) return products;
+  try {
+    const rows = (await prisma.review.groupBy({
+      by: ["productId"],
+      where: {
+        productId: { in: products.map((row) => row.id) },
+        isPublished: true,
+      },
+      _avg: { rating: true },
+      _count: { rating: true },
+    })) as unknown as Array<{
+      productId: string;
+      _avg: { rating: number | null };
+      _count: { rating: number };
+    }>;
+    const byId = new Map(rows.map((row) => [row.productId, row]));
+    for (const product of products) {
+      const match = byId.get(product.id);
+      if (match) {
+        product.ratingCount = Number(match._count.rating ?? 0);
+        product.ratingAverage =
+          match._avg.rating === null
+            ? null
+            : Math.round(Number(match._avg.rating) * 10) / 10;
+      }
+    }
+  } catch (error) {
+    console.error("[catalog] review ratings query failed:", error);
+  }
+  return products;
 }
 
 const PRODUCT_INCLUDE = {
@@ -213,8 +248,9 @@ async function fetchCatalogPage(filters: CatalogFilters): Promise<CatalogResult>
     products = rows.map((row) => mapProduct(row));
   }
 
+  const enriched = await attachReviewRatings(products);
   return {
-    products,
+    products: enriched,
     total,
     page,
     pageSize,
@@ -246,7 +282,9 @@ async function fetchProductById(id: string): Promise<ProductDetail | null> {
   })) as unknown as Row | null;
 
   if (!row || row.deletedAt || row.status !== "ACTIVE") return null;
-  return mapProduct(row, true) as ProductDetail;
+  const detail = mapProduct(row, true) as ProductDetail;
+  await attachReviewRatings([detail]);
+  return detail;
 }
 
 /** Cached product detail by id (slug canonicalization happens in the page). */
@@ -313,11 +351,12 @@ export async function getWishlistProducts(userId: string): Promise<ProductSummar
 
   // Prisma 7 cannot filter a to-one relation with `where` in `include`,
   // so ACTIVE/non-deleted filtering happens here instead.
-  return rows
+  const summaries = rows
     .map((row) => row.product)
     .filter(
       (product): product is Row =>
         Boolean(product) && product?.status === "ACTIVE" && product?.deletedAt == null,
     )
     .map((product) => mapProduct(product));
+  return attachReviewRatings(summaries);
 }

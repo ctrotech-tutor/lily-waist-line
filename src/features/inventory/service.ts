@@ -3,7 +3,14 @@ import "server-only";
 import prisma from "@/lib/db/prisma";
 import { ActionError, ERROR_CODES } from "@/lib/security";
 
-import { sendOrderCancelledEmail } from "@/features/notifications/triggers";
+import {
+  sendOrderCancelledEmail,
+  sendPaymentReminderEmail,
+} from "@/features/notifications/triggers";
+import {
+  decidePaymentReminder,
+  PAYMENT_REMINDER_EARLY_MS,
+} from "@/features/payments/reminder-policy";
 import { canExpireUnpaidOrder } from "@/features/orders/policy";
 
 import {
@@ -261,4 +268,85 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
   }
 
   return expired;
+}
+
+/**
+ * Send due payment reminders (EARLY at 6h, FINAL at 20h) for unpaid
+ * manual-payment orders with no proof uploaded yet. Each order carries
+ * its own sent timestamps, so overlapping or repeated runs never double
+ * send. Runs before the expiry sweep so the FINAL reminder lands before
+ * the 24h cancellation. With a daily scheduler the reminder goes out on
+ * the next run after its threshold; hourly schedulers get exact timing.
+ */
+export async function sendPaymentReminders(now: Date = new Date()): Promise<number> {
+  const threshold = new Date(now.getTime() - PAYMENT_REMINDER_EARLY_MS);
+  const candidates = (await prisma.order.findMany({
+    where: {
+      paymentStatus: "PENDING",
+      fulfillmentStatus: "PENDING",
+      createdAt: { lte: threshold },
+      paymentReminderFinalAt: null,
+    },
+    select: {
+      id: true,
+      orderNumber: true,
+      paymentMethod: true,
+      createdAt: true,
+      paymentReminderEarlyAt: true,
+      paymentReminderFinalAt: true,
+      user: { select: { email: true, fullName: true } },
+      paymentProofs: { select: { id: true }, take: 1 },
+    },
+    orderBy: { createdAt: "asc" },
+    take: 100,
+  })) as unknown as Array<{
+    id: string;
+    orderNumber: string;
+    paymentMethod: string;
+    createdAt: Date | string;
+    paymentReminderEarlyAt: Date | string | null;
+    paymentReminderFinalAt: Date | string | null;
+    user: { email: string; fullName: string } | null;
+    paymentProofs: Array<{ id: string }>;
+  }>;
+
+  let sent = 0;
+  for (const candidate of candidates) {
+    const stage = decidePaymentReminder(
+      {
+        createdAt: candidate.createdAt,
+        paymentStatus: "PENDING",
+        fulfillmentStatus: "PENDING",
+        hasProof: candidate.paymentProofs.length > 0,
+        paymentReminderEarlyAt: candidate.paymentReminderEarlyAt,
+        paymentReminderFinalAt: candidate.paymentReminderFinalAt,
+      },
+      now,
+    );
+    if (!stage || !candidate.user) continue;
+
+    try {
+      await sendPaymentReminderEmail(
+        {
+          id: candidate.id,
+          orderNumber: candidate.orderNumber,
+          paymentMethod: candidate.paymentMethod,
+          createdAt: candidate.createdAt,
+        },
+        { email: candidate.user.email, fullName: candidate.user.fullName },
+        stage,
+      );
+      await prisma.order.update({
+        where: { id: candidate.id },
+        data:
+          stage === "FINAL"
+            ? { paymentReminderFinalAt: now }
+            : { paymentReminderEarlyAt: now },
+      });
+      sent += 1;
+    } catch (error) {
+      console.error("[payment-reminders] failed for order", candidate.orderNumber, error);
+    }
+  }
+  return sent;
 }

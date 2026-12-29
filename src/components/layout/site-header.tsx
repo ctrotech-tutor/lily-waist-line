@@ -18,7 +18,13 @@ export async function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
+    <>
+      <div className="bg-neutral-950 px-5 py-2 text-center text-xs font-medium tracking-wide text-white">
+        Flat $10 tracked shipping on every order
+        <span aria-hidden className="mx-2 text-white/40">·</span>
+        30-day returns
+      </div>
+      <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
         <Link href={ROUTES.HOME} aria-label="Lily Waist Line home" className="shrink-0">
           <Image
@@ -37,6 +43,9 @@ export async function SiteHeader() {
           </Link>
           <Link href={ROUTES.WISHLIST} className="transition-colors hover:text-rose-800">
             Wishlist
+          </Link>
+          <Link href={ROUTES.SIZE_GUIDE} className="transition-colors hover:text-rose-800">
+            Size guide
           </Link>
           <Link href={ROUTES.ABOUT} className="transition-colors hover:text-rose-800">
             About
@@ -80,7 +89,8 @@ export async function SiteHeader() {
             </Link>
           )}
         </div>
-      </div>
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

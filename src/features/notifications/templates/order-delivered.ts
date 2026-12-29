@@ -3,10 +3,12 @@ export interface OrderDeliveredData {
   firstName: string;
   email: string;
   orderNumber: string;
+  /** Deep link to the first item's review section, when known. */
+  reviewUrl?: string;
 }
 
 export const getOrderDeliveredTemplate = (data: OrderDeliveredData) => {
-  const { firstName, orderNumber } = data;
+  const { firstName, orderNumber, reviewUrl } = data;
 
   return {
     subject: `Your Order Has Been Delivered - ${orderNumber}`,
@@ -25,12 +27,13 @@ export const getOrderDeliveredTemplate = (data: OrderDeliveredData) => {
             <p class="text">Your order <strong>${orderNumber}</strong> has been delivered. We hope everything meets your expectations!</p>
             <p class="text">We hope it fits well and feels comfortable from the first wear.</p>
             <p class="text">If you love your purchase, we'd love to hear from you. A short review helps other shoppers choose with confidence.</p>
+            ${reviewUrl ? `<p class="text"><a href="${reviewUrl}" class="cta">Leave a review</a></p>` : ""}
             <p class="text" style="color:#d4af37;font-weight:600">Thank you for choosing Lily Waist Line.</p>
           </div>
           <div class="footer"><p>Lily Waist Line · Luxury Sculptwear</p></div>
         </div>
       </body>
       </html>`,
-    text: `Your Order Has Been Delivered - ${orderNumber}\n\nDear ${firstName},\n\nYour order ${orderNumber} has been delivered. We hope everything meets your expectations!\n\nWe hope it fits well and feels comfortable from the first wear.\n\nThank you for choosing Lily Waist Line.`,
+    text: `Your Order Has Been Delivered - ${orderNumber}\n\nDear ${firstName},\n\nYour order ${orderNumber} has been delivered. We hope everything meets your expectations!\n\nWe hope it fits well and feels comfortable from the first wear.\n\nThank you for choosing Lily Waist Line.${reviewUrl ? `\n\nLeave a review: ${reviewUrl}` : ""}`,
   };
 };
