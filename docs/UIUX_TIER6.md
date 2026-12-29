@@ -21,13 +21,24 @@ imagery everywhere; no recycled placeholder photos.
 - Imagery: `public/images/brand/` (hero, three product editorials, fit
   lifestyle). Live product rows and the demo seed now use these.
 
-## Phase 1: storefront money pages (homepage done, rest next)
+Logo and color rationale: the gold metallic script logo is warm, so the
+palette pairs it with pink family colors at three depths. Cream porcelain
+grounds keep pages calm, blush pink tints carry soft surfaces and the
+logo's warmth, and deep rosewood (a plum-pink) anchors buttons, prices,
+and selected states. Gold itself is used sparingly (logo, eyebrow rules,
+stars, thin dividers) so it stays precious.
+
+## Phase 1: storefront money pages (homepage, product, shop, collections, cart, checkout done)
 
 - Header/footer redesigned; homepage rebuilt (editorial hero, featured,
   goal collections with imagery, fit-finder band, perks, journal/photos).
 - Product card and bundle showcase restyled.
-- Next: product page (gallery, variant selector, sticky bar), shop and
-  collection listing (filters), cart, checkout, confirmation.
+- Done: product page (larger serif title, enriched gallery with fabric
+  detail shots, rosewood selected pills, sheen fit panel), shop and
+  collection listings (image cards, split collection hero), cart, checkout
+  heading and summary polish, confirmation gold-kissed success moment.
+- Next: supporting pages (fit finder, gallery, journal), then account
+  and auth, then the admin console pass.
 
 ## Phase 2: storefront supporting pages
 

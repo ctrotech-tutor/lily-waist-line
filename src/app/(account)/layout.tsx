@@ -25,7 +25,7 @@ export default async function AccountLayout({
   const user = await requireUser(ROUTES.ACCOUNT);
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-porcelain">
       <header className="border-b border-neutral-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">

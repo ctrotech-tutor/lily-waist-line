@@ -50,7 +50,7 @@ export function ShopFilters({ filters, facets }: ShopFiltersProps) {
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
+    <div className="space-y-4 rounded-[1.75rem] border border-neutral-200/80 bg-white p-4 shadow-card sm:p-5">
       <form onSubmit={submitSearch} role="search" className="flex gap-2">
         <div className="relative flex-1">
           <Search
@@ -63,7 +63,7 @@ export function ShopFilters({ filters, facets }: ShopFiltersProps) {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search waist trainers…"
             aria-label="Search products"
-            className="h-11 w-full rounded-full border border-neutral-300 bg-white pl-10 pr-4 text-sm shadow-sm placeholder:text-neutral-400 focus-visible:outline-none focus-visible:border-rose-600 focus-visible:ring-2 focus-visible:ring-rose-600/25"
+            className="h-11 w-full rounded-full border border-neutral-300 bg-porcelain pl-10 pr-4 text-sm shadow-sm transition-colors placeholder:text-neutral-400 hover:border-rose-300 focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
           />
         </div>
         <Button type="submit" variant="secondary">Search</Button>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SearchX, Sparkles } from "lucide-react";
@@ -45,33 +46,52 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
     : [];
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-rose-700">
-          Shop by goal
-        </p>
-        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
-          {collection.name}
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-neutral-500">
-          {collection.description}
-        </p>
-        {products.length > 0 && (
-          <p className="text-sm text-neutral-700">
-            {products.length} {products.length === 1 ? "trainer" : "trainers"}
+    <div className="space-y-10">
+      <div className="brand-sheen grid overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card lg:grid-cols-2">
+        <div className="space-y-3 p-7 sm:p-10">
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+            <span aria-hidden className="h-px w-10 bg-gold" /> Shop by goal
           </p>
-        )}
+          <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
+            {collection.name}
+          </h1>
+          <p className="text-sm font-bold text-rose-700">{collection.tagline}</p>
+          <p className="max-w-xl leading-relaxed text-neutral-600">
+            {collection.description}
+          </p>
+          {products.length > 0 && (
+            <p className="inline-flex rounded-full bg-rose-100 px-3 py-1 text-xs font-bold text-rose-900">
+              {products.length} {products.length === 1 ? "trainer" : "trainers"}
+            </p>
+          )}
+        </div>
+        <div className="relative min-h-60 bg-blush">
+          <Image
+            src={
+              collection.slug === "postpartum"
+                ? "/images/brand/product-postpartum.jpg"
+                : collection.slug === "everyday"
+                  ? "/images/brand/product-everyday.jpg"
+                  : "/images/brand/product-sculpt.jpg"
+            }
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-top"
+          />
+        </div>
       </div>
 
       {products.length > 0 ? (
         <ProductGrid products={products} wishlistIds={wishlistIds} />
       ) : (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-16 text-center">
-          <span className="flex size-14 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
+        <div className="flex flex-col items-center gap-4 rounded-[2rem] border border-dashed border-rose-300 bg-white px-6 py-16 text-center shadow-card">
+          <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-800">
             <SearchX className="size-7" aria-hidden />
           </span>
           <div className="space-y-1.5">
-            <h2 className="font-serif text-2xl text-neutral-950">
+            <h2 className="font-serif text-3xl font-medium text-neutral-950">
               New trainers are on the way
             </h2>
             <p className="mx-auto max-w-sm text-sm text-neutral-500">

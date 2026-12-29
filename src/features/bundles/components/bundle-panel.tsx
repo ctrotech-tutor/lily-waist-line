@@ -99,12 +99,12 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
   };
 
   return (
-    <Card className="border-rose-200">
+    <Card className="brand-sheen border-rose-200/80 shadow-soft">
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2">
           <PackageCheck className="size-5 text-rose-700" aria-hidden />
           Complete the set: {bundle.name}
-          <span className="rounded-full bg-rose-700 px-2.5 py-0.5 text-xs font-semibold text-white">
+          <span className="rounded-full bg-rose-700 px-2.5 py-0.5 text-xs font-bold text-rose-50 shadow-soft">
             Save {bundle.discountPercent}%
           </span>
         </CardTitle>
@@ -130,7 +130,7 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
                 />
                 <Link
                   href={ROUTE_BUILDERS.product(product.id, product.slug)}
-                  className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-neutral-100"
+                  className="relative size-14 shrink-0 overflow-hidden rounded-2xl bg-blush shadow-card"
                 >
                   {product.imageUrl ? (
                     <Image src={product.imageUrl} alt="" fill sizes="48px" className="object-cover" />

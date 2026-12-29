@@ -20,7 +20,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
 
   if (!selected) {
     return (
-      <div className="flex aspect-[4/5] w-full items-center justify-center rounded-2xl bg-neutral-100 text-neutral-300">
+      <div className="flex aspect-[4/5] w-full items-center justify-center rounded-[2rem] bg-blush text-neutral-300 shadow-soft">
         <Package className="size-16" aria-hidden />
       </div>
     );
@@ -28,7 +28,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-neutral-100">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-blush shadow-soft">
         <Image
           key={selected.id}
           src={selected.url}
@@ -51,10 +51,10 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
               aria-label={`View image ${index + 1}`}
               onClick={() => setSelectedIndex(index)}
               className={cn(
-                "relative size-20 overflow-hidden rounded-xl bg-neutral-100 transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
+                "relative size-20 overflow-hidden rounded-2xl bg-blush shadow-card transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
                 index === selectedIndex
-                  ? "ring-2 ring-rose-700"
-                  : "ring-1 ring-neutral-200 hover:ring-neutral-300",
+                  ? "ring-2 ring-rose-700 ring-offset-2 ring-offset-porcelain"
+                  : "ring-1 ring-neutral-200 hover:-translate-y-0.5 hover:ring-rose-300",
               )}
             >
               <Image

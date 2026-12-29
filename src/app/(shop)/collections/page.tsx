@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
@@ -27,56 +28,87 @@ export default async function CollectionsPage() {
 
   return (
     <div className="space-y-10">
-      <div className="space-y-2">
-        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
-          Shop by goal
+      <div className="space-y-3">
+        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+          <span aria-hidden className="h-px w-10 bg-gold" /> Collections
+        </p>
+        <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
+          Shop by <em className="italic text-rose-700">goal</em>
         </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        <p className="max-w-2xl leading-relaxed text-neutral-500">
           Start with what your body needs, not just a size chart. Pick a goal and every trainer
           here was chosen for it.
         </p>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-3">
         {GOAL_COLLECTIONS.map((collection) => {
           const count = filterByCollection(products, collection).length;
+          const image =
+            collection.slug === "postpartum"
+              ? "/images/brand/product-postpartum.jpg"
+              : collection.slug === "everyday"
+                ? "/images/brand/product-everyday.jpg"
+                : "/images/brand/product-sculpt.jpg";
           return (
             <Link
               key={collection.slug}
               href={ROUTE_BUILDERS.collection(collection.slug)}
-              className="group rounded-2xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-lg"
+              className="group overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
-              <h2 className="font-serif text-2xl text-neutral-950">{collection.name}</h2>
-              <p className="mt-1 text-sm font-medium text-rose-700">{collection.tagline}</p>
-              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-neutral-600">
-                {collection.description}
-              </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-950">
-                {count > 0 ? `Shop ${count} ${count === 1 ? "trainer" : "trainers"}` : "Explore"}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              <span className="relative block aspect-[16/10] overflow-hidden bg-blush">
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </span>
+              <span className="block p-6">
+                <h2 className="font-serif text-3xl font-medium text-neutral-950">{collection.name}</h2>
+                <span className="mt-1 block text-sm font-bold text-rose-700">{collection.tagline}</span>
+                <span className="mt-3 line-clamp-3 block text-sm leading-relaxed text-neutral-600">
+                  {collection.description}
+                </span>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-neutral-950">
+                  {count > 0 ? `Shop ${count} ${count === 1 ? "trainer" : "trainers"}` : "Explore"}
+                  <ArrowRight className="size-4 text-rose-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </span>
               </span>
             </Link>
           );
         })}
       </div>
 
-      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-neutral-950 px-6 py-8 text-white sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3">
-          <Sparkles className="mt-0.5 size-6 shrink-0 text-rose-300" aria-hidden />
-          <div>
-            <h2 className="font-serif text-xl">Not sure which goal fits?</h2>
-            <p className="mt-1 max-w-md text-sm leading-relaxed text-white/70">
-              Answer three quick questions and we will match you with a trainer, a compression
-              level, and a size. Takes about 30 seconds.
-            </p>
-          </div>
+      <div className="brand-sheen grid overflow-hidden rounded-[2.5rem] bg-neutral-950 text-white shadow-lift lg:grid-cols-2">
+        <div className="relative min-h-56">
+          <Image
+            src="/images/brand/lifestyle-fit.jpg"
+            alt="Woman checking her fit in a bright mirror vanity"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
         </div>
-        <Link
-          href={ROUTES.FIT_FINDER}
-          className={cn(buttonVariants({ size: "lg" }), "shrink-0 bg-rose-700 hover:bg-rose-800")}
-        >
-          Find my fit
-        </Link>
+        <div className="flex flex-col items-start justify-center gap-4 p-8 sm:p-12">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-rose-200">
+            <Sparkles className="size-4 text-gold-soft" aria-hidden /> The fit finder
+          </p>
+          <h2 className="font-serif text-4xl font-medium leading-tight">
+            Not sure which goal <em className="italic text-rose-300">fits?</em>
+          </h2>
+          <p className="max-w-md leading-relaxed text-neutral-300">
+            Answer three quick questions and we will match you with a trainer, a compression
+            level, and a size. Takes about 30 seconds.
+          </p>
+          <Link
+            href={ROUTES.FIT_FINDER}
+            className={cn(buttonVariants({ size: "lg" }), "shrink-0 bg-rose-600 hover:bg-rose-500")}
+          >
+            Find my fit <ArrowRight aria-hidden />
+          </Link>
+        </div>
       </div>
     </div>
   );

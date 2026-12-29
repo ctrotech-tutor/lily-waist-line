@@ -25,7 +25,7 @@ export default async function CartPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">Your cart</h1>
+        <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">Your <em className="italic text-rose-700">cart</em></h1>
         <p className="text-sm text-neutral-500">
           {cart.itemCount > 0
             ? `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"}. Quantities update as soon as you change them.`
@@ -34,12 +34,12 @@ export default async function CartPage() {
       </div>
 
       {cart.items.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-16 text-center">
-          <span className="flex size-14 items-center justify-center rounded-full bg-rose-50 text-rose-700">
+        <div className="flex flex-col items-center gap-4 rounded-[2rem] border border-dashed border-rose-300 bg-white px-6 py-16 text-center shadow-card">
+          <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-800">
             <ShoppingBag className="size-7" aria-hidden />
           </span>
           <div className="space-y-1.5">
-            <h2 className="font-serif text-2xl text-neutral-950">Your cart is empty</h2>
+            <h2 className="font-serif text-3xl font-medium text-neutral-950">Your cart is empty</h2>
             <p className="mx-auto max-w-sm text-sm text-neutral-500">
               Browse the collection and find a fit that feels right. We&apos;ll help with sizing if you need it.
             </p>

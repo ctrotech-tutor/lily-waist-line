@@ -205,7 +205,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
       <div className="space-y-6">
         {/* Price */}
       <div className="flex flex-wrap items-baseline gap-2.5">
-        <span className="text-3xl font-semibold tracking-tight text-neutral-950">
+        <span className="font-serif text-4xl font-semibold tracking-tight text-neutral-950 sm:text-[2.75rem]">
           {formatPrice(effectivePrice, product.currency)}
         </span>
         {product.compareAtPrice && product.compareAtPrice > effectivePrice && (
@@ -214,7 +214,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
           </span>
         )}
         {discount && (
-          <span className="rounded-full bg-rose-700 px-2.5 py-1 text-xs font-semibold text-white">
+          <span className="rounded-full bg-rose-700 px-3 py-1 text-xs font-bold text-rose-50 shadow-soft">
             Save {discount}%
           </span>
         )}
@@ -222,8 +222,8 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
 
       {/* Size */}
       <div className="space-y-2">
-        <p className="text-sm font-medium text-neutral-900">
-          Size{size && <span className="font-normal text-neutral-500">: {size}</span>}
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+          Size{size && <span className="normal-case tracking-normal text-rose-800">: {size}</span>}
         </p>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
           {sizes.map((option) => (
@@ -236,8 +236,8 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
               className={cn(
                 "min-w-12 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
                 size === option
-                  ? "border-neutral-900 bg-neutral-900 text-white"
-                  : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-500",
+                  ? "border-rose-800 bg-rose-800 text-rose-50 shadow-soft"
+                  : "border-neutral-300 bg-white/80 text-neutral-800 shadow-card hover:border-rose-400 hover:text-rose-900",
               )}
             >
               {option}
@@ -248,9 +248,9 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
 
       {/* Compression */}
       <div className="space-y-2">
-        <p className="text-sm font-medium text-neutral-900">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
           Compression
-          {compression && <span className="font-normal text-neutral-500">: {compression}</span>}
+          {compression && <span className="normal-case tracking-normal text-rose-800">: {compression}</span>}
         </p>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Compression level">
           {compressions.map((option) => {
@@ -266,8 +266,8 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
                 className={cn(
                   "rounded-full border px-4 py-2.5 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:cursor-not-allowed disabled:opacity-35",
                   compression === option
-                    ? "border-neutral-900 bg-neutral-900 text-white"
-                    : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-500",
+                    ? "border-rose-800 bg-rose-800 text-rose-50 shadow-soft"
+                    : "border-neutral-300 bg-white/80 text-neutral-800 shadow-card hover:border-rose-400 hover:text-rose-900",
                 )}
               >
                 {option.toLowerCase()}
@@ -280,8 +280,8 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
       {/* Color */}
       {hasColors && (
         <div className="space-y-2">
-          <p className="text-sm font-medium text-neutral-900">
-            Color{color && <span className="font-normal text-neutral-500">: {color}</span>}
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+            Color{color && <span className="normal-case tracking-normal text-rose-800">: {color}</span>}
           </p>
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
             {colors.map((option) => {
@@ -297,8 +297,8 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
                   className={cn(
                     "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:cursor-not-allowed disabled:opacity-35",
                     color === option
-                      ? "border-neutral-900 bg-neutral-900 text-white"
-                      : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-500",
+                      ? "border-rose-800 bg-rose-800 text-rose-50 shadow-soft"
+                      : "border-neutral-300 bg-white/80 text-neutral-800 shadow-card hover:border-rose-400 hover:text-rose-900",
                   )}
                 >
                   {option}
@@ -338,7 +338,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
 
       {/* Quantity + actions */}
       <div ref={buyBoxRef} className="flex flex-wrap items-stretch gap-3">
-        <div className="flex items-center rounded-full border border-neutral-300 bg-white">
+        <div className="flex items-center rounded-full border border-neutral-300 bg-white shadow-card">
           <button
             type="button"
             aria-label="Decrease quantity"
@@ -397,7 +397,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
       </div>
 
       {selectedVariant && !buyBoxOnScreen && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200/80 bg-porcelain/95 shadow-lift backdrop-blur lg:hidden">
           <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-neutral-950">{product.name}</p>
@@ -406,7 +406,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
                 {selectedVariant.color ? ` · ${selectedVariant.color}` : ""}
               </p>
             </div>
-            <span className="shrink-0 text-sm font-semibold text-neutral-950">
+            <span className="shrink-0 font-serif text-lg font-bold text-neutral-950">
               {formatPrice(effectivePrice, product.currency)}
             </span>
             <Button
