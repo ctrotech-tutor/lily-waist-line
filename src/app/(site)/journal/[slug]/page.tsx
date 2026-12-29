@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { getPublishedPostBySlug } from "@/features/journal/queries";
@@ -44,15 +44,19 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
   const paragraphs = post.body.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8">
-      <header className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-widest text-rose-700">
+    <article className="mx-auto max-w-3xl space-y-10">
+      <header className="space-y-4 text-center">
+        <p className="flex items-center justify-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+          <span aria-hidden className="h-px w-8 bg-gold" />
           Journal · {formatDate(post.publishedAt)}
+          <span aria-hidden className="h-px w-8 bg-gold" />
         </p>
-        <h1 className="font-serif text-3xl leading-tight tracking-tight text-neutral-950 sm:text-4xl">
+        <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-neutral-950 sm:text-5xl">
           {post.title}
         </h1>
-        <p className="text-base leading-relaxed text-neutral-500">{post.excerpt}</p>
+        <p className="mx-auto max-w-2xl text-lg leading-relaxed text-neutral-500">
+          {post.excerpt}
+        </p>
       </header>
 
       {post.coverImageUrl && (
@@ -62,27 +66,37 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
           width={1200}
           height={675}
           priority
-          className="aspect-[16/9] w-full rounded-3xl object-cover"
+          className="aspect-[16/9] w-full rounded-[2rem] object-cover shadow-lift"
         />
       )}
 
-      <div className="space-y-5">
+      <div className="space-y-6">
         {paragraphs.map((paragraph, index) => (
-          <p key={index} className="text-base leading-relaxed text-neutral-700">
+          <p
+            key={index}
+            className={cn(
+              "text-[1.05rem] leading-[1.9] text-neutral-800",
+              index === 0 &&
+                "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-6xl first-letter:font-semibold first-letter:leading-[0.85] first-letter:text-rose-800",
+            )}
+          >
             {paragraph}
           </p>
         ))}
       </div>
 
-      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-neutral-950 px-6 py-7 text-white sm:flex-row sm:items-center">
+      <div className="brand-sheen flex flex-col items-start justify-between gap-5 rounded-[2rem] bg-rose-950 px-7 py-9 text-white shadow-lift sm:flex-row sm:items-center sm:px-9">
         <div>
-          <h2 className="font-serif text-xl">Ready when you are</h2>
-          <p className="mt-1 text-sm text-white/70">
+          <h2 className="font-serif text-2xl tracking-tight">Ready when you are</h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-rose-100/80">
             Measure once with the size guide, or let the fit finder pick for you.
           </p>
         </div>
-        <div className="flex shrink-0 gap-2.5">
-          <Link href={ROUTES.SHOP} className={cn(buttonVariants({ size: "lg" }), "bg-rose-700 hover:bg-rose-800")}>
+        <div className="flex shrink-0 flex-wrap gap-2.5">
+          <Link
+            href={ROUTES.SHOP}
+            className={cn(buttonVariants({ size: "lg" }), "bg-gold-soft text-neutral-950 hover:bg-gold-soft/85")}
+          >
             Shop trainers <ArrowRight className="size-4" aria-hidden />
           </Link>
           <Link
@@ -94,9 +108,12 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
         </div>
       </div>
 
-      <p className="text-sm text-neutral-500">
-        <Link href={ROUTES.JOURNAL} className="font-medium text-rose-700 underline-offset-4 hover:underline">
-          Back to the journal
+      <p className="text-sm">
+        <Link
+          href={ROUTES.JOURNAL}
+          className="inline-flex items-center gap-1.5 font-semibold text-rose-800 underline-offset-4 hover:underline"
+        >
+          <ArrowLeft className="size-4" aria-hidden /> Back to the journal
         </Link>
       </p>
     </article>

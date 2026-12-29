@@ -1,6 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { RotateCcw } from "lucide-react";
+
+import { buttonVariants } from "@/components/ui/button";
+import { ROUTES } from "@/lib/config/routes";
+import { cn } from "@/lib/utils";
 
 export default function Error({
   reset,
@@ -9,23 +15,22 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="font-serif text-3xl text-neutral-950">Something went wrong</h1>
-      <p className="text-neutral-500">
-        Something went wrong on our end. Please try again, and if it keeps happening, contact
-        support so we can fix it.
-      </p>
-      <div className="flex gap-2">
-        <button
-          onClick={reset}
-          className="rounded-xl bg-neutral-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
-        >
-          Try again
+    <main className="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center gap-6 px-6 py-16 text-center">
+      <Image src="/logo-gold.png" alt="Lily Waist Line" width={900} height={455} className="w-44" />
+      <div className="space-y-2.5">
+        <h1 className="font-serif text-4xl tracking-tight text-neutral-950">
+          Something went <em className="italic text-rose-800">wrong</em>
+        </h1>
+        <p className="leading-relaxed text-neutral-500">
+          Something went wrong on our end. Please try again, and if it keeps happening, contact
+          support so we can fix it.
+        </p>
+      </div>
+      <div className="flex flex-wrap justify-center gap-3">
+        <button onClick={reset} className={cn(buttonVariants({ size: "lg" }))}>
+          <RotateCcw className="size-4" aria-hidden /> Try again
         </button>
-        <Link
-          href="/"
-          className="rounded-xl border border-neutral-300 px-4 py-2 text-sm font-medium transition-colors hover:bg-neutral-100"
-        >
+        <Link href={ROUTES.HOME} className={buttonVariants({ size: "lg", variant: "outline" })}>
           Go home
         </Link>
       </div>

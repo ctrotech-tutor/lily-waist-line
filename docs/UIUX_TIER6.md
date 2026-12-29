@@ -37,14 +37,30 @@ stars, thin dividers) so it stays precious.
   detail shots, rosewood selected pills, sheen fit panel), shop and
   collection listings (image cards, split collection hero), cart, checkout
   heading and summary polish, confirmation gold-kissed success moment.
-- Next: supporting pages (fit finder, gallery, journal), then account
-  and auth, then the admin console pass.
+- Supporting pages shipped in Phase 2 below. Next: account and auth,
+  then the admin console pass.
 
-## Phase 2: storefront supporting pages
+## Phase 2: storefront supporting pages (done)
 
-Shop filters polish, collections index, fit finder + result, gallery wall,
-journal article reading experience, wishlist, size guide, FAQ, about,
-contact, policy pages. Imagery per page generated as needed.
+- Site shell widened to a 6xl canvas; reading pages keep their own
+  centered prose column inside it.
+- Fit finder: split editorial hero with fresh measuring tape imagery,
+  polished quiz card (check indicators, rosewood progress, softer size
+  step), redesigned result with sheen reasoning card and fit chips.
+- Gallery wall: larger cards with hover zoom, gold verified markers,
+  sheen empty state, and a share your fit call to action band.
+- Journal: index with split hero and a featured latest entry layout,
+  article pages with centered serif headers, drop cap opening
+  paragraph, and a gold accented closing band.
+- Size guide: split hero with tape measure imagery, numbered measure
+  step cards, rosewood chart header, firmness dot meters on compression
+  cards, and a care panel with fabric detail photography.
+- FAQ, about, contact, shipping, returns, privacy, terms: shared
+  eyebrow and serif heading system, highlight cards, gold ruled section
+  headings, and dark closing bands. Wishlist, 404, error, and access
+  denied pages brought into the same system with the gold logo.
+- Fresh imagery: fit-finder.jpg, size-guide.jpg, journal-hero.jpg,
+  about-atelier.jpg (all flat lay garment photography, QA checked).
 
 ## Phase 3: account and auth
 

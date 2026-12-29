@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Ruler, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Ruler, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { trackStorefrontEvent } from "@/features/observability/client";
@@ -85,14 +85,29 @@ function OptionCard({
       onClick={() => onSelect(option.value)}
       aria-pressed={selected}
       className={cn(
-        "w-full rounded-2xl border px-5 py-4 text-left transition-colors",
+        "w-full rounded-[1.35rem] border px-5 py-4 text-left transition-all duration-200 hover:-translate-y-px",
         selected
-          ? "border-rose-700 bg-rose-50"
-          : "border-neutral-200 bg-white hover:border-neutral-300",
+          ? "border-rose-700 bg-rose-50 shadow-card ring-1 ring-rose-700/25"
+          : "border-neutral-200 bg-white shadow-card hover:border-rose-300 hover:shadow-soft",
       )}
     >
-      <span className="block font-semibold text-neutral-950">{option.title}</span>
-      <span className="mt-0.5 block text-sm leading-relaxed text-neutral-600">{option.detail}</span>
+      <span className="flex items-start justify-between gap-3">
+        <span>
+          <span className="block font-semibold text-neutral-950">{option.title}</span>
+          <span className="mt-0.5 block text-sm leading-relaxed text-neutral-600">{option.detail}</span>
+        </span>
+        <span
+          aria-hidden
+          className={cn(
+            "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors",
+            selected
+              ? "border-rose-800 bg-rose-800 text-white"
+              : "border-neutral-300 bg-white text-transparent",
+          )}
+        >
+          <Check className="size-3.5" />
+        </span>
+      </span>
     </button>
   );
 }
@@ -174,9 +189,9 @@ export function FitQuiz() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className="mx-auto w-full max-w-2xl rounded-[2rem] border border-rose-100 bg-white p-6 shadow-soft sm:p-8">
       <div className="mb-6">
-        <div className="flex items-center justify-between text-xs font-medium text-neutral-500">
+        <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-rose-800">
           <span>
             Step {step + 1} of {TOTAL_STEPS}
           </span>
@@ -185,7 +200,7 @@ export function FitQuiz() {
             About 30 seconds
           </span>
         </div>
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-200">
+        <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-rose-100">
           <div
             className="h-full rounded-full bg-rose-700 transition-all duration-300"
             style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }}
@@ -193,7 +208,7 @@ export function FitQuiz() {
         </div>
       </div>
 
-      <h2 className="font-serif text-2xl text-neutral-950">{STEP_TITLES[step]}</h2>
+      <h2 className="font-serif text-[1.75rem] leading-tight text-neutral-950">{STEP_TITLES[step]}</h2>
 
       <div className="mt-5 space-y-3">
         {step === 0 &&
@@ -227,7 +242,7 @@ export function FitQuiz() {
           ))}
 
         {step === 3 && (
-          <div className="space-y-5 rounded-2xl border border-neutral-200 bg-white px-5 py-5">
+          <div className="space-y-5 rounded-[1.35rem] border border-rose-100 bg-blush/40 px-5 py-5">
             <div>
               <label htmlFor="fit-waist" className="flex items-center gap-2 text-sm font-semibold text-neutral-950">
                 <Ruler className="size-4 text-rose-700" aria-hidden />
@@ -247,7 +262,7 @@ export function FitQuiz() {
                 value={waist}
                 onChange={(event) => handleWaistChange(event.target.value)}
                 placeholder="e.g. 30"
-                className="mt-3 w-full max-w-40 rounded-lg border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-rose-700 focus:ring-2 focus:ring-rose-100"
+                className="mt-3 w-full max-w-44 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base shadow-card outline-none focus:border-rose-700 focus:ring-4 focus:ring-rose-100"
               />
               {waistError && <p className="mt-2 text-sm text-rose-700">{waistError}</p>}
             </div>
@@ -262,10 +277,10 @@ export function FitQuiz() {
                     aria-pressed={usualSize === size}
                     onClick={() => setUsualSize(usualSize === size ? null : size)}
                     className={cn(
-                      "min-w-12 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors",
+                      "min-w-14 rounded-full border px-4 py-3 text-sm font-bold transition-all hover:-translate-y-px",
                       usualSize === size
-                        ? "border-rose-700 bg-rose-700 text-white"
-                        : "border-neutral-300 bg-white text-neutral-800 hover:border-neutral-400",
+                        ? "border-rose-800 bg-rose-800 text-white shadow-soft"
+                        : "border-neutral-300 bg-white text-neutral-800 hover:border-rose-400 hover:text-rose-900",
                     )}
                   >
                     {size}
