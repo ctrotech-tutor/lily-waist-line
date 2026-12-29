@@ -22,6 +22,19 @@ export interface AdminAnalytics {
   backInStockSignupsPending: number;
   reviewsTotal: number;
   reviewsAverage: number | null;
+  bundlesActive: number;
+  bundleOrders: number;
+  bundleDiscountTotal: number;
+  loyaltyPointsEarned: number;
+  loyaltyPointsRedeemed: number;
+  loyaltyPointsReversed: number;
+  loyaltyOutstandingPoints: number;
+  loyaltyOutstandingValue: number;
+  referralBonusesPaid: number;
+  photosPublished: number;
+  photosPending: number;
+  journalPublished: number;
+  journalDrafts: number;
   topProducts: Array<{ id: string; name: string; slug: string; unitsSold: number }>;
 }
 
@@ -43,6 +56,19 @@ export const EMPTY_ANALYTICS: AdminAnalytics = {
   backInStockSignupsPending: 0,
   reviewsTotal: 0,
   reviewsAverage: null,
+  bundlesActive: 0,
+  bundleOrders: 0,
+  bundleDiscountTotal: 0,
+  loyaltyPointsEarned: 0,
+  loyaltyPointsRedeemed: 0,
+  loyaltyPointsReversed: 0,
+  loyaltyOutstandingPoints: 0,
+  loyaltyOutstandingValue: 0,
+  referralBonusesPaid: 0,
+  photosPublished: 0,
+  photosPending: 0,
+  journalPublished: 0,
+  journalDrafts: 0,
   topProducts: [],
 };
 
@@ -70,6 +96,16 @@ export async function getAdminAnalytics(now: Date = new Date()): Promise<AdminAn
     topGroups,
     cartGroups,
     lowStockRows,
+    bundlesActive,
+    bundleOrders,
+    bundleDiscountAgg,
+    loyaltyGroups,
+    loyaltyOutstandingAgg,
+    referralBonusesPaid,
+    photosPublished,
+    photosPending,
+    journalPublished,
+    journalDrafts,
   ] = await Promise.all([
     prisma.order.count() as unknown as Promise<number>,
     prisma.order.count({ where: { paymentStatus: "PAID" } }) as unknown as Promise<number>,
@@ -131,6 +167,29 @@ export async function getAdminAnalytics(now: Date = new Date()): Promise<AdminAn
       select: { stockQuantity: true, lowStockThreshold: true },
       take: 1000,
     }) as unknown as Promise<Array<{ stockQuantity: number; lowStockThreshold: number }>>,
+    prisma.bundle.count({ where: { isActive: true } }) as unknown as Promise<number>,
+    prisma.order.count({
+      where: { paymentStatus: "PAID", bundleDiscount: { gt: 0 } },
+    }) as unknown as Promise<number>,
+    prisma.order.aggregate({
+      where: { paymentStatus: "PAID" },
+      _sum: { bundleDiscount: true },
+    }) as unknown as Promise<{ _sum: { bundleDiscount: unknown } }>,
+    prisma.loyaltyTransaction.groupBy({
+      by: ["type"],
+      _sum: { points: true },
+    }) as unknown as Promise<Array<{ type: string; _sum: { points: number | null } }>>,
+    prisma.user.aggregate({
+      where: { role: "CUSTOMER", deletedAt: null },
+      _sum: { loyaltyPoints: true },
+    }) as unknown as Promise<{ _sum: { loyaltyPoints: number | null } }>,
+    prisma.loyaltyTransaction.count({
+      where: { type: { in: ["REFERRAL_BONUS", "WELCOME_BONUS"] } },
+    }) as unknown as Promise<number>,
+    prisma.customerPhoto.count({ where: { isPublished: true } }) as unknown as Promise<number>,
+    prisma.customerPhoto.count({ where: { isPublished: false } }) as unknown as Promise<number>,
+    prisma.post.count({ where: { status: "PUBLISHED" } }) as unknown as Promise<number>,
+    prisma.post.count({ where: { status: "DRAFT" } }) as unknown as Promise<number>,
   ]);
 
   const revenue = Math.round(moneyToNumber(revenueAgg._sum.total) * 100) / 100;
@@ -166,6 +225,18 @@ export async function getAdminAnalytics(now: Date = new Date()): Promise<AdminAn
       .filter((entry) => entry.unitsSold > 0);
   }
 
+  const loyaltyByType = new Map(
+    loyaltyGroups.map((group) => [group.type, Math.abs(Number(group._sum.points ?? 0))]),
+  );
+  const loyaltyPointsEarned = loyaltyByType.get("EARN") ?? 0;
+  const loyaltyPointsRedeemed = loyaltyByType.get("REDEEM") ?? 0;
+  const loyaltyPointsReversed =
+    (loyaltyByType.get("EARN_REVERSAL") ?? 0) + (loyaltyByType.get("BONUS_REVERSAL") ?? 0);
+  const loyaltyOutstandingPoints = Math.max(
+    0,
+    Number(loyaltyOutstandingAgg._sum.loyaltyPoints ?? 0),
+  );
+
   return {
     ordersTotal,
     ordersPaid,
@@ -187,6 +258,19 @@ export async function getAdminAnalytics(now: Date = new Date()): Promise<AdminAn
     reviewsAverage: reviewsAgg._avg.rating
       ? Math.round(reviewsAgg._avg.rating * 10) / 10
       : null,
+    bundlesActive,
+    bundleOrders,
+    bundleDiscountTotal: Math.round(moneyToNumber(bundleDiscountAgg._sum.bundleDiscount) * 100) / 100,
+    loyaltyPointsEarned,
+    loyaltyPointsRedeemed,
+    loyaltyPointsReversed,
+    loyaltyOutstandingPoints,
+    loyaltyOutstandingValue: Math.round((loyaltyOutstandingPoints / 100) * 100) / 100,
+    referralBonusesPaid,
+    photosPublished,
+    photosPending,
+    journalPublished,
+    journalDrafts,
     topProducts,
   };
 }

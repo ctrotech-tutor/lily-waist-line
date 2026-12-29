@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, ChevronLeft, Mail, MapPin, Phone, ShoppingBag } from "lucide-react";
+import { BadgeCheck, ChevronLeft, Mail, MapPin, Phone, ShoppingBag, Sparkles } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireAdminPage } from "@/features/admin/guards";
+import { CustomerLoyaltyPanel } from "@/features/admin/components/customer-loyalty-panel";
 import { getAdminCustomerById } from "@/features/admin/queries-customers";
 import { formatPrice } from "@/features/catalog/pricing";
 import {
@@ -32,6 +33,10 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
     { label: "Total spent (paid)", value: formatPrice(customer.stats.totalSpent) },
     { label: "Pending payment", value: String(customer.stats.pendingOrders) },
     { label: "Saved addresses", value: String(customer.stats.addressCount) },
+    {
+      label: "Loyalty points",
+      value: `${customer.loyalty.points.toLocaleString()} (${formatPrice(customer.loyalty.pointsValue)})`,
+    },
   ];
 
   return (
@@ -166,6 +171,19 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
             )}
           </CardContent>
         </Card>
+
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Sparkles className="size-5 text-neutral-400" aria-hidden /> Loyalty
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CustomerLoyaltyPanel loyalty={customer.loyalty} userId={customer.id} />
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );

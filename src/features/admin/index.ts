@@ -51,3 +51,5 @@ export {
   type AdminAuditLogsResult,
   type AdminAuditLogItem,
 } from "./queries-audit";
+export { adjustCustomerPointsAction, type AdjustCustomerPointsInput } from "./actions-customers";
+export { getAdminActionQueue, type ActionQueueItem, type ActionQueueSeverity } from "./queries-action-queue";

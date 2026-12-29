@@ -8,9 +8,14 @@ import {
   DollarSign,
   ImageIcon,
   Package,
+  BookOpen,
+  Camera,
+  Gift,
+  Layers,
   Percent,
   ShoppingBag,
   ShoppingCart,
+  Sparkles,
   Star,
   TrendingUp,
   Users,
@@ -138,6 +143,57 @@ export default async function AdminAnalyticsPage() {
     },
   ];
 
+  const tier3Stats: Stat[] = [
+    {
+      label: "Active bundles",
+      value: String(analytics.bundlesActive),
+      hint: `${analytics.bundleOrders} paid bundle orders`,
+      icon: Layers,
+    },
+    {
+      label: "Bundle savings given",
+      value: formatPrice(analytics.bundleDiscountTotal),
+      hint: "Discounts on paid orders",
+      icon: Percent,
+    },
+    {
+      label: "Points earned",
+      value: analytics.loyaltyPointsEarned.toLocaleString(),
+      hint: "Base order earnings only",
+      icon: Sparkles,
+    },
+    {
+      label: "Points redeemed",
+      value: analytics.loyaltyPointsRedeemed.toLocaleString(),
+      hint: `${formatPrice(analytics.loyaltyPointsRedeemed / 100)} merchandise value used`,
+      icon: Gift,
+    },
+    {
+      label: "Points outstanding",
+      value: analytics.loyaltyOutstandingPoints.toLocaleString(),
+      hint: `${formatPrice(analytics.loyaltyOutstandingValue)} future merchandise liability`,
+      icon: TrendingUp,
+    },
+    {
+      label: "Referral bonuses paid",
+      value: String(analytics.referralBonusesPaid),
+      hint: `${analytics.loyaltyPointsReversed.toLocaleString()} points reversed after refunds`,
+      icon: Users,
+    },
+    {
+      label: "Customer photos live",
+      value: String(analytics.photosPublished),
+      hint: `${analytics.photosPending} waiting for moderation`,
+      icon: Camera,
+    },
+    {
+      label: "Journal posts live",
+      value: String(analytics.journalPublished),
+      hint: `${analytics.journalDrafts} draft${analytics.journalDrafts === 1 ? "" : "s"}`,
+      icon: BookOpen,
+    },
+  ];
+
   const attention: Array<{ text: string; href: string; linkLabel: string }> = [];
   if (analytics.pendingProofs > 0)
     attention.push({
@@ -201,6 +257,31 @@ export default async function AdminAnalyticsPage() {
         {stats.map((stat) => (
           <StatCard key={stat.label} stat={stat} />
         ))}
+      </div>
+
+      <div>
+        <div className="mb-3">
+          <h2 className="font-serif text-xl text-neutral-950">Tier 3 impact</h2>
+          <p className="text-sm text-neutral-500">
+            Bundles, loyalty, referrals, customer photos, and journal output since launch.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {tier3Stats.map((stat) => (
+            <StatCard key={stat.label} stat={stat} />
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-4 text-sm">
+          <Link href={ROUTES.ADMIN_BUNDLES} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+            Manage bundles
+          </Link>
+          <Link href={ROUTES.ADMIN_PHOTOS} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+            Moderate photos
+          </Link>
+          <Link href={ROUTES.ADMIN_POSTS} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+            Manage journal posts
+          </Link>
+        </div>
       </div>
 
       <Card>

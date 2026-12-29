@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, RotateCcw, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { ArrowRight, BookOpen, Camera, RotateCcw, ShieldCheck, Sparkles, Truck } from "lucide-react";
 
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -13,6 +13,10 @@ import {
   getFeaturedProducts,
   getWishlistProductIds,
 } from "@/features/catalog/queries";
+import { BundleShowcase } from "@/features/bundles/components/bundle-showcase";
+import { getActiveBundles } from "@/features/bundles/queries";
+import { getPublishedPosts } from "@/features/journal/queries";
+import { getPublishedPhotos } from "@/features/photos/queries";
 import { getCurrentUser } from "@/lib/auth";
 import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
 
@@ -48,6 +52,12 @@ export default async function HomePage() {
     pageSize: 48,
   }).catch(() => null);
   const allProducts = catalog?.products ?? [];
+
+  const bundles = await getActiveBundles().catch(() => []);
+  const latestPost = await getPublishedPosts(1)
+    .then((posts) => posts[0] ?? null)
+    .catch(() => null);
+  const customerPhotos = await getPublishedPhotos(undefined, 8).catch(() => []);
 
   const user = await getCurrentUser().catch(() => null);
   const wishlistIds = user
@@ -126,6 +136,8 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <BundleShowcase bundles={bundles} />
+
         {/* Shop by goal */}
         <section className="mx-auto max-w-7xl px-5 py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -197,6 +209,69 @@ export default async function HomePage() {
             </div>
           ))}
         </section>
+
+        {(latestPost || customerPhotos.length > 0) && (
+          <section className="border-t border-neutral-100 bg-neutral-50">
+            <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-2">
+              {latestPost && (
+                <div>
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
+                    <BookOpen className="size-4" aria-hidden /> From the journal
+                  </p>
+                  <h2 className="mt-3 font-serif text-3xl tracking-tight text-neutral-950">
+                    {latestPost.title}
+                  </h2>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-neutral-600">
+                    {latestPost.excerpt}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <Link
+                      href={ROUTE_BUILDERS.journalPost(latestPost.slug)}
+                      className={buttonVariants({ variant: "outline" })}
+                    >
+                      Read the guide <ArrowRight aria-hidden />
+                    </Link>
+                    <Link href={ROUTES.JOURNAL} className="inline-flex items-center text-sm font-medium text-rose-700 underline-offset-4 hover:underline">
+                      All journal notes
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {customerPhotos.length > 0 && (
+                <div>
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
+                    <Camera className="size-4" aria-hidden /> Worn by customers
+                  </p>
+                  <h2 className="mt-3 font-serif text-3xl tracking-tight text-neutral-950">
+                    Real fits, shared by buyers
+                  </h2>
+                  <div className="mt-5 grid grid-cols-4 gap-3">
+                    {customerPhotos.slice(0, 4).map((photo) => (
+                      <Link
+                        key={photo.id}
+                        href={ROUTE_BUILDERS.product(photo.productId, photo.productSlug)}
+                        className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100"
+                        aria-label={`Photo by ${photo.authorName} wearing ${photo.productName}`}
+                      >
+                        <Image
+                          src={photo.imageUrl}
+                          alt=""
+                          fill
+                          sizes="(max-width: 768px) 25vw, 160px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                  <Link href={ROUTES.GALLERY} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-rose-700 underline-offset-4 hover:underline">
+                    See the customer wall <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         <RecentlyViewedRail />
       </main>

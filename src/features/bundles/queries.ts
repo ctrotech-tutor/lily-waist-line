@@ -11,6 +11,7 @@ export interface BundleProductSummary {
   slug: string;
   imageUrl: string | null;
   priceLabel: string;
+  price: number;
   defaultVariant: {
     id: string;
     label: string;
@@ -56,6 +57,7 @@ function mapBundle(row: Row): BundleSummary {
       slug: String(product.slug ?? ""),
       imageUrl: (images[0]?.url as string | undefined) ?? null,
       priceLabel: formatPrice(minPrice),
+      price: minPrice,
       defaultVariant: defaultVariantRow
         ? {
             id: String(defaultVariantRow.id),

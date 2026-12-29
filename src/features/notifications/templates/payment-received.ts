@@ -5,6 +5,9 @@ export interface PaymentReceivedData {
   orderNumber: string;
   paymentMethod: string;
   amount: string;
+  pointsEarned?: number;
+  pointsBalance?: number;
+  loyaltyUrl?: string;
   items: Array<{
     name: string;
     quantity: number;
@@ -12,7 +15,22 @@ export interface PaymentReceivedData {
 }
 
 export const getPaymentReceivedTemplate = (data: PaymentReceivedData) => {
-  const { firstName, email, orderNumber, paymentMethod, amount, items } = data;
+  const { firstName, email, orderNumber, paymentMethod, amount, items, pointsEarned, pointsBalance, loyaltyUrl } = data;
+  const loyaltySection =
+    pointsEarned && pointsEarned > 0
+      ? `
+            <div class="section">
+              <div class="section-title">Loyalty Points Earned</div>
+              <div class="payment-details">
+                <div class="detail-row">
+                  <span>Points earned on this order</span>
+                  <span class="gold-accent"><strong>${pointsEarned.toLocaleString()}</strong></span>
+                </div>
+                ${pointsBalance !== undefined ? `<div class="detail-row"><span>New balance</span><span><strong>${pointsBalance.toLocaleString()} points</strong></span></div>` : ""}
+              </div>
+              <p>Every 100 points takes $1.00 off merchandise at your next checkout. Points never cover shipping. ${loyaltyUrl ? `<a href="${loyaltyUrl}">View your loyalty account</a>` : ""}</p>
+            </div>`
+      : "";
 
   return {
     subject: `Payment Received - ${orderNumber}`,
@@ -161,6 +179,8 @@ export const getPaymentReceivedTemplate = (data: PaymentReceivedData) => {
               </div>
             </div>
             
+            ${loyaltySection}
+
             <div class="section">
               <div class="section-title">Order Items</div>
               <div class="items-list">
@@ -231,6 +251,7 @@ Expected Timeline:
 • International shipping: 7-14 business days
 
 This email was sent to ${email}. If you have any questions about your order, please contact our support team.
+${pointsEarned && pointsEarned > 0 ? `\n\nLoyalty points earned: ${pointsEarned.toLocaleString()}${pointsBalance !== undefined ? ` (${pointsBalance.toLocaleString()} point balance)` : ""}. Every 100 points takes $1.00 off merchandise at checkout.${loyaltyUrl ? ` View yours: ${loyaltyUrl}` : ""}` : ""}
 
 © 2026 Lily Waist Line
 Waist Trainers & Sculptwear

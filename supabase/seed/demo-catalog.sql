@@ -46,3 +46,32 @@ update public."PaymentConfiguration" set "paypalHandle" = 'lilywaistline-demo', 
 insert into public."Coupon" (id, code, type, value, "minSubtotal", "maxDiscount", "usageLimit", "usedCount", active, "createdAt", "updatedAt")
 values (gen_random_uuid()::text, 'WELCOME10', 'PERCENT'::"CouponType", 10, 0, 25, null, 0, true, now(), now())
 on conflict (code) do nothing;
+
+-- First bundle activation (idempotent by slug). Discount applies in cart,
+-- checkout, and order placement automatically.
+insert into public."Bundle" (id, name, slug, description, "discountPercent", "isActive", "sortOrder", "createdAt", "updatedAt")
+values (
+  gen_random_uuid()::text,
+  'Complete the set',
+  'complete-the-set',
+  'One of each trainer, so you can match compression and comfort to the day. The discount applies automatically when all three styles are in your cart.',
+  10,
+  true,
+  0,
+  now(),
+  now()
+)
+on conflict (slug) do update set
+  name = excluded.name,
+  description = excluded.description,
+  "discountPercent" = excluded."discountPercent",
+  "isActive" = excluded."isActive",
+  "sortOrder" = excluded."sortOrder",
+  "updatedAt" = now();
+
+insert into public."BundleProduct" ("bundleId", "productId")
+select b.id, p.id
+from public."Bundle" b
+join public."Product" p on p.slug in ('postpartum-recovery-trainer','everyday-comfort-waist-trainer','sculpting-classic-waist-trainer')
+where b.slug = 'complete-the-set'
+on conflict ("bundleId", "productId") do nothing;

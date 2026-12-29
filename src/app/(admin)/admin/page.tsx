@@ -13,7 +13,9 @@ import {
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireAdminPage } from "@/features/admin/guards";
+import { ActionQueue } from "@/features/admin/components/action-queue";
 import { getDashboardMetrics } from "@/features/admin/queries-dashboard";
+import { getAdminActionQueue } from "@/features/admin/queries-action-queue";
 import { formatPrice } from "@/features/catalog/pricing";
 import {
   FulfillmentStatusBadge,
@@ -26,7 +28,10 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
   await requireAdminPage();
-  const metrics = await getDashboardMetrics().catch(() => null);
+  const [metrics, actionQueue] = await Promise.all([
+    getDashboardMetrics().catch(() => null),
+    getAdminActionQueue().catch(() => []),
+  ]);
 
   if (!metrics) {
     return (
@@ -123,6 +128,8 @@ export default async function AdminDashboardPage() {
           ))}
         </div>
       )}
+
+      <ActionQueue items={actionQueue} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi) => (

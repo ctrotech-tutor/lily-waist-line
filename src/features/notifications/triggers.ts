@@ -4,6 +4,7 @@ import { formatPrice } from "@/features/catalog/pricing";
 import type { OrderDetail } from "@/features/orders/types";
 import { sendEmail, type SendEmailResult } from "@/lib/email/service";
 import { getAppUrl } from "@/lib/config/site";
+import prisma from "@/lib/db/prisma";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 import { escapeHtml, firstNameOf } from "./escape";
@@ -22,7 +23,10 @@ import {
   getBackInStockTemplate,
   getCartReminderTemplate,
   type CartReminderItem,
+  getLoyaltyReminderTemplate,
+  getPaymentProofReceivedTemplate,
   getPaymentReceivedTemplate,
+  getPostDeliveryPromptTemplate,
   getPaymentRejectedTemplate,
   getShippingUpdateTemplate,
   getVerificationEmailTemplate,
@@ -237,16 +241,100 @@ export async function sendOrderPlacedEmails(order: OrderDetail, customer: EmailC
 }
 
 export async function sendPaymentReceivedEmail(order: OrderDetail, customer: EmailCustomer) {
+  const appUrl = getAppUrl();
+  let pointsEarned: number | undefined;
+  let pointsBalance: number | undefined;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = prisma as any;
+    const [userRow, earnings] = await Promise.all([
+      db.user.findUnique({
+        where: { id: order.userId },
+        select: { loyaltyPoints: true },
+      }) as Promise<{ loyaltyPoints?: unknown } | null>,
+      db.loyaltyTransaction.findMany({
+        where: { orderId: order.id, userId: order.userId, type: { in: ["EARN", "WELCOME_BONUS"] } },
+        select: { points: true },
+      }) as Promise<Array<{ points?: unknown }>>,
+    ]);
+    const earned = earnings.reduce((sum, row) => sum + Number(row.points ?? 0), 0);
+    if (earned > 0) pointsEarned = earned;
+    if (userRow) pointsBalance = Math.max(0, Math.floor(Number(userRow.loyaltyPoints ?? 0)));
+  } catch {
+    pointsEarned = undefined;
+    pointsBalance = undefined;
+  }
+
   const template = getPaymentReceivedTemplate({
-    appUrl: getAppUrl(),
+    appUrl,
     firstName: esc(firstNameOf(customer.fullName)),
     email: customer.email,
     orderNumber: esc(order.orderNumber),
     paymentMethod: paymentMethodLabel(order),
     amount: formatPrice(order.total, order.currency),
+    pointsEarned,
+    pointsBalance,
+    loyaltyUrl: `${appUrl}/account/loyalty`,
     items: itemNames(order),
   });
   await deliver(customer.email, template, "payment received");
+}
+
+/** Acknowledgement immediately after a customer uploads a payment proof. */
+export async function sendPaymentProofReceivedEmail(
+  order: { id: string; orderNumber: string },
+  customer: EmailCustomer,
+  fileName?: string | null,
+): Promise<SendEmailResult> {
+  const template = getPaymentProofReceivedTemplate({
+    appUrl: getAppUrl(),
+    firstName: esc(firstNameOf(customer.fullName)),
+    email: customer.email,
+    orderNumber: esc(order.orderNumber),
+    orderId: order.id,
+    fileName: fileName ? esc(fileName) : null,
+  });
+  return deliver(customer.email, template, "payment proof received");
+}
+
+/** Review, fit-photo, and referral prompt sent a few days after delivery. */
+export async function sendPostDeliveryPromptEmail(input: {
+  order: OrderDetail;
+  customer: EmailCustomer;
+  productName: string;
+  productId: string;
+  productSlug: string;
+  referralCode?: string | null;
+}) {
+  const appUrl = getAppUrl();
+  const template = getPostDeliveryPromptTemplate({
+    appUrl,
+    firstName: esc(firstNameOf(input.customer.fullName)),
+    email: input.customer.email,
+    orderNumber: esc(input.order.orderNumber),
+    orderId: input.order.id,
+    productName: esc(input.productName),
+    reviewUrl: `${appUrl}/product/${input.productId}/${input.productSlug}#reviews`,
+    referralCode: input.referralCode ? esc(input.referralCode) : null,
+  });
+  return deliver(input.customer.email, template, "post delivery prompt");
+}
+
+/** Dormant-customer loyalty balance reminder. Never throws. */
+export async function sendLoyaltyReminderEmail(input: {
+  customer: EmailCustomer;
+  pointsBalance: number;
+  referralCode?: string | null;
+}) {
+  const template = getLoyaltyReminderTemplate({
+    appUrl: getAppUrl(),
+    firstName: esc(firstNameOf(input.customer.fullName)),
+    email: input.customer.email,
+    pointsBalance: input.pointsBalance,
+    pointsValueLabel: formatPrice(input.pointsBalance / 100),
+    referralCode: input.referralCode ? esc(input.referralCode) : null,
+  });
+  return deliver(input.customer.email, template, "loyalty reminder");
 }
 
 export async function sendPaymentRejectedEmail(

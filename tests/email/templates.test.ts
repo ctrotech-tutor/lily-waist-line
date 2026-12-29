@@ -14,6 +14,9 @@ import {
   getBackInStockTemplate,
   getCartReminderTemplate,
   getPaymentReceivedTemplate,
+  getPaymentProofReceivedTemplate,
+  getPostDeliveryPromptTemplate,
+  getLoyaltyReminderTemplate,
   getPaymentRejectedTemplate,
   getShippingUpdateTemplate,
   getVerificationEmailTemplate,
@@ -129,6 +132,56 @@ describe('order email templates', () => {
       }),
       ['LWL-2026-ABC123'],
     )
+  })
+
+  it('payment received renders loyalty earnings when supplied', () => {
+    assertRendered(
+      'payment received loyalty',
+      getPaymentReceivedTemplate({
+        ...base,
+        orderNumber: 'LWL-2026-ABC123',
+        paymentMethod: 'Cash App',
+        amount: '$69.99',
+        pointsEarned: 69,
+        pointsBalance: 119,
+        loyaltyUrl: 'https://www.lilywaistline.com/account/loyalty',
+        items,
+      }),
+      ['69', '/account/loyalty'],
+    )
+  })
+
+  it('payment proof received renders order tracking link', () => {
+    const rendered = getPaymentProofReceivedTemplate({
+      ...base,
+      orderNumber: 'LWL-2026-ABC123',
+      orderId: 'order-1',
+      fileName: 'cashapp-proof.png',
+    })
+    assertRendered('payment proof received', rendered, ['LWL-2026-ABC123', '/orders/order-1', 'cashapp-proof.png'])
+    assert.ok(rendered.subject.includes('received your payment proof'))
+  })
+
+  it('post-delivery prompt renders review, photo, and referral actions', () => {
+    const rendered = getPostDeliveryPromptTemplate({
+      ...base,
+      orderNumber: 'LWL-2026-ABC123',
+      orderId: 'order-1',
+      productName: 'Sculpting Classic Waist Trainer',
+      reviewUrl: 'https://www.lilywaistline.com/product/p1/sculpting#reviews',
+      referralCode: 'ABCD2345',
+    })
+    assertRendered('post delivery prompt', rendered, ['Sculpting Classic Waist Trainer', '#reviews', '/orders/order-1', 'ABCD2345'])
+  })
+
+  it('loyalty reminder renders balance and referral code', () => {
+    const rendered = getLoyaltyReminderTemplate({
+      ...base,
+      pointsBalance: 250,
+      pointsValueLabel: '$2.50',
+      referralCode: 'ABCD2345',
+    })
+    assertRendered('loyalty reminder', rendered, ['$2.50', '/account/loyalty', 'ABCD2345'])
   })
 
   it('payment rejected renders the reason', () => {
