@@ -108,7 +108,7 @@ export default async function CollectionsPage() {
           </p>
           <Link
             href={ROUTES.FIT_FINDER}
-            className={cn(buttonVariants({ size: "lg" }), "shrink-0 bg-rose-600 hover:bg-rose-500")}
+            className={cn(buttonVariants({ size: "lg" }), "shrink-0 bg-rose-600 hover:bg-rose-700")}
           >
             Find my fit <ArrowRight aria-hidden />
           </Link>

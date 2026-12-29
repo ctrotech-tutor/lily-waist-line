@@ -59,7 +59,7 @@ describe('Tier 6 palette contrast', () => {
     assert.ok(contrast(tokens['neutral-400'], tokens.porcelain) >= 3)
   })
 
-  it('keeps rosewood text readable on light surfaces', () => {
+  it('keeps bronze text steps readable on light surfaces', () => {
     for (const surface of ['porcelain', 'cream', 'blush']) {
       assert.ok(
         contrast(tokens['rose-700'], tokens[surface]) >= 4.5,
@@ -72,7 +72,16 @@ describe('Tier 6 palette contrast', () => {
     }
   })
 
-  it('keeps gold-soft readable on the dark rosewood ground', () => {
+  it('keeps white button text readable on rose-600 and rose-700', () => {
+    assert.ok(contrast('#ffffff', tokens['rose-600']) >= 4.5)
+    assert.ok(contrast('#ffffff', tokens['rose-700']) >= 4.5)
+  })
+
+  it('keeps rose-500 readable as text on porcelain', () => {
+    assert.ok(contrast(tokens['rose-500'], tokens.porcelain) >= 4.5)
+  })
+
+  it('keeps gold-soft readable on the dark bronze ground', () => {
     assert.ok(contrast(tokens['gold-soft'], tokens['rose-950']) >= 7)
   })
 })

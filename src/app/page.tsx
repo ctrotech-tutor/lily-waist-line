@@ -280,7 +280,7 @@ export default async function HomePage() {
               <div>
                 <Link
                   href={ROUTES.FIT_FINDER}
-                  className={cn(buttonVariants({ size: "lg" }), "bg-rose-600 hover:bg-rose-500")}
+                  className={cn(buttonVariants({ size: "lg" }), "bg-rose-600 hover:bg-rose-700")}
                 >
                   Take the fit quiz <ArrowRight aria-hidden />
                 </Link>
