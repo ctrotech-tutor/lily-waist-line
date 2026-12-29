@@ -112,7 +112,7 @@ const BUNDLE_INCLUDE = {
       },
     },
   },
-} as const;
+};
 
 /** All active bundles with their purchasable products. Fail-soft []. */
 export async function getActiveBundles(): Promise<BundleSummary[]> {
