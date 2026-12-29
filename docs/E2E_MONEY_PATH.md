@@ -31,7 +31,9 @@ session (they need two real inboxes for email confirmation).
   Vercel dashboard (see `docs/LAUNCH.md` section 3).
 - Payment destinations are still the demo seed values, so this is the safe
   window to run the full browser proof. Do not run it with real payment
-  destinations enabled.
+  destinations enabled. Decision (2026-12-28): the store owner runs the
+  browser proof personally, later, while demo destinations are still live;
+  real destinations and the demo-data wipe happen together on launch day.
 
 ## Accounts and setup
 

@@ -77,20 +77,28 @@ Vercel cron invocation logs if it does not.
 
 - [ ] Payment destinations: real Cash App handle / PayPal email(+handle) saved and enabled
       (audit 2026-12-28: both methods are enabled but still hold the demo seed
-      destinations from `supabase/seed/demo-catalog.sql`. Replace them in
-      Admin → Settings before any real order. Never paste payment details into
-      chat, tickets, or this document.)
+      destinations from `supabase/seed/demo-catalog.sql`. Plan decided
+      2026-12-28: keep demo destinations through the E2E browser proof, then
+      set the real ones on launch day in Admin → Settings. Never paste payment
+      details into chat, tickets, or this document.)
 - [ ] **Remove demo data**: if `supabase/seed/demo-catalog.sql` was ever applied, use
       Admin → Settings → Danger zone → Clear all data (typed confirmation), then create the
       real catalog. Never run the demo seed in production.
-      (audit 2026-12-28: demo catalog is live, 3 products and 1 demo order)
+      (audit 2026-12-28: demo catalog is live, 3 products and 1 demo order.
+      Plan: keep it until the E2E browser proof has run on it, then wipe on
+      launch day in the same sitting as setting the real payment destinations
+      and adding the real catalog, so the store never takes real orders
+      against demo data.)
 - [ ] Create real products via Admin → Products (or seed SQL kept private)
 
 ## 5. Domain & DNS
 
 - [x] `lilywaistline.com` → Vercel; `www` canonical redirect to apex or vice-versa consistently
-      (verified 2026-12-28: `www` is canonical, apex redirects to `www`;
-      `admin.lilywaistline.com` 307-redirects to `www`; confirm that is intended)
+      (verified 2026-12-28: `www` is canonical, apex redirects to `www`.
+      `admin.lilywaistline.com` serves the admin panel directly: the Vercel
+      domain redirect to `www` was removed and middleware rewrites bare paths
+      on that host to `/admin/...` (`src/lib/config/admin-host.ts`), while auth
+      and API paths stay unprefixed. `www/admin` keeps working too.)
 - [x] `NEXT_PUBLIC_APP_URL` matches the canonical host (auth callbacks + emails depend on it)
 - [x] TLS active; preview deploy checked on the production domain before promoting
       (production domain serving the current deployment verified 2026-12-28)
