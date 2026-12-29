@@ -169,12 +169,12 @@ export async function getAdminAnalytics(now: Date = new Date()): Promise<AdminAn
     }) as unknown as Promise<Array<{ stockQuantity: number; lowStockThreshold: number }>>,
     prisma.bundle.count({ where: { isActive: true } }) as unknown as Promise<number>,
     prisma.order.count({
-      where: { paymentStatus: "PAID", bundleDiscount: { gt: 0 } },
+      where: { paymentStatus: "PAID", bundleDiscountAmount: { gt: 0 } },
     }) as unknown as Promise<number>,
     prisma.order.aggregate({
       where: { paymentStatus: "PAID" },
-      _sum: { bundleDiscount: true },
-    }) as unknown as Promise<{ _sum: { bundleDiscount: unknown } }>,
+      _sum: { bundleDiscountAmount: true },
+    }) as unknown as Promise<{ _sum: { bundleDiscountAmount: unknown } }>,
     prisma.loyaltyTransaction.groupBy({
       by: ["type"],
       _sum: { points: true },
@@ -260,7 +260,7 @@ export async function getAdminAnalytics(now: Date = new Date()): Promise<AdminAn
       : null,
     bundlesActive,
     bundleOrders,
-    bundleDiscountTotal: Math.round(moneyToNumber(bundleDiscountAgg._sum.bundleDiscount) * 100) / 100,
+    bundleDiscountTotal: Math.round(moneyToNumber(bundleDiscountAgg._sum.bundleDiscountAmount) * 100) / 100,
     loyaltyPointsEarned,
     loyaltyPointsRedeemed,
     loyaltyPointsReversed,
