@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import {
   expireUnpaidOrders,
+  sendPaymentReminders,
   sweepExpiredReservations,
 } from "@/features/inventory/service";
 import { serverEnv } from "@/lib/env/server";
@@ -14,6 +15,8 @@ import { serverEnv } from "@/lib/env/server";
  *    to the available pool (holds never moved stock; no restock needed).
  * 2. Unpaid orders past the 24h payment-proof window (with no proof
  *    awaiting review) are cancelled and their stock restocked.
+ * 3. Payment reminders for unpaid orders at 6h (EARLY) and 20h (FINAL),
+ *    sent before the expiry sweep so the final reminder lands in time.
  */
 export const dynamic = "force-dynamic";
 
@@ -33,9 +36,14 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    // Best effort: a reminder failure must never block the expiry sweeps.
+    const remindersSent = await sendPaymentReminders().catch((error) => {
+      console.error("[cron:reservations] payment reminders failed:", error);
+      return 0;
+    });
     const expiredHolds = await sweepExpiredReservations();
     const expiredOrders = await expireUnpaidOrders();
-    return NextResponse.json({ ok: true, expiredHolds, expiredOrders });
+    return NextResponse.json({ ok: true, expiredHolds, expiredOrders, remindersSent });
   } catch (error) {
     console.error("[cron:reservations] sweep failed:", error);
     return NextResponse.json({ error: "Sweep failed" }, { status: 500 });

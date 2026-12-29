@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
 import { ProductGallery } from "@/features/catalog/components/product-gallery";
+import { FitPanel, ProductTrustRow } from "@/features/catalog/components/fit-panel";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { VariantSelector } from "@/features/catalog/components/variant-selector";
 import {
@@ -11,6 +12,10 @@ import {
   getProductById,
   getWishlistProductIds,
 } from "@/features/catalog/queries";
+import { StarRating } from "@/features/reviews/components/star-rating";
+import { ReviewsSection } from "@/features/reviews/components/reviews-section";
+import { getProductReviews, getReviewEligibility } from "@/features/reviews/queries";
+import { NO_ELIGIBILITY } from "@/features/reviews/types";
 import { getCurrentUser } from "@/lib/auth";
 import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
 
@@ -48,6 +53,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
     : [];
   const isWishlisted = wishlistIds.includes(product.id);
 
+  const { reviews, summary } = await getProductReviews(product.id);
+  const eligibility = user
+    ? await getReviewEligibility(user.id, product.id)
+    : NO_ELIGIBILITY;
+
   let related: Awaited<ReturnType<typeof getCatalogProducts>>["products"] = [];
   try {
     const result = await getCatalogProducts({ sort: "featured", page: 1, pageSize: 5 });
@@ -81,9 +91,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {product.shortDescription && (
               <p className="leading-relaxed text-neutral-600">{product.shortDescription}</p>
             )}
+            {summary.count > 0 && (
+              <a
+                href="#reviews"
+                className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-rose-800"
+              >
+                <StarRating value={summary.average} />
+                <span className="font-semibold text-neutral-950">
+                  {summary.average?.toFixed(1)}
+                </span>
+                <span className="underline-offset-4 hover:underline">
+                  {summary.count} {summary.count === 1 ? "review" : "reviews"}
+                </span>
+              </a>
+            )}
           </div>
 
           <VariantSelector product={product} isWishlisted={isWishlisted} />
+
+          <FitPanel />
+          <ProductTrustRow />
         </div>
       </div>
 
@@ -117,6 +144,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </section>
       )}
+
+      <ReviewsSection
+        productId={product.id}
+        productName={product.name}
+        productPath={ROUTE_BUILDERS.product(product.id, product.slug)}
+        reviews={reviews}
+        summary={summary}
+        eligibility={eligibility}
+        isSignedIn={Boolean(user)}
+      />
 
       {related.length > 0 && (
         <section className="space-y-5">

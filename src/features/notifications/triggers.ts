@@ -17,6 +17,8 @@ import {
   getPasswordResetEmailTemplate,
   getPasswordResetSuccessEmailTemplate,
   getPaymentInstructionsTemplate,
+  getPaymentReminderTemplate,
+  type PaymentReminderStage,
   getPaymentReceivedTemplate,
   getPaymentRejectedTemplate,
   getShippingUpdateTemplate,
@@ -286,13 +288,57 @@ export async function sendOrderShippedEmail(order: OrderDetail, customer: EmailC
 }
 
 export async function sendOrderDeliveredEmail(order: OrderDetail, customer: EmailCustomer) {
+  const appUrl = getAppUrl();
+  const firstItem = order.items[0];
+  // Slug segment is corrected by the canonical product redirect; the
+  // #reviews fragment is preserved by the browser across that redirect.
+  const reviewUrl = firstItem
+    ? `${appUrl}/product/${firstItem.productId}/product#reviews`
+    : undefined;
   const template = getOrderDeliveredTemplate({
+    appUrl,
+    firstName: esc(firstNameOf(customer.fullName)),
+    email: customer.email,
+    orderNumber: esc(order.orderNumber),
+    reviewUrl,
+  });
+  await deliver(customer.email, template, "order delivered");
+}
+
+/**
+ * Payment reminder for an unpaid manual-payment order (EARLY at 6h,
+ * FINAL at 20h inside the 24h reservation window). Never throws.
+ */
+export async function sendPaymentReminderEmail(
+  order: {
+    id: string;
+    orderNumber: string;
+    paymentMethod: string;
+    createdAt: Date | string;
+  },
+  customer: EmailCustomer,
+  stage: PaymentReminderStage,
+) {
+  const created =
+    order.createdAt instanceof Date ? order.createdAt : new Date(order.createdAt);
+  const deadline = new Date(created.getTime() + 24 * 60 * 60 * 1000);
+  const deadlineLabel = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(deadline);
+  const template = getPaymentReminderTemplate({
     appUrl: getAppUrl(),
     firstName: esc(firstNameOf(customer.fullName)),
     email: customer.email,
     orderNumber: esc(order.orderNumber),
+    orderId: order.id,
+    stage,
+    deadlineLabel,
+    paymentMethodLabel: order.paymentMethod === "PAYPAL" ? "PayPal" : "Cash App",
   });
-  await deliver(customer.email, template, "order delivered");
+  await deliver(customer.email, template, "payment reminder");
 }
 
 export async function sendOrderCancelledEmail(

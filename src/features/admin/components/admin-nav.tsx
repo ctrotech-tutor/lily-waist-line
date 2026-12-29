@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: ROUTES.ADMIN_ORDERS, label: "Orders", exact: false },
   { href: ROUTES.ADMIN_PRODUCTS, label: "Products", exact: false },
   { href: ROUTES.ADMIN_CUSTOMERS, label: "Customers", exact: false },
+  { href: ROUTES.ADMIN_REVIEWS, label: "Reviews", exact: false },
   { href: ROUTES.ADMIN_SETTINGS, label: "Settings", exact: false },
   { href: ROUTES.ADMIN_AUDIT_LOGS, label: "Audit logs", exact: false },
 ] as const;

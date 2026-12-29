@@ -81,6 +81,7 @@ model User {
   addresses Address[]
   orders Order[]
   auditLogs AuditLog[]
+  reviews Review[]
 
   @@index([role, createdAt(sort: Desc)])
   @@index([deletedAt])
@@ -106,6 +107,7 @@ model Product {
   images ProductImage[]
   wishlistItems WishlistItem[]
   orderItems OrderItem[]
+  reviews Review[]
 
   @@index([status, createdAt(sort: Desc)])
   @@index([deletedAt])
@@ -272,6 +274,8 @@ model Order {
   fulfillmentStatus FulfillmentStatus @default(PENDING)
   paidAt DateTime?
   fulfilledAt DateTime?
+  paymentReminderEarlyAt DateTime?
+  paymentReminderFinalAt DateTime?
   metadata Json?
   locale String @default("en")
   createdAt DateTime @default(now())
@@ -282,6 +286,7 @@ model Order {
   orderItems OrderItem[]
   paymentProofs PaymentProof[]
   shipments Shipment[]
+  reviews Review[]
   reservations InventoryReservation[]
 
   @@index([userId, createdAt(sort: Desc)])
@@ -379,6 +384,30 @@ model Coupon {
 }
 
 // ── Misc ───────────────────────────────────────────────────
+model Review {
+  id String @id @default(uuid())
+  productId String
+  userId String?
+  orderId String?
+  authorName String
+  rating Int
+  title String?
+  body String
+  sizePurchased String?
+  verifiedPurchase Boolean @default(false)
+  isPublished Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, productId])
+  @@index([productId, isPublished, createdAt(sort: Desc)])
+  @@index([userId])
+}
+
 model NewsletterSubscription {
   id String @id @default(uuid())
   email String @unique

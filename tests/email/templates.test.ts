@@ -10,6 +10,7 @@ import {
   getPasswordResetEmailTemplate,
   getPasswordResetSuccessEmailTemplate,
   getPaymentInstructionsTemplate,
+  getPaymentReminderTemplate,
   getPaymentReceivedTemplate,
   getPaymentRejectedTemplate,
   getShippingUpdateTemplate,
@@ -189,5 +190,27 @@ describe('order email templates', () => {
       }),
       ['USPS', '9400111899560334421234'],
     )
+  })
+})
+
+describe('payment reminder email template', () => {
+  const reminderBase = {
+    ...base,
+    orderNumber: 'LWL-2026-TEST01',
+    orderId: 'order-1',
+    deadlineLabel: 'Jan 2, 2026, 9:00 AM',
+    paymentMethodLabel: 'Cash App',
+  }
+
+  it('early reminder renders deadline and order link', () => {
+    const rendered = getPaymentReminderTemplate({ ...reminderBase, stage: 'EARLY' })
+    assertRendered('payment reminder early', rendered, ['LWL-2026-TEST01', '/orders/order-1'])
+    assert.ok(rendered.subject.includes('Payment reminder'))
+  })
+
+  it('final reminder renders an urgent subject', () => {
+    const rendered = getPaymentReminderTemplate({ ...reminderBase, stage: 'FINAL' })
+    assertRendered('payment reminder final', rendered, ['LWL-2026-TEST01'])
+    assert.ok(rendered.subject.includes('Final reminder'))
   })
 })

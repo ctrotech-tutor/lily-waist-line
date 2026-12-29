@@ -18,3 +18,8 @@ export { getOrderProcessingTemplate, type OrderProcessingData } from "./order-pr
 export { getOrderShippedTemplate, type OrderShippedData } from "./order-shipped";
 export { getOrderDeliveredTemplate, type OrderDeliveredData } from "./order-delivered";
 export { getOrderCancelledTemplate, type OrderCancelledData } from "./order-cancelled";
+export {
+  getPaymentReminderTemplate,
+  type PaymentReminderData,
+  type PaymentReminderStage,
+} from "./payment-reminder";
