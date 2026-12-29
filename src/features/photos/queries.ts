@@ -42,7 +42,7 @@ const PHOTO_SELECT = {
   productId: true,
   createdAt: true,
   product: { select: { name: true, slug: true } },
-} as const;
+};
 
 /** Published customer photos, optionally for one product. Fail-soft []. */
 export async function getPublishedPhotos(
