@@ -17,6 +17,7 @@ import {
   type PaymentMethodConfiguration,
 } from "@/features/payments/policy";
 import { sendOrderPlacedEmails } from "@/features/notifications/triggers";
+import { recordStorefrontEvent } from "@/features/observability/service";
 import { computeBundleDiscounts } from "@/features/bundles/pricing";
 import { computeLoyaltyRedemption } from "@/features/loyalty/policy";
 import { redeemPoints } from "@/features/loyalty/service";
@@ -551,7 +552,11 @@ export async function placeOrderAction(input: PlaceOrderInput) {
 
         await client.cartItem.deleteMany({ where: { userId: user.id } });
 
-        return { orderId: String(order.id), orderNumber: String(order.orderNumber) };
+        return {
+          orderId: String(order.id),
+          orderNumber: String(order.orderNumber),
+          totalCents: toCents(totals.total),
+        };
       });
 
       const meta = await getRequestMeta();
@@ -568,6 +573,21 @@ export async function placeOrderAction(input: PlaceOrderInput) {
         },
         ...meta,
       });
+
+      // Authoritative funnel event (server-side, fail-soft, never throws).
+      await recordStorefrontEvent(
+        {
+          eventType: "order_placed",
+          path: ROUTES.CHECKOUT,
+          metadata: {
+            source: "checkout",
+            orderId: result.orderId,
+            paymentMethod: data.paymentMethod,
+            totalCents: result.totalCents,
+          },
+        },
+        user.id,
+      );
 
       // Order confirmation + payment instructions (never throws).
       const placedOrder = await getOrderDetailForViewer(result.orderId, {

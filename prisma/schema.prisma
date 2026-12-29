@@ -97,6 +97,7 @@ model User {
   loyaltyTransactions LoyaltyTransaction[]
   relatedLoyaltyTransactions LoyaltyTransaction[] @relation("LoyaltyRelated")
   customerPhotos CustomerPhoto[]
+  storefrontEvents StorefrontEvent[]
 }
 
 // ── Catalog ────────────────────────────────────────────────
@@ -127,6 +128,7 @@ model Product {
   @@index([status, basePrice])
   bundleItems BundleProduct[]
   customerPhotos CustomerPhoto[]
+  storefrontEvents StorefrontEvent[]
 }
 
 model ProductVariant {
@@ -554,4 +556,52 @@ model AuditLog {
   @@index([entity, entityId])
   @@index([createdAt(sort: Desc)])
   @@index([actorId, createdAt(sort: Desc)])
+}
+
+// ── Observability (Tier 5) ───────────────────────────────────
+
+model StorefrontEvent {
+  id        String   @id @default(uuid())
+  eventType String
+  path      String?
+  productId String?
+  variantId String?
+  sessionId String?
+  userId    String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([eventType, createdAt(sort: Desc)])
+  @@index([sessionId, createdAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([productId, createdAt(sort: Desc)])
+}
+
+model AutomationRun {
+  id           String    @id @default(uuid())
+  jobName      String
+  status       String
+  counts       Json?
+  errorMessage String?
+  startedAt    DateTime
+  finishedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([jobName, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+}
+
+model EmailDeliveryLog {
+  id           String   @id @default(uuid())
+  triggerName  String
+  provider     String?
+  status       String
+  errorMessage String?
+  createdAt    DateTime @default(now())
+
+  @@index([triggerName, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
 }

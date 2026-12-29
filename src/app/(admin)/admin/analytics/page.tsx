@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  Activity,
   AlertTriangle,
   BellRing,
   Clock3,
   CreditCard,
   DollarSign,
+  Eye,
   ImageIcon,
   Package,
   BookOpen,
@@ -25,9 +27,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   EMPTY_ANALYTICS,
   getAdminAnalytics,
-  type AdminAnalytics,
 } from "@/features/admin/queries-analytics";
 import { requireAdminPage } from "@/features/admin/guards";
+import {
+  EMPTY_OBSERVABILITY,
+  getObservabilityOverview,
+} from "@/features/observability/queries";
 import { formatPrice } from "@/features/catalog/pricing";
 import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
 
@@ -65,7 +70,80 @@ function StatCard({ stat }: { stat: Stat }) {
 /** Funnel and operations snapshot: sales, payments, carts, stock, reviews. */
 export default async function AdminAnalyticsPage() {
   await requireAdminPage();
-  const analytics: AdminAnalytics = await getAdminAnalytics().catch(() => EMPTY_ANALYTICS);
+  const [analytics, observability] = await Promise.all([
+    getAdminAnalytics().catch(() => EMPTY_ANALYTICS),
+    getObservabilityOverview().catch(() => EMPTY_OBSERVABILITY),
+  ]);
+
+  const funnel = observability.eventCounts30d;
+  const pct = (numerator: number, denominator: number) =>
+    denominator > 0 ? `${Math.round((numerator / denominator) * 1000) / 10}%` : "0%";
+  const observabilityStats: Stat[] = [
+    {
+      label: "Storefront sessions (30d)",
+      value: observability.sessions30d.toLocaleString(),
+      hint: `${observability.totalEvents30d.toLocaleString()} first-party events`,
+      icon: Activity,
+    },
+    {
+      label: "Product views (30d)",
+      value: funnel.product_view.toLocaleString(),
+      hint: `${pct(funnel.add_to_cart, funnel.product_view)} reached add to cart`,
+      icon: Eye,
+    },
+    {
+      label: "Fit Finder completions",
+      value: funnel.fit_finder_completed.toLocaleString(),
+      hint: `${pct(funnel.fit_result_view, funnel.fit_finder_completed)} viewed a result`,
+      icon: Sparkles,
+    },
+    {
+      label: "Add to cart events",
+      value: funnel.add_to_cart.toLocaleString(),
+      hint: `${funnel.bundle_set_added.toLocaleString()} bundle adds`,
+      icon: ShoppingCart,
+    },
+    {
+      label: "Checkout starts",
+      value: funnel.checkout_started.toLocaleString(),
+      hint: `${pct(funnel.checkout_view, funnel.checkout_started)} reached checkout`,
+      icon: CreditCard,
+    },
+    {
+      label: "Orders placed events",
+      value: funnel.order_placed.toLocaleString(),
+      hint: `${pct(funnel.payment_proof_uploaded, funnel.order_placed)} uploaded proof`,
+      icon: ShoppingBag,
+    },
+    {
+      label: "Failed automations (7d)",
+      value: String(observability.failedRuns7d),
+      hint: "Daily sweeps and email jobs",
+      icon: AlertTriangle,
+    },
+    {
+      label: "Failed emails (30d)",
+      value: String(observability.emailFailed30d),
+      hint: `${observability.emailSent30d.toLocaleString()} sent, ${observability.emailSkipped30d.toLocaleString()} skipped`,
+      icon: AlertTriangle,
+    },
+  ];
+
+  const formatDateTime = (value: string) =>
+    value
+      ? new Date(value).toLocaleString("en-US", {
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+        })
+      : "Unknown";
+  const formatCounts = (counts: Record<string, string | number | boolean | null>) => {
+    const entries = Object.entries(counts);
+    return entries.length > 0
+      ? entries.map(([key, value]) => `${key.replaceAll("_", " ")}: ${String(value ?? 0)}`).join(" · ")
+      : "No counts recorded";
+  };
 
   const stats: Stat[] = [
     {
@@ -281,6 +359,135 @@ export default async function AdminAnalyticsPage() {
           <Link href={ROUTES.ADMIN_POSTS} className="font-medium text-rose-700 underline-offset-4 hover:underline">
             Manage journal posts
           </Link>
+        </div>
+      </div>
+
+      <div>
+        <div className="mb-3">
+          <h2 className="font-serif text-xl text-neutral-950">Funnel and automation health</h2>
+          <p className="text-sm text-neutral-500">
+            First-party storefront events from the last 30 days, plus the latest daily sweep and
+            email outcomes. We store counts and event types only, with no IP addresses or email
+            recipients in these logs.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {observabilityStats.map((stat) => (
+            <StatCard key={stat.label} stat={stat} />
+          ))}
+        </div>
+
+        <div className="mt-4 grid gap-4 xl:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Activity className="size-5 text-rose-700" aria-hidden />
+                Latest automation runs
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {observability.latestRuns.length === 0 ? (
+                <p className="text-sm text-neutral-500">
+                  No automation runs recorded yet. The next daily cron run will appear here.
+                </p>
+              ) : (
+                <ul className="divide-y divide-neutral-100">
+                  {observability.latestRuns.slice(0, 10).map((run) => (
+                    <li key={run.id} className="py-3 text-sm">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-medium text-neutral-950">{run.jobName}</span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                            run.status === "SUCCESS"
+                              ? "bg-emerald-100 text-emerald-900"
+                              : run.status === "FAILED"
+                                ? "bg-red-100 text-red-800"
+                                : "bg-amber-100 text-amber-900"
+                          }`}
+                        >
+                          {run.status}
+                        </span>
+                        <span className="ml-auto text-xs text-neutral-400">
+                          {formatDateTime(run.startedAt)}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-neutral-500">{formatCounts(run.counts)}</p>
+                      {run.errorMessage && (
+                        <p className="mt-1 line-clamp-2 text-xs text-red-700">{run.errorMessage}</p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <AlertTriangle className="size-5 text-rose-700" aria-hidden />
+                Email health
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-3 gap-3 text-center">
+                <div className="rounded-xl bg-emerald-50 px-3 py-3">
+                  <p className="text-xl font-semibold text-emerald-900">
+                    {observability.emailSent30d.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-emerald-800">Sent</p>
+                </div>
+                <div className="rounded-xl bg-red-50 px-3 py-3">
+                  <p className="text-xl font-semibold text-red-700">
+                    {observability.emailFailed30d.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-red-700">Failed</p>
+                </div>
+                <div className="rounded-xl bg-neutral-100 px-3 py-3">
+                  <p className="text-xl font-semibold text-neutral-800">
+                    {observability.emailSkipped30d.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-neutral-600">Skipped</p>
+                </div>
+              </div>
+              {observability.latestEmailFailures.length > 0 ? (
+                <ul className="mt-4 divide-y divide-neutral-100">
+                  {observability.latestEmailFailures.slice(0, 5).map((failure, index) => (
+                    <li key={`${failure.createdAt}-${index}`} className="py-2.5 text-sm">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-medium text-neutral-950">{failure.triggerName}</span>
+                        <span className="ml-auto text-xs text-neutral-400">
+                          {formatDateTime(failure.createdAt)}
+                        </span>
+                      </div>
+                      {failure.errorMessage && (
+                        <p className="mt-0.5 line-clamp-2 text-xs text-red-700">
+                          {failure.errorMessage}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 text-sm text-neutral-500">
+                  No failed email deliveries recorded. Successful sends and provider skips are
+                  counted above.
+                </p>
+              )}
+              {observability.topProductViews.length > 0 && (
+                <div className="mt-4 border-t border-neutral-100 pt-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                    Most viewed products
+                  </p>
+                  <p className="mt-1 text-sm text-neutral-600">
+                    {observability.topProductViews
+                      .map((product) => `${product.productName} (${product.count})`)
+                      .join(" · ")}
+                  </p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </div>
 

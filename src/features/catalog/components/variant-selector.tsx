@@ -10,6 +10,7 @@ import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
 import { addToCartAction } from "@/features/cart/actions";
+import { trackStorefrontEvent } from "@/features/observability/client";
 import { StockNotifyForm } from "@/features/stock-notifications/components/stock-notify-form";
 
 import { formatPrice, getDiscountPercent } from "../pricing";
@@ -167,6 +168,16 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
         }
         return;
       }
+      trackStorefrontEvent({
+        eventType: "add_to_cart",
+        productId: product.id,
+        variantId: selectedVariant.id,
+        metadata: {
+          source: "product_page",
+          quantity: result.data.quantity,
+          capped: result.data.capped,
+        },
+      });
       toast.success(
         result.data.capped
           ? `Added to cart. Quantity adjusted to available stock (${result.data.quantity}).`

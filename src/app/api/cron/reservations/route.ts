@@ -8,6 +8,7 @@ import {
   sweepExpiredReservations,
 } from "@/features/inventory/service";
 import { runLifecycleSweeps } from "@/features/lifecycle/service";
+import { runRecordedAutomation } from "@/features/observability/service";
 import { serverEnv } from "@/lib/env/server";
 
 /**
@@ -42,24 +43,52 @@ export async function GET(request: NextRequest) {
 
   try {
     // Best effort: a reminder failure must never block the expiry sweeps.
-    const remindersSent = await sendPaymentReminders().catch((error) => {
+    // Every sweep records an AutomationRun for the admin health view.
+    const remindersSent = await runRecordedAutomation(
+      "Payment reminders",
+      () => sendPaymentReminders(),
+      (sent) => ({ sent }),
+    ).catch((error) => {
       console.error("[cron:reservations] payment reminders failed:", error);
       return 0;
     });
-    const backInStockSent = await sendBackInStockAlerts().catch((error) => {
+    const backInStockSent = await runRecordedAutomation(
+      "Back-in-stock alerts",
+      () => sendBackInStockAlerts(),
+      (sent) => ({ sent }),
+    ).catch((error) => {
       console.error("[cron:reservations] back-in-stock alerts failed:", error);
       return 0;
     });
-    const cartRemindersSent = await sendCartReminders().catch((error) => {
+    const cartRemindersSent = await runRecordedAutomation(
+      "Cart reminders",
+      () => sendCartReminders(),
+      (sent) => ({ sent }),
+    ).catch((error) => {
       console.error("[cron:reservations] cart reminders failed:", error);
       return 0;
     });
-    const lifecycle = await runLifecycleSweeps().catch((error) => {
+    const lifecycle = await runRecordedAutomation(
+      "Lifecycle sweeps",
+      () => runLifecycleSweeps(),
+      (result) => ({
+        postDeliveryPromptsSent: result.postDeliveryPromptsSent,
+        loyaltyRemindersSent: result.loyaltyRemindersSent,
+      }),
+    ).catch((error) => {
       console.error("[cron:reservations] lifecycle sweeps failed:", error);
       return { postDeliveryPromptsSent: 0, loyaltyRemindersSent: 0 };
     });
-    const expiredHolds = await sweepExpiredReservations();
-    const expiredOrders = await expireUnpaidOrders();
+    const expiredHolds = await runRecordedAutomation(
+      "Expired reservations",
+      () => sweepExpiredReservations(),
+      (count) => ({ expiredHolds: count }),
+    );
+    const expiredOrders = await runRecordedAutomation(
+      "Unpaid order expiry",
+      () => expireUnpaidOrders(),
+      (count) => ({ expiredOrders: count }),
+    );
     return NextResponse.json({
       ok: true,
       expiredHolds,

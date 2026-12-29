@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import { trackStorefrontEvent } from "@/features/observability/client";
+
 import { uploadPaymentProofAction } from "../actions-proof";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -70,6 +72,10 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
         setError(result.error ?? "Upload failed. Please try again.");
         return;
       }
+      trackStorefrontEvent({
+        eventType: "payment_proof_uploaded",
+        metadata: { source: "payment_proof", orderId },
+      });
       toast.success("Payment proof uploaded. We'll verify it shortly.");
       setFileName(null);
       setTransactionRef("");

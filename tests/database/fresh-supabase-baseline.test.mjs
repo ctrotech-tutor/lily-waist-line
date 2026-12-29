@@ -21,6 +21,7 @@ describe('fresh Supabase project baseline safeguards (new schema)', () => {
       '0004_stock_notifications_and_cart_reminders.sql',
       '0005_bundles_journal_photos_loyalty.sql',
       '0006_lifecycle_activation.sql',
+      '0007_observability_health.sql',
     ])
     // 8 legacy Supabase migrations + 3 legacy baseline generations.
     assert.equal(
@@ -117,6 +118,18 @@ describe('fresh Supabase project baseline safeguards (new schema)', () => {
     assert.match(tier4, /complete-the-set/)
     assert.match(tier4, /ON CONFLICT \("bundleId", "productId"\) DO NOTHING/)
     assert.doesNotMatch(tier4, /\bDROP\s+(?:TABLE|SCHEMA)\b|\bTRUNCATE\b/i)
+  })
+
+  it('adds observability events, automation runs, and email delivery logs without customer identifiers', () => {
+    const tier5 = fs.readFileSync(path.join(migrationDir, migrationFiles[6]), 'utf8')
+    assert.match(tier5, /CREATE TABLE IF NOT EXISTS "StorefrontEvent"/)
+    assert.match(tier5, /CREATE TABLE IF NOT EXISTS "AutomationRun"/)
+    assert.match(tier5, /CREATE TABLE IF NOT EXISTS "EmailDeliveryLog"/)
+    assert.match(tier5, /ALTER TABLE "StorefrontEvent" ENABLE ROW LEVEL SECURITY/)
+    assert.match(tier5, /ALTER TABLE "AutomationRun" ENABLE ROW LEVEL SECURITY/)
+    assert.match(tier5, /ALTER TABLE "EmailDeliveryLog" ENABLE ROW LEVEL SECURITY/)
+    assert.doesNotMatch(tier5, /"ip"|"userAgent"|"recipient"|"email"\s+text/i)
+    assert.doesNotMatch(tier5, /\bDROP\s+(?:TABLE|SCHEMA)\b|\bTRUNCATE\b/i)
   })
 
   it('seeds both payment methods idempotently and keeps Prisma mutation commands fail-closed', () => {

@@ -6,6 +6,7 @@ import { Loader2, Star } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { trackStorefrontEvent } from "@/features/observability/client";
 import { cn } from "@/lib/utils";
 
 import { submitReviewAction } from "../actions";
@@ -53,6 +54,11 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
         toast.error(result.error);
         return;
       }
+      trackStorefrontEvent({
+        eventType: "review_submitted",
+        productId,
+        metadata: { source: "product_page", rating, edited: result.data.edited },
+      });
       toast.success(
         result.data.edited
           ? "Your review has been updated. Thank you!"

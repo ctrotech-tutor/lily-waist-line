@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Ruler, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { trackStorefrontEvent } from "@/features/observability/client";
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
@@ -113,6 +114,17 @@ export function FitQuiz() {
   const [waist, setWaist] = React.useState("");
   const [usualSize, setUsualSize] = React.useState<string | null>(null);
   const [waistError, setWaistError] = React.useState<string | null>(null);
+  const startedRef = React.useRef(false);
+
+  const markStarted = (stepName: string) => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackStorefrontEvent({
+      eventType: "fit_finder_started",
+      path: ROUTES.FIT_FINDER,
+      metadata: { step: stepName, source: "fit_finder" },
+    });
+  };
 
   const canContinue =
     step === 0 ? goal !== null : step === 1 ? experience !== null : step === 2 ? feel !== null : true;
@@ -132,6 +144,18 @@ export function FitQuiz() {
     } else if (usualSize) {
       params.set("size", usualSize);
     }
+    trackStorefrontEvent({
+      eventType: "fit_finder_completed",
+      path: ROUTES.FIT_FINDER,
+      metadata: {
+        source: "fit_finder",
+        ...(goal ? { goal } : {}),
+        ...(experience ? { experience } : {}),
+        ...(feel ? { feel } : {}),
+        hasWaist: Boolean(waist.trim()),
+        hasSize: Boolean(usualSize),
+      },
+    });
     router.push(`${ROUTES.FIT_FINDER}?${params.toString()}`);
   };
 
@@ -178,7 +202,7 @@ export function FitQuiz() {
               key={option.value}
               option={option}
               selected={goal === option.value}
-              onSelect={(value) => setGoal(value as Goal)}
+              onSelect={(value) => { markStarted("goal"); setGoal(value as Goal); }}
             />
           ))}
 
@@ -188,7 +212,7 @@ export function FitQuiz() {
               key={option.value}
               option={option}
               selected={experience === option.value}
-              onSelect={(value) => setExperience(value as Experience)}
+              onSelect={(value) => { markStarted("experience"); setExperience(value as Experience); }}
             />
           ))}
 
@@ -198,7 +222,7 @@ export function FitQuiz() {
               key={option.value}
               option={option}
               selected={feel === option.value}
-              onSelect={setFeel}
+              onSelect={(value) => { markStarted("feel"); setFeel(value); }}
             />
           ))}
 

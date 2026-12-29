@@ -1,5 +1,6 @@
 import "server-only";
 
+import { recordEmailDelivery } from "@/features/observability/service";
 import { formatPrice } from "@/features/catalog/pricing";
 import type { OrderDetail } from "@/features/orders/types";
 import { sendEmail, type SendEmailResult } from "@/lib/email/service";
@@ -57,11 +58,22 @@ async function deliver(
       html: template.html,
       text: template.text,
     });
+    await recordEmailDelivery({
+      triggerName: label,
+      provider: result.success ? result.provider : null,
+      status: result.success ? "SENT" : result.skipped ? "SKIPPED" : "FAILED",
+      errorMessage: result.success ? null : result.error,
+    });
     if (!result.success && !result.skipped) {
       console.error(`[email] ${label} delivery failed:`, result.error);
     }
     return result;
   } catch (error) {
+    await recordEmailDelivery({
+      triggerName: label,
+      status: "FAILED",
+      errorMessage: error instanceof Error ? error.message : "Email delivery failed",
+    });
     console.error(`[email] ${label} failed:`, error);
     return {
       success: false,
