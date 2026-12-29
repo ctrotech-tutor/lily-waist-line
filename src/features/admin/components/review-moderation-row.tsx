@@ -47,20 +47,20 @@ export function ReviewModerationRow({ review }: ReviewModerationRowProps) {
   };
 
   return (
-    <li className="px-5 py-4">
+    <li className="px-5 py-4 transition-colors hover:bg-rose-50/50">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <StarRating value={review.rating} sizeClass="size-3.5" />
         <span
           className={
             published
-              ? "rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-900"
-              : "rounded-full bg-neutral-200 px-2.5 py-0.5 text-xs font-semibold text-neutral-600"
+              ? "rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-950 ring-1 ring-emerald-300/70"
+              : "rounded-full bg-cream px-3 py-0.5 text-xs font-bold text-neutral-700 ring-1 ring-neutral-300/80"
           }
         >
           {published ? "Visible" : "Hidden"}
         </span>
         {review.verifiedPurchase && (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800">
             <BadgeCheck className="size-3.5" aria-hidden /> Verified buyer
           </span>
         )}
@@ -83,7 +83,7 @@ export function ReviewModerationRow({ review }: ReviewModerationRowProps) {
         </Button>
       </div>
 
-      {review.title && <p className="mt-2 font-semibold text-neutral-950">{review.title}</p>}
+      {review.title && <p className="mt-2 font-semibold tracking-tight text-neutral-950">{review.title}</p>}
       <p className="mt-1 leading-relaxed text-neutral-700">{review.body}</p>
       <p className="mt-2 text-xs text-neutral-500">
         {review.authorName}

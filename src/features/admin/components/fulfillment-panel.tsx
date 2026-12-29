@@ -103,10 +103,10 @@ export function FulfillmentPanel({
           {shipments.map((shipment) => (
             <li
               key={shipment.id}
-              className="flex flex-wrap items-center gap-2 rounded-xl bg-neutral-50 px-4 py-3"
+              className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-rose-100 bg-blush/40 px-4 py-3.5"
             >
-              <Truck className="size-4 text-neutral-400" aria-hidden />
-              <span className="font-medium text-neutral-900">{shipment.carrier}</span>
+              <Truck className="size-4 shrink-0 text-rose-700" aria-hidden />
+              <span className="font-semibold tracking-tight text-neutral-950">{shipment.carrier}</span>
               {shipment.trackingNumber && (
                 <span className="text-neutral-600">{shipment.trackingNumber}</span>
               )}
@@ -115,12 +115,12 @@ export function FulfillmentPanel({
                   href={shipment.trackingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-rose-700 underline-offset-4 hover:underline"
+                  className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-bold text-rose-800 shadow-sm ring-1 ring-rose-200 transition-all hover:bg-rose-50"
                 >
                   Track
                 </a>
               )}
-              <span className="text-xs text-neutral-400">
+              <span className="ml-auto rounded-full bg-white/70 px-2.5 py-0.5 text-xs font-semibold capitalize text-neutral-500 ring-1 ring-rose-100">
                 {shipment.status.toLowerCase()}
                 {shipment.shippedAt
                   ? ` · ${new Date(shipment.shippedAt).toLocaleDateString("en-US")}`
@@ -132,7 +132,7 @@ export function FulfillmentPanel({
       )}
 
       <div className="space-y-2">
-        <h3 className="text-sm font-medium text-neutral-900">Fulfillment status</h3>
+        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-neutral-500">Fulfillment status</h3>
         {nextStatuses.length === 0 ? (
           <p className="text-sm text-neutral-500">
             Terminal state. No further transitions.
@@ -150,7 +150,7 @@ export function FulfillmentPanel({
                   void handleStatus(status as Exclude<FulfillmentStatus, "PENDING">)
                 }
                 className={
-                  status === "CANCELLED" ? "border-rose-300 text-rose-700 hover:bg-rose-50" : undefined
+                  status === "CANCELLED" ? "border-rose-300 text-rose-800 hover:bg-rose-50" : undefined
                 }
               >
                 {statusPending && <Loader2 className="animate-spin" aria-hidden />}
@@ -160,14 +160,14 @@ export function FulfillmentPanel({
           </div>
         )}
         {paymentStatus !== "PAID" && fulfillmentStatus !== "CANCELLED" && (
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs leading-relaxed text-neutral-500">
             Fulfillment moves (except cancel) unlock once payment is verified.
           </p>
         )}
       </div>
 
-      <form onSubmit={handleTracking} className="space-y-3 border-t border-neutral-100 pt-4">
-        <h3 className="text-sm font-medium text-neutral-900">
+      <form onSubmit={handleTracking} className="space-y-4 border-t border-rose-100/80 pt-5">
+        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-neutral-500">
           Tracking {latestShipment && <span className="font-normal text-neutral-400">(update existing shipment)</span>}
         </h3>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -208,7 +208,7 @@ export function FulfillmentPanel({
           />
         </div>
         {trackingLocked ? (
-          <p className="text-xs text-neutral-400">
+          <p className="rounded-2xl bg-cream px-4 py-3 text-xs leading-relaxed text-neutral-600 ring-1 ring-neutral-200">
             Tracking unlocks after payment verification and processing begins.
           </p>
         ) : (

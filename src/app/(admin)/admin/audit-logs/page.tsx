@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, ScrollText, Search } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { AdminEmptyState, AdminPageHeader } from "@/features/admin/components/admin-kit";
 import { Input } from "@/components/ui/input";
 import { requireAdminPage } from "@/features/admin/guards";
 import {
@@ -40,8 +41,8 @@ function JsonDetails({ label, value }: { label: string; value: unknown }) {
   if (value === null || value === undefined) return null;
   return (
     <details className="mt-1">
-      <summary className="cursor-pointer text-xs font-medium text-rose-700">{label}</summary>
-      <pre className="mt-1 max-h-48 overflow-auto rounded-lg bg-neutral-950 px-3 py-2 text-[11px] leading-relaxed text-neutral-100">
+      <summary className="cursor-pointer text-xs font-bold text-rose-800 underline-offset-4 hover:underline">{label}</summary>
+      <pre className="mt-1.5 max-h-48 overflow-auto rounded-xl bg-rose-950 px-3.5 py-2.5 text-[11px] leading-relaxed text-rose-50">
         {JSON.stringify(value, null, 2)}
       </pre>
     </details>
@@ -77,18 +78,17 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
   };
 
   const selectClassName =
-    "h-10 rounded-xl border border-neutral-300 bg-white px-3 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25";
+    "h-11 rounded-2xl border border-neutral-300 bg-white px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20";
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl text-neutral-950">Audit logs</h1>
-        <p className="mt-1 text-sm text-neutral-500">
-          {result.total} recorded {result.total === 1 ? "action" : "actions"}, newest first.
-        </p>
-      </div>
+      <AdminPageHeader
+        eyebrow="Records"
+        title="Audit logs"
+        description={`${result.total} recorded ${result.total === 1 ? "action" : "actions"}, newest first.`}
+      />
 
-      <form method="get" action={ROUTES.ADMIN_AUDIT_LOGS} className="flex flex-wrap gap-3">
+      <form method="get" action={ROUTES.ADMIN_AUDIT_LOGS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-100/80 bg-white p-3 shadow-card">
         <div className="relative min-w-56 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" aria-hidden />
           <Input name="q" defaultValue={filter.q} placeholder="Search entity ID or actor email…" className="pl-9" />
@@ -114,19 +114,20 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
       </form>
 
       {result.logs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
-          <p className="font-medium text-neutral-900">No audit entries</p>
-          <p className="mt-1 text-sm text-neutral-500">Actions across the store will appear here.</p>
-        </div>
+        <AdminEmptyState
+          icon={ScrollText}
+          title="No audit entries"
+          description="Actions across the store will appear here."
+        />
       ) : (
-        <Card>
+        <Card className="overflow-hidden border-rose-100/80 shadow-card">
           <CardContent className="p-0">
-            <ul className="divide-y divide-neutral-100">
+            <ul className="divide-y divide-rose-100/70">
               {result.logs.map((log) => (
-                <li key={log.id} className="px-5 py-3.5">
+                <li key={log.id} className="px-5 py-3.5 transition-colors hover:bg-rose-50/50">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="font-mono text-sm font-semibold text-neutral-950">{log.action}</span>
-                    <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600">
+                    <span className="rounded-lg bg-rose-950 px-2.5 py-1 font-mono text-xs font-bold text-white shadow-sm">{log.action}</span>
+                    <span className="rounded-full border border-neutral-200 bg-cream px-2.5 py-0.5 text-xs font-semibold text-neutral-700">
                       {log.entity}
                     </span>
                     <span className="text-xs text-neutral-500">
@@ -152,7 +153,7 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
 
       {result.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between">
-          <span className="text-sm text-neutral-500">
+          <span className="rounded-full border border-rose-100 bg-white px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
             Page {result.page} of {result.totalPages}
           </span>
           <div className="flex gap-2">

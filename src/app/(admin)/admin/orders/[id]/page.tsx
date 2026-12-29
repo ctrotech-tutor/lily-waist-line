@@ -49,12 +49,12 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
       <div>
         <Link
           href={ROUTES.ADMIN_ORDERS}
-          className="inline-flex items-center gap-1 text-sm font-medium text-rose-700 hover:underline"
+          className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-800 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-50"
         >
           <ChevronLeft className="size-4" aria-hidden /> All orders
         </Link>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h1 className="font-serif text-3xl text-neutral-950">{order.orderNumber}</h1>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <h1 className="font-serif text-4xl tracking-tight text-neutral-950">{order.orderNumber}</h1>
           <PaymentStatusBadge status={order.paymentStatus} />
           <FulfillmentStatusBadge status={order.fulfillmentStatus} />
         </div>
@@ -65,10 +65,13 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
 
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">
-          <Card>
+          <Card className="border-rose-100/80 shadow-soft">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CreditCard className="size-5 text-neutral-400" aria-hidden /> Payment proofs
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <CreditCard className="size-4.5" aria-hidden />
+                </span>
+                Payment proofs
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -85,10 +88,13 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-rose-100/80 shadow-card">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Package className="size-5 text-neutral-400" aria-hidden /> Items
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <Package className="size-4.5" aria-hidden />
+                </span>
+                Items
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -97,17 +103,20 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
           </Card>
 
           {auditLogs.length > 0 && (
-            <Card>
+            <Card className="border-rose-100/80 shadow-card">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <History className="size-5 text-neutral-400" aria-hidden /> Audit trail
+                <CardTitle className="flex items-center gap-3 tracking-tight">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                    <History className="size-4.5" aria-hidden />
+                  </span>
+                  Audit trail
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">
                   {auditLogs.map((log) => (
                     <li key={log.id} className="flex flex-wrap justify-between gap-2">
-                      <span className="font-medium text-neutral-900">{log.action}</span>
+                      <span className="rounded-lg bg-rose-950 px-2.5 py-1 font-mono text-xs font-bold text-white shadow-sm">{log.action}</span>
                       <span className="text-xs text-neutral-400">
                         {log.actorEmail ? `${log.actorEmail} · ` : ""}
                         {new Date(log.createdAt).toLocaleString("en-US")}
@@ -121,10 +130,13 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
         </div>
 
         <div className="space-y-6">
-          <Card>
+          <Card className="border-rose-100/80 shadow-soft">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Truck className="size-5 text-neutral-400" aria-hidden /> Fulfillment &amp; tracking
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <Truck className="size-4.5" aria-hidden />
+                </span>
+                Fulfillment &amp; tracking
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -138,38 +150,44 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-rose-100/80 shadow-card">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <User className="size-5 text-neutral-400" aria-hidden /> Customer
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <User className="size-4.5" aria-hidden />
+                </span>
+                Customer
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm leading-relaxed text-neutral-700">
-              <p className="font-medium text-neutral-950">{customer.fullName}</p>
+              <p className="font-serif text-xl font-semibold tracking-tight text-neutral-950">{customer.fullName}</p>
               <p>{customer.email}</p>
               {customer.phone && <p>Phone: {customer.phone}</p>}
               <Link
                 href={`/orders/${order.id}`}
-                className="mt-2 inline-block font-medium text-rose-700 underline-offset-4 hover:underline"
+                className="mt-3 inline-flex rounded-full bg-rose-50 px-3.5 py-1.5 text-sm font-semibold text-rose-800 ring-1 ring-rose-200 transition-all hover:bg-rose-100"
               >
                 View as customer
               </Link>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-rose-100/80 shadow-card">
             <CardHeader>
-              <CardTitle>Summary</CardTitle>
+              <CardTitle className="tracking-tight">Summary</CardTitle>
             </CardHeader>
             <CardContent>
               <OrderTotals order={order} />
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-rose-100/80 shadow-card">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <MapPin className="size-5 text-neutral-400" aria-hidden /> Shipping address
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <MapPin className="size-4.5" aria-hidden />
+                </span>
+                Shipping address
               </CardTitle>
             </CardHeader>
             <CardContent>

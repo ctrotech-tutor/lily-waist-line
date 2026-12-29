@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AdminPageHeader } from "@/features/admin/components/admin-kit";
 import {
   EMPTY_ANALYTICS,
   getAdminAnalytics,
@@ -48,19 +49,19 @@ interface Stat {
 
 function StatCard({ stat }: { stat: Stat }) {
   return (
-    <Card>
-      <CardContent className="flex items-start gap-3 px-5 py-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-700">
+    <Card className="border-rose-100/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+      <CardContent className="flex items-start gap-3.5 px-5 py-4">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800 ring-1 ring-rose-200/70">
           <stat.icon className="size-5" aria-hidden />
         </span>
         <span className="min-w-0">
-          <span className="block text-xs font-medium uppercase tracking-wide text-neutral-500">
+          <span className="block text-[0.68rem] font-bold uppercase tracking-[0.14em] text-neutral-500">
             {stat.label}
           </span>
-          <span className="mt-0.5 block truncate text-xl font-semibold text-neutral-950">
+          <span className="mt-0.5 block truncate font-serif text-2xl font-semibold tracking-tight text-neutral-950">
             {stat.value}
           </span>
-          {stat.hint && <span className="mt-0.5 block text-xs text-neutral-500">{stat.hint}</span>}
+          {stat.hint && <span className="mt-0.5 block text-xs leading-relaxed text-neutral-500">{stat.hint}</span>}
         </span>
       </CardContent>
     </Card>
@@ -300,28 +301,26 @@ export default async function AdminAnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl text-neutral-950">Analytics</h1>
-        <p className="mt-1 text-sm text-neutral-500">
-          How the funnel is performing: orders placed, payments completed, carts left behind, and
-          stock that needs attention.
-        </p>
-      </div>
+      <AdminPageHeader
+        eyebrow="Performance"
+        title="Analytics"
+        description="How the funnel is performing: orders placed, payments completed, carts left behind, and stock that needs attention."
+      />
 
       {attention.length > 0 && (
-        <Card className="border-amber-200 bg-amber-50">
+        <Card className="brand-sheen border-amber-200/80 bg-amber-50/80 shadow-sm">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-amber-900">
+            <CardTitle className="flex items-center gap-2.5 tracking-tight text-amber-950">
               <AlertTriangle className="size-5" aria-hidden /> Needs attention
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {attention.map((item) => (
               <div key={item.text} className="flex flex-wrap items-center justify-between gap-3">
-                <p className="max-w-2xl text-sm leading-relaxed text-amber-900">{item.text}</p>
+                <p className="max-w-2xl text-sm leading-relaxed text-amber-950">{item.text}</p>
                 <Link
                   href={item.href}
-                  className="shrink-0 text-sm font-semibold text-amber-900 underline underline-offset-4 hover:text-amber-950"
+                  className="shrink-0 rounded-full bg-white/70 px-3.5 py-1.5 text-sm font-bold text-amber-950 shadow-sm ring-1 ring-amber-300/70 transition-all hover:-translate-y-px hover:bg-white"
                 >
                   {item.linkLabel}
                 </Link>
@@ -339,7 +338,7 @@ export default async function AdminAnalyticsPage() {
 
       <div>
         <div className="mb-3">
-          <h2 className="font-serif text-xl text-neutral-950">Tier 3 impact</h2>
+          <h2 className="font-serif text-2xl tracking-tight text-neutral-950">Tier 3 impact</h2>
           <p className="text-sm text-neutral-500">
             Bundles, loyalty, referrals, customer photos, and journal output since launch.
           </p>
@@ -350,13 +349,13 @@ export default async function AdminAnalyticsPage() {
           ))}
         </div>
         <div className="mt-3 flex flex-wrap gap-4 text-sm">
-          <Link href={ROUTES.ADMIN_BUNDLES} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+          <Link href={ROUTES.ADMIN_BUNDLES} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
             Manage bundles
           </Link>
-          <Link href={ROUTES.ADMIN_PHOTOS} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+          <Link href={ROUTES.ADMIN_PHOTOS} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
             Moderate photos
           </Link>
-          <Link href={ROUTES.ADMIN_POSTS} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+          <Link href={ROUTES.ADMIN_POSTS} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
             Manage journal posts
           </Link>
         </div>
@@ -364,7 +363,7 @@ export default async function AdminAnalyticsPage() {
 
       <div>
         <div className="mb-3">
-          <h2 className="font-serif text-xl text-neutral-950">Funnel and automation health</h2>
+          <h2 className="font-serif text-2xl tracking-tight text-neutral-950">Funnel and automation health</h2>
           <p className="text-sm text-neutral-500">
             First-party storefront events from the last 30 days, plus the latest daily sweep and
             email outcomes. We store counts and event types only, with no IP addresses or email
@@ -391,18 +390,18 @@ export default async function AdminAnalyticsPage() {
                   No automation runs recorded yet. The next daily cron run will appear here.
                 </p>
               ) : (
-                <ul className="divide-y divide-neutral-100">
+                <ul className="divide-y divide-rose-100/70">
                   {observability.latestRuns.slice(0, 10).map((run) => (
                     <li key={run.id} className="py-3 text-sm">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-medium text-neutral-950">{run.jobName}</span>
                         <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider shadow-sm ring-1 ring-inset ${
                             run.status === "SUCCESS"
-                              ? "bg-emerald-100 text-emerald-900"
+                              ? "bg-emerald-100 text-emerald-950 ring-emerald-300/70"
                               : run.status === "FAILED"
-                                ? "bg-red-100 text-red-800"
-                                : "bg-amber-100 text-amber-900"
+                                ? "bg-red-100 text-red-900 ring-red-300/70"
+                                : "bg-amber-100 text-amber-950 ring-amber-300/70"
                           }`}
                         >
                           {run.status}
@@ -431,27 +430,27 @@ export default async function AdminAnalyticsPage() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-xl bg-emerald-50 px-3 py-3">
-                  <p className="text-xl font-semibold text-emerald-900">
+                <div className="rounded-2xl bg-emerald-50 px-3 py-3.5 ring-1 ring-emerald-200">
+                  <p className="font-serif text-2xl font-semibold tracking-tight text-emerald-950">
                     {observability.emailSent30d.toLocaleString()}
                   </p>
                   <p className="text-xs text-emerald-800">Sent</p>
                 </div>
-                <div className="rounded-xl bg-red-50 px-3 py-3">
-                  <p className="text-xl font-semibold text-red-700">
+                <div className="rounded-2xl bg-red-50 px-3 py-3.5 ring-1 ring-red-200">
+                  <p className="font-serif text-2xl font-semibold tracking-tight text-red-800">
                     {observability.emailFailed30d.toLocaleString()}
                   </p>
                   <p className="text-xs text-red-700">Failed</p>
                 </div>
-                <div className="rounded-xl bg-neutral-100 px-3 py-3">
-                  <p className="text-xl font-semibold text-neutral-800">
+                <div className="rounded-2xl bg-cream px-3 py-3.5 ring-1 ring-neutral-200">
+                  <p className="font-serif text-2xl font-semibold tracking-tight text-neutral-900">
                     {observability.emailSkipped30d.toLocaleString()}
                   </p>
                   <p className="text-xs text-neutral-600">Skipped</p>
                 </div>
               </div>
               {observability.latestEmailFailures.length > 0 ? (
-                <ul className="mt-4 divide-y divide-neutral-100">
+                <ul className="mt-4 divide-y divide-rose-100/70">
                   {observability.latestEmailFailures.slice(0, 5).map((failure, index) => (
                     <li key={`${failure.createdAt}-${index}`} className="py-2.5 text-sm">
                       <div className="flex flex-wrap items-center gap-2">
@@ -475,7 +474,7 @@ export default async function AdminAnalyticsPage() {
                 </p>
               )}
               {observability.topProductViews.length > 0 && (
-                <div className="mt-4 border-t border-neutral-100 pt-3">
+                <div className="mt-4 border-t border-rose-100/80 pt-3.5">
                   <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
                     Most viewed products
                   </p>
@@ -491,19 +490,19 @@ export default async function AdminAnalyticsPage() {
         </div>
       </div>
 
-      <Card>
+      <Card className="overflow-hidden border-rose-100/80 shadow-card">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2.5 tracking-tight">
             <CreditCard className="size-5 text-rose-700" aria-hidden />
             Best sellers (paid orders)
           </CardTitle>
         </CardHeader>
         <CardContent>
           {analytics.topProducts.length > 0 ? (
-            <ol className="divide-y divide-neutral-100">
+            <ol className="divide-y divide-rose-100/70">
               {analytics.topProducts.map((product, index) => (
                 <li key={product.id} className="flex items-center gap-3 py-3 text-sm">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-xs font-semibold text-neutral-700">
+                  <span className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${index === 0 ? "bg-rose-800 text-white shadow-soft" : "bg-rose-100 text-rose-900"}`}>
                     {index + 1}
                   </span>
                   {product.slug ? (

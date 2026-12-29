@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, ChevronLeft, Mail, MapPin, Phone, ShoppingBag, Sparkles } from "lucide-react";
+import { BadgeCheck, Banknote, ChevronLeft, Clock3, Mail, MapPin, Phone, ShoppingBag, Sparkles } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AdminStatCard } from "@/features/admin/components/admin-kit";
 import { requireAdminPage } from "@/features/admin/guards";
 import { CustomerLoyaltyPanel } from "@/features/admin/components/customer-loyalty-panel";
 import { getAdminCustomerById } from "@/features/admin/queries-customers";
@@ -29,13 +30,14 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
   if (!customer) notFound();
 
   const stats = [
-    { label: "Orders", value: String(customer.stats.orderCount) },
-    { label: "Total spent (paid)", value: formatPrice(customer.stats.totalSpent) },
-    { label: "Pending payment", value: String(customer.stats.pendingOrders) },
-    { label: "Saved addresses", value: String(customer.stats.addressCount) },
+    { label: "Orders", value: String(customer.stats.orderCount), icon: ShoppingBag },
+    { label: "Total spent (paid)", value: formatPrice(customer.stats.totalSpent), icon: Banknote },
+    { label: "Pending payment", value: String(customer.stats.pendingOrders), icon: Clock3 },
+    { label: "Saved addresses", value: String(customer.stats.addressCount), icon: MapPin },
     {
       label: "Loyalty points",
       value: `${customer.loyalty.points.toLocaleString()} (${formatPrice(customer.loyalty.pointsValue)})`,
+      icon: Sparkles,
     },
   ];
 
@@ -44,23 +46,23 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
       <div>
         <Link
           href={ROUTES.ADMIN_CUSTOMERS}
-          className="inline-flex items-center gap-1 text-sm font-medium text-rose-700 hover:underline"
+          className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-800 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-50"
         >
           <ChevronLeft className="size-4" aria-hidden /> All customers
         </Link>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h1 className="font-serif text-3xl text-neutral-950">{customer.fullName}</h1>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <h1 className="font-serif text-4xl tracking-tight text-neutral-950">{customer.fullName}</h1>
           {customer.emailVerified ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-950 shadow-sm ring-1 ring-emerald-300/70">
               <BadgeCheck className="size-3.5" aria-hidden /> Email verified
             </span>
           ) : (
-            <span className="inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">
+            <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950 shadow-sm ring-1 ring-amber-300/70">
               Unverified
             </span>
           )}
           {!customer.isActive && (
-            <span className="inline-flex rounded-full bg-neutral-200 px-2.5 py-1 text-xs font-semibold text-neutral-600">
+            <span className="inline-flex rounded-full bg-cream px-3 py-1 text-xs font-bold text-neutral-700 ring-1 ring-neutral-300/80">
               Inactive
             </span>
           )}
@@ -87,32 +89,30 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.label}>
-            <CardContent className="pt-5">
-              <p className="text-sm text-neutral-500">{stat.label}</p>
-              <p className="mt-1 text-2xl font-semibold text-neutral-950">{stat.value}</p>
-            </CardContent>
-          </Card>
+          <AdminStatCard key={stat.label} label={stat.label} value={stat.value} icon={stat.icon} />
         ))}
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
-        <Card>
+        <Card className="overflow-hidden border-rose-100/80 shadow-card">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ShoppingBag className="size-5 text-neutral-400" aria-hidden /> Order history
+            <CardTitle className="flex items-center gap-3 tracking-tight">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                <ShoppingBag className="size-4.5" aria-hidden />
+              </span>
+              Order history
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {customer.orders.length === 0 ? (
               <p className="px-5 pb-5 text-sm text-neutral-500">No orders yet.</p>
             ) : (
-              <ul className="divide-y divide-neutral-100">
+              <ul className="divide-y divide-rose-100/70">
                 {customer.orders.map((order) => (
                   <li key={order.id}>
                     <Link
                       href={`/admin/orders/${order.id}`}
-                      className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-neutral-50"
+                      className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-50/60"
                     >
                       <span className="font-semibold text-neutral-950">{order.orderNumber}</span>
                       <span className="text-xs text-neutral-500">
@@ -127,7 +127,7 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
                         <PaymentStatusBadge status={order.paymentStatus} />
                         <FulfillmentStatusBadge status={order.fulfillmentStatus} />
                       </span>
-                      <span className="font-semibold text-neutral-950">
+                      <span className="font-serif text-lg font-semibold tracking-tight text-rose-950">
                         {formatPrice(order.total)}
                       </span>
                     </Link>
@@ -138,10 +138,13 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-rose-100/80 shadow-card">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MapPin className="size-5 text-neutral-400" aria-hidden /> Addresses
+            <CardTitle className="flex items-center gap-3 tracking-tight">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                <MapPin className="size-4.5" aria-hidden />
+              </span>
+              Addresses
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -149,12 +152,12 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
               <p className="text-sm text-neutral-500">No saved addresses.</p>
             ) : (
               customer.addresses.map((address) => (
-                <div key={address.id} className="rounded-xl bg-neutral-50 px-4 py-3 text-sm">
+                <div key={address.id} className="rounded-2xl border border-rose-100 bg-blush/40 px-4 py-3.5 text-sm">
                   <p className="font-medium text-neutral-950">
                     {address.label ? `${address.label} · ` : ""}
                     {address.firstName} {address.lastName}
                     {address.isDefault && (
-                      <span className="ml-2 rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-800">
+                      <span className="ml-2 rounded-full bg-rose-800 px-2.5 py-0.5 text-xs font-bold text-white shadow-sm">
                         Default
                       </span>
                     )}
@@ -173,10 +176,13 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
         </Card>
 
         <div className="space-y-6">
-          <Card>
+          <Card className="border-rose-100/80 shadow-card">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Sparkles className="size-5 text-neutral-400" aria-hidden /> Loyalty
+              <CardTitle className="flex items-center gap-3 tracking-tight">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <Sparkles className="size-4.5" aria-hidden />
+                </span>
+                Loyalty
               </CardTitle>
             </CardHeader>
             <CardContent>

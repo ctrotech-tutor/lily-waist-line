@@ -27,14 +27,17 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
       <div>
         <Link
           href={ROUTES.ADMIN_PRODUCTS}
-          className="inline-flex items-center gap-1 text-sm font-medium text-rose-700 hover:underline"
+          className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-800 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-50"
         >
           <ChevronLeft className="size-4" aria-hidden /> All products
         </Link>
-        <h1 className="mt-2 font-serif text-3xl text-neutral-950">Edit product</h1>
-        <p className="mt-1 text-sm text-neutral-500">
-          Slug <span className="font-medium text-neutral-800">/{product.slug}</span> ·{" "}
-          {product.variants.length} variants · {product.totalStock} total stock
+        <h1 className="mt-4 font-serif text-4xl tracking-tight text-neutral-950">Edit product</h1>
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+          <span>Slug</span>
+          <span className="rounded-full bg-rose-950 px-3 py-1 font-mono text-xs font-bold text-white shadow-sm">/{product.slug}</span>
+          <span>{product.variants.length} variants</span>
+          <span aria-hidden>·</span>
+          <span>{product.totalStock} total stock</span>
         </p>
       </div>
       <ProductForm mode="edit" initial={product} />

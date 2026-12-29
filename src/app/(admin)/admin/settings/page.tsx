@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { CreditCard } from "lucide-react";
 
+import { AdminPageHeader } from "@/features/admin/components/admin-kit";
 import { DangerZone } from "@/features/admin/components/danger-zone";
 import { PaymentSettingsForm } from "@/features/admin/components/payment-settings-form";
 import { requireAdminPage } from "@/features/admin/guards";
@@ -16,15 +18,19 @@ export default async function AdminSettingsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl text-neutral-950">Settings</h1>
-        <p className="mt-1 text-sm text-neutral-500">
-          Payment destinations customers use at checkout, plus data tools.
-        </p>
-      </div>
+      <AdminPageHeader
+        eyebrow="Configuration"
+        title="Settings"
+        description="Payment destinations customers use at checkout, plus data tools."
+      />
 
-      <section className="rounded-2xl border border-neutral-200 bg-white p-5">
-        <h2 className="mb-4 font-medium text-neutral-950">Payment methods</h2>
+      <section className="rounded-[1.5rem] border border-rose-100/80 bg-white p-6 shadow-soft">
+        <h2 className="mb-5 flex items-center gap-3 font-serif text-2xl tracking-tight text-neutral-950">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <CreditCard className="size-4.5" aria-hidden />
+          </span>
+          Payment methods
+        </h2>
         <PaymentSettingsForm
           initial={{
             cashAppEnabled: cashApp?.enabled ?? false,

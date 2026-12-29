@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Download, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, PackageSearch, Search } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
+import { AdminEmptyState, AdminPageHeader } from "@/features/admin/components/admin-kit";
 import { getAdminOrders } from "@/features/admin/queries-orders";
 import { formatPrice } from "@/features/catalog/pricing";
 import {
@@ -62,19 +63,18 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-serif text-3xl text-neutral-950">Orders</h1>
-          <p className="mt-1 text-sm text-neutral-500">
-            {result.total} {result.total === 1 ? "order" : "orders"} total
-          </p>
-        </div>
-        <a href="/api/admin/orders/export" className={buttonVariants({ variant: "outline" })}>
-          <Download aria-hidden /> Export CSV
-        </a>
-      </div>
+      <AdminPageHeader
+        eyebrow="Sales"
+        title="Orders"
+        description={`${result.total} ${result.total === 1 ? "order" : "orders"} total`}
+        actions={
+          <a href="/api/admin/orders/export" className={buttonVariants({ variant: "outline" })}>
+            <Download aria-hidden /> Export CSV
+          </a>
+        }
+      />
 
-      <form method="get" action={ROUTES.ADMIN_ORDERS} className="flex flex-wrap gap-3">
+      <form method="get" action={ROUTES.ADMIN_ORDERS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-100/80 bg-white p-3 shadow-card">
         <div className="relative min-w-56 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" aria-hidden />
           <Input
@@ -88,7 +88,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
           name="paymentStatus"
           defaultValue={filter.paymentStatus}
           aria-label="Payment status"
-          className="h-10 rounded-xl border border-neutral-300 bg-white px-3 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
+          className="h-11 rounded-2xl border border-neutral-300 bg-white px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         >
           {PAYMENT_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>
@@ -100,7 +100,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
           name="fulfillmentStatus"
           defaultValue={filter.fulfillmentStatus}
           aria-label="Fulfillment status"
-          className="h-10 rounded-xl border border-neutral-300 bg-white px-3 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
+          className="h-11 rounded-2xl border border-neutral-300 bg-white px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         >
           {FULFILLMENT_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>
@@ -114,22 +114,23 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
       </form>
 
       {result.orders.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
-          <p className="font-medium text-neutral-900">No orders match</p>
-          <p className="mt-1 text-sm text-neutral-500">Try clearing the search or filters.</p>
-        </div>
+        <AdminEmptyState
+          icon={PackageSearch}
+          title="No orders match"
+          description="Try clearing the search or filters."
+        />
       ) : (
-        <Card>
+        <Card className="overflow-hidden border-rose-100/80 shadow-card">
           <CardContent className="p-0">
-            <ul className="divide-y divide-neutral-100">
+            <ul className="divide-y divide-rose-100/70">
               {result.orders.map((order) => (
                 <li key={order.id}>
                   <Link
                     href={`/admin/orders/${order.id}`}
-                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 transition-colors hover:bg-neutral-50"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-50/60"
                   >
                     <span className="min-w-40">
-                      <span className="block font-semibold text-neutral-950">{order.orderNumber}</span>
+                      <span className="block font-semibold tracking-tight text-neutral-950">{order.orderNumber}</span>
                       <span className="block text-xs text-neutral-500">
                         {new Date(order.createdAt).toLocaleString("en-US", {
                           month: "short",
@@ -151,7 +152,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
                       <PaymentStatusBadge status={order.paymentStatus} />
                       <FulfillmentStatusBadge status={order.fulfillmentStatus} />
                     </span>
-                    <span className="font-semibold text-neutral-950">
+                    <span className="font-serif text-lg font-semibold tracking-tight text-rose-950">
                       {formatPrice(order.total, order.currency)}
                     </span>
                   </Link>
@@ -164,7 +165,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
 
       {result.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between">
-          <span className="text-sm text-neutral-500">
+          <span className="rounded-full border border-rose-100 bg-white px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
             Page {result.page} of {result.totalPages}
           </span>
           <div className="flex gap-2">

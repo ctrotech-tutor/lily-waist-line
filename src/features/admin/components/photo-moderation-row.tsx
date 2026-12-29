@@ -69,34 +69,34 @@ export function PhotoModerationRow({ photo }: { photo: AdminPhotoListItem }) {
   if (deleted) return null;
 
   return (
-    <li className="flex gap-4 px-5 py-4">
+    <li className="flex gap-4 px-5 py-4 transition-colors hover:bg-rose-50/50">
       <Image
         src={photo.imageUrl}
         alt={photo.caption ?? photo.productName}
         width={72}
         height={90}
-        className="aspect-[4/5] w-[72px] shrink-0 rounded-lg bg-neutral-100 object-cover"
+        className="aspect-[4/5] w-[72px] shrink-0 rounded-xl bg-blush object-cover ring-1 ring-rose-100"
       />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={
               published
-                ? "rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-900"
-                : "rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900"
+                ? "rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-950 ring-1 ring-emerald-300/70"
+                : "rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-950 ring-1 ring-amber-300/70"
             }
           >
             {published ? "Live" : "Needs review"}
           </span>
           <span className="text-xs text-neutral-500">{formatDate(photo.createdAt)}</span>
         </div>
-        {photo.caption && <p className="mt-1.5 text-sm text-neutral-800">{photo.caption}</p>}
+        {photo.caption && <p className="mt-1.5 text-sm font-medium leading-relaxed text-neutral-800">{photo.caption}</p>}
         <p className="mt-1 text-xs text-neutral-500">
           {photo.authorName}
           {photo.customerEmail ? ` (${photo.customerEmail})` : ""} · {photo.productName}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={toggle} disabled={pending}>
+          <Button type="button" variant={published ? "outline" : "default"} size="sm" onClick={toggle} disabled={pending}>
             {pending ? (
               <Loader2 className="animate-spin" aria-hidden />
             ) : published ? (

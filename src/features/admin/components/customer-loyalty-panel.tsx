@@ -64,14 +64,14 @@ export function CustomerLoyaltyPanel({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl bg-rose-50 px-4 py-4">
-        <p className="flex items-center gap-2 text-sm text-rose-900">
+      <div className="brand-sheen rounded-[1.35rem] border border-rose-100 bg-rose-50/80 px-5 py-5 shadow-card">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-800">
           <Sparkles className="size-4" aria-hidden /> Current balance
         </p>
-        <p className="mt-1 text-3xl font-semibold text-neutral-950">
+        <p className="mt-2 font-serif text-4xl tracking-tight text-neutral-950">
           {loyalty.points.toLocaleString()} points
         </p>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
           Worth ${(loyalty.pointsValue).toFixed(2)} off merchandise. Every 100 points equals $1.00,
           and points never cover shipping.
         </p>
@@ -80,19 +80,19 @@ export function CustomerLoyaltyPanel({
       <dl className="space-y-2 text-sm">
         <div className="flex justify-between gap-4">
           <dt className="text-neutral-500">Referral code</dt>
-          <dd className="font-medium text-neutral-950">{loyalty.referralCode ?? "Not assigned"}</dd>
+          <dd className="font-semibold text-neutral-950">{loyalty.referralCode ?? "Not assigned"}</dd>
         </div>
         <div className="flex justify-between gap-4">
           <dt className="text-neutral-500">Last loyalty reminder</dt>
-          <dd className="font-medium text-neutral-950">{formatDate(loyalty.lastLoyaltyReminderAt)}</dd>
+          <dd className="font-semibold text-neutral-950">{formatDate(loyalty.lastLoyaltyReminderAt)}</dd>
         </div>
         <div className="flex justify-between gap-4">
           <dt className="text-neutral-500">Last referral invite</dt>
-          <dd className="font-medium text-neutral-950">{formatDate(loyalty.lastReferralInviteAt)}</dd>
+          <dd className="font-semibold text-neutral-950">{formatDate(loyalty.lastReferralInviteAt)}</dd>
         </div>
       </dl>
 
-      <form onSubmit={handleSubmit} className="space-y-3 border-t border-neutral-100 pt-4">
+      <form onSubmit={handleSubmit} className="space-y-4 border-t border-rose-100/80 pt-5">
         <div className="space-y-1.5">
           <Label htmlFor="points-delta">Adjust points</Label>
           <Input
@@ -104,7 +104,7 @@ export function CustomerLoyaltyPanel({
             placeholder="Example: 100 or -50"
             disabled={saving}
           />
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs leading-relaxed text-neutral-500">
             Positive adds points. Negative removes points. The balance is clamped at zero.
           </p>
         </div>
@@ -125,22 +125,22 @@ export function CustomerLoyaltyPanel({
         </Button>
       </form>
 
-      <div className="border-t border-neutral-100 pt-4">
-        <h3 className="text-sm font-semibold text-neutral-950">Recent point activity</h3>
+      <div className="border-t border-rose-100/80 pt-5">
+        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-neutral-500">Recent point activity</h3>
         {loyalty.transactions.length === 0 ? (
-          <p className="mt-2 text-sm text-neutral-500">No loyalty transactions yet.</p>
+          <p className="mt-3 rounded-2xl bg-blush/40 px-4 py-3 text-sm text-neutral-500 ring-1 ring-rose-100">No loyalty transactions yet.</p>
         ) : (
           <ul className="mt-3 space-y-2.5">
             {loyalty.transactions.slice(0, 8).map((tx) => (
-              <li key={tx.id} className="flex items-start justify-between gap-3 text-sm">
+              <li key={tx.id} className="flex items-start justify-between gap-3 rounded-2xl border border-rose-100/80 bg-white px-4 py-3 text-sm shadow-sm">
                 <span>
-                  <span className="font-medium text-neutral-950">{tx.type.replaceAll("_", " ")}</span>
-                  <span className="block text-xs text-neutral-400">
+                  <span className="font-semibold tracking-tight text-neutral-950">{tx.type.replaceAll("_", " ")}</span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-neutral-400">
                     {formatDate(tx.createdAt)}
                     {tx.note ? ` · ${tx.note}` : ""}
                   </span>
                 </span>
-                <span className={tx.points >= 0 ? "font-semibold text-emerald-700" : "font-semibold text-red-600"}>
+                <span className={`rounded-full px-3 py-1 font-serif text-base font-bold shadow-sm ring-1 ring-inset ${tx.points >= 0 ? "bg-emerald-50 text-emerald-800 ring-emerald-200" : "bg-rose-50 text-rose-800 ring-rose-200"}`}>
                   {tx.points >= 0 ? "+" : ""}
                   {tx.points.toLocaleString()}
                 </span>
