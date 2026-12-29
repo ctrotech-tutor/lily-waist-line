@@ -19,7 +19,10 @@ Cutover from the live legacy store to this rewrite on the **new** Supabase proje
 Set every variable from `.env.example`. Highlights:
 
 - [ ] `NEXT_PUBLIC_APP_URL=https://www.lilywaistline.com`
-- [ ] `DATABASE_URL` (6543 pooled) + `DIRECT_URL` (5432) with URL-encoded password
+- [ ] `DATABASE_URL` (6543 pooled) + `DIRECT_URL` (5432) with URL-encoded password.
+  The pooled host's cluster prefix is per-project (`aws-2` for this project) — copy it
+  exactly from the Supabase dashboard; a wrong prefix fails at runtime with
+  `(ENOTFOUND) tenant/user … not found` (P2039) and the storefront silently renders empty.
 - [ ] `CRON_SECRET` — generate new: `openssl rand -hex 32`
 - [ ] `RESEND_API_KEY` (preferred) or `SMTP_*`; `EMAIL_FROM` on a verified domain
 - [ ] `UPSTASH_REDIS_REST_URL/TOKEN` for durable rate limiting
@@ -27,10 +30,13 @@ Set every variable from `.env.example`. Highlights:
 
 ## 3. Cron
 
-`vercel.json` schedules `GET /api/cron/reservations` every 5 minutes (requires Vercel Pro;
-Hobby plans only run daily — on Hobby, point an external scheduler at the URL with
-`Authorization: Bearer <CRON_SECRET>` instead). The route sweeps expired checkout holds and
-expires unpaid orders past the 24h window. Verify once: expect `401` without the secret,
+`vercel.json` schedules `GET /api/cron/reservations` **daily** at 00:00 UTC — a sub-daily
+schedule makes Vercel reject the whole deployment on the Hobby plan (this bit us once:
+`Hobby accounts are limited to daily cron jobs`). The route sweeps expired checkout holds
+and expires unpaid orders past the 24h window; both are logical checks, so a daily run is
+correct, just less prompt. For tighter sweeps, upgrade to Vercel Pro and restore
+`*/5 * * * *`, or point an external scheduler at the URL with
+`Authorization: Bearer <CRON_SECRET>`. Verify once: expect `401` without the secret,
 `200 {"ok":true,...}` with it.
 
 ## 4. Store configuration (Admin → Settings)
