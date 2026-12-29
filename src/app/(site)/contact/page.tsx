@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Mail, PackageSearch, Ruler } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact — Lily Waist Line",
+  title: "Contact",
   description: "Get in touch with the Lily Waist Line support team about orders, sizing, and returns.",
 };
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Lily Waist Line",
+  title: "Terms of Service",
   description: "The terms governing purchases and use of the Lily Waist Line store.",
 };
 

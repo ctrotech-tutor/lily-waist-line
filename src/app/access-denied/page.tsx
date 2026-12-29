@@ -5,7 +5,7 @@ import { ShieldAlert } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Access denied — Lily Waist Line" };
+export const metadata: Metadata = { title: "Access denied" };
 
 export default function AccessDeniedPage() {
   return (

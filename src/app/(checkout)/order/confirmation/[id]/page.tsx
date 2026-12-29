@@ -14,7 +14,7 @@ import prisma from "@/lib/db/prisma";
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Order confirmation — Lily Waist Line" };
+export const metadata: Metadata = { title: "Order confirmation" };
 
 export const dynamic = "force-dynamic";
 

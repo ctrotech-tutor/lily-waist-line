@@ -13,7 +13,7 @@ import {
 } from "@/features/orders/components/status-badges";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Admin customer — Lily Waist Line" };
+export const metadata: Metadata = { title: "Admin customer" };
 export const dynamic = "force-dynamic";
 
 interface AdminCustomerDetailPageProps {

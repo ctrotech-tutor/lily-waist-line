@@ -21,9 +21,9 @@ interface ProductPageProps {
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { id } = await params;
   const product = await getProductById(id).catch(() => null);
-  if (!product) return { title: "Product — Lily Waist Line" };
+  if (!product) return { title: "Product" };
   return {
-    title: `${product.name} — Lily Waist Line`,
+    title: `${product.name}`,
     description: product.shortDescription || product.description.slice(0, 160),
   };
 }

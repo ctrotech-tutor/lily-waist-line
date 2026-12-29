@@ -16,7 +16,7 @@ import { formatPrice } from "@/features/catalog/pricing";
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Admin products — Lily Waist Line" };
+export const metadata: Metadata = { title: "Admin products" };
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 20;

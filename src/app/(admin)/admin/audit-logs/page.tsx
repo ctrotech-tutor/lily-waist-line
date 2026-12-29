@@ -13,7 +13,7 @@ import {
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Audit logs — Lily Waist Line Admin" };
+export const metadata: Metadata = { title: "Audit logs" };
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 25;

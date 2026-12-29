@@ -13,7 +13,7 @@ import { FLAT_SHIPPING_AMOUNT } from "@/features/checkout/totals";
 import { requireVerifiedUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Your cart — Lily Waist Line" };
+export const metadata: Metadata = { title: "Your cart" };
 
 export default async function CartPage() {
   const user = await requireVerifiedUser();

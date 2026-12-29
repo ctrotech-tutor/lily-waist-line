@@ -5,7 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { ROUTES } from "@/lib/config/routes";
 
 export const metadata: Metadata = {
-  title: "About — Lily Waist Line",
+  title: "About",
   description:
     "Lily Waist Line crafts premium waist trainers and sculptwear for women who embrace discipline, confidence, and transformation.",
 };

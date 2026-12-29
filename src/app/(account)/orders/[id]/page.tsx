@@ -26,7 +26,7 @@ import { requireUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Order details — Lily Waist Line" };
+export const metadata: Metadata = { title: "Order details" };
 export const dynamic = "force-dynamic";
 
 const PROOF_STYLES: Record<string, string> = {

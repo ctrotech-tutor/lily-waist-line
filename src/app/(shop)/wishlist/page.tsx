@@ -8,7 +8,7 @@ import { getWishlistProducts } from "@/features/catalog/queries";
 import { requireUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Wishlist — Lily Waist Line" };
+export const metadata: Metadata = { title: "Wishlist" };
 
 /**
  * Signed-in user's wishlist. Middleware already gates /wishlist to

@@ -21,7 +21,7 @@ import {
 } from "@/features/orders/components/status-badges";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Admin dashboard — Lily Waist Line" };
+export const metadata: Metadata = { title: "Admin dashboard" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
