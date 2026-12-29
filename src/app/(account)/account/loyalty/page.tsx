@@ -11,12 +11,21 @@ export default async function LoyaltyPage() {
   const summary = await getLoyaltySummary(user.id);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="font-serif text-2xl text-neutral-950">Loyalty and referrals</h2>
-        <p className="mt-1 text-sm text-neutral-500">
-          Earn points on paid orders, redeem them at checkout, and invite friends who will love the fit.
+    <div className="space-y-8">
+      <div className="space-y-3">
+        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+          <span aria-hidden className="h-px w-8 bg-gold" />
+          Loyalty
         </p>
+        <div>
+          <h2 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
+            Loyalty &amp; <em className="italic text-rose-800">referrals</em>
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-500">
+            Earn points on paid orders, redeem them at checkout, and invite friends who will
+            love the fit.
+          </p>
+        </div>
       </div>
       <LoyaltyPanel summary={summary} />
     </div>

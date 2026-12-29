@@ -1,4 +1,4 @@
-import { Check, Truck, XCircle } from "lucide-react";
+import { Check, CreditCard, PackageCheck, ShoppingBag, Truck, XCircle, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,7 @@ interface Step {
   label: string;
   detail?: string;
   state: "done" | "current" | "upcoming";
+  icon: LucideIcon;
 }
 
 function formatDate(value: string | null): string | undefined {
@@ -30,7 +31,7 @@ function formatDate(value: string | null): string | undefined {
 export function TrackingTimeline({ order }: TrackingTimelineProps) {
   if (order.fulfillmentStatus === "CANCELLED") {
     return (
-      <div className="flex items-center gap-3 rounded-xl bg-neutral-100 px-4 py-3 text-sm text-neutral-600">
+      <div className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-cream px-4 py-3.5 text-sm leading-relaxed text-neutral-600">
         <XCircle className="size-5 shrink-0 text-neutral-400" aria-hidden />
         This order was cancelled. If you paid and need help, please contact support.
       </div>
@@ -51,11 +52,13 @@ export function TrackingTimeline({ order }: TrackingTimelineProps) {
       label: "Order placed",
       detail: formatDate(order.createdAt),
       state: "done",
+      icon: ShoppingBag,
     },
     {
       label: paid ? "Payment verified" : "Awaiting payment",
       detail: formatDate(order.paidAt),
       state: paid ? "done" : "current",
+      icon: CreditCard,
     },
     {
       label: "Shipped",
@@ -63,11 +66,13 @@ export function TrackingTimeline({ order }: TrackingTimelineProps) {
         ? `${latestShipment.carrier}${latestShipment.trackingNumber ? ` · ${latestShipment.trackingNumber}` : ""}`
         : undefined,
       state: shipped ? "done" : paid ? "current" : "upcoming",
+      icon: Truck,
     },
     {
       label: "Delivered",
       detail: formatDate(order.fulfilledAt ?? latestShipment?.deliveredAt ?? null),
       state: delivered ? "done" : shipped ? "current" : "upcoming",
+      icon: PackageCheck,
     },
   ];
 
@@ -79,35 +84,40 @@ export function TrackingTimeline({ order }: TrackingTimelineProps) {
             <span
               aria-hidden
               className={cn(
-                "absolute left-[15px] top-9 h-[calc(100%-36px)] w-0.5",
-                step.state === "done" ? "bg-rose-600" : "bg-neutral-200",
+                "absolute left-[17px] top-10 h-[calc(100%-40px)] w-0.5 rounded-full",
+                step.state === "done" ? "bg-rose-700" : "bg-rose-100",
               )}
             />
           )}
           <span
             className={cn(
-              "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full ring-1",
-              step.state === "done" && "bg-rose-700 text-white ring-rose-700",
-              step.state === "current" && "bg-white text-rose-700 ring-2 ring-rose-600",
+              "relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full ring-1",
+              step.state === "done" && "bg-rose-800 text-white shadow-soft ring-rose-800",
+              step.state === "current" &&
+                "bg-white text-rose-800 ring-2 ring-rose-700 motion-safe:animate-pulse",
               step.state === "upcoming" && "bg-white text-neutral-300 ring-neutral-200",
             )}
           >
             {step.state === "done" ? (
               <Check className="size-4" aria-hidden />
             ) : (
-              <Truck className="size-4" aria-hidden />
+              <step.icon className="size-4" aria-hidden />
             )}
           </span>
-          <span className="pt-1">
+          <span className="pt-1.5">
             <span
               className={cn(
-                "block text-sm font-medium",
+                "block text-sm font-semibold tracking-tight",
                 step.state === "upcoming" ? "text-neutral-400" : "text-neutral-950",
               )}
             >
               {step.label}
             </span>
-            {step.detail && <span className="block text-xs text-neutral-500">{step.detail}</span>}
+            {step.detail && (
+              <span className="mt-0.5 block text-xs leading-relaxed text-neutral-500">
+                {step.detail}
+              </span>
+            )}
           </span>
         </li>
       ))}

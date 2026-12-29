@@ -55,7 +55,7 @@ export function PhotoUploadForm({ orderId, items }: PhotoUploadFormProps) {
 
   if (done) {
     return (
-      <p className="flex items-start gap-2 text-sm leading-relaxed text-emerald-900">
+      <p className="flex items-start gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm leading-relaxed text-emerald-950">
         <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
         <span>
           Photo received. It appears on the customer wall after a quick review, usually within a
@@ -73,14 +73,14 @@ export function PhotoUploadForm({ orderId, items }: PhotoUploadFormProps) {
       </p>
       {items.length > 1 && (
         <div>
-          <label htmlFor="photo-product" className="text-sm font-medium text-neutral-900">
+          <label htmlFor="photo-product" className="text-sm font-semibold text-neutral-900">
             Which trainer is in the photo?
           </label>
           <select
             id="photo-product"
             value={productId}
             onChange={(event) => setProductId(event.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-rose-700 focus:ring-2 focus:ring-rose-100"
+            className="mt-1.5 h-11 w-full rounded-2xl border border-neutral-300 bg-white px-4 text-sm shadow-sm outline-none transition-all focus:border-rose-700 focus:ring-4 focus:ring-rose-100"
           >
             {items.map((item) => (
               <option key={item.productId} value={item.productId}>
@@ -91,7 +91,7 @@ export function PhotoUploadForm({ orderId, items }: PhotoUploadFormProps) {
         </div>
       )}
       <div>
-        <label htmlFor="photo-file" className="text-sm font-medium text-neutral-900">
+        <label htmlFor="photo-file" className="text-sm font-semibold text-neutral-900">
           Photo (JPEG, PNG, WebP, or GIF, up to 5 MB)
         </label>
         <input
@@ -101,11 +101,11 @@ export function PhotoUploadForm({ orderId, items }: PhotoUploadFormProps) {
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif"
           required
-          className="mt-1.5 block w-full text-sm text-neutral-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-neutral-900 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-neutral-800"
+          className="mt-1.5 block w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-600 shadow-sm file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-rose-800 file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-rose-900"
         />
       </div>
       <div>
-        <label htmlFor="photo-caption" className="text-sm font-medium text-neutral-900">
+        <label htmlFor="photo-caption" className="text-sm font-semibold text-neutral-900">
           Caption (optional)
         </label>
         <input
@@ -114,11 +114,11 @@ export function PhotoUploadForm({ orderId, items }: PhotoUploadFormProps) {
           type="text"
           maxLength={200}
           placeholder="e.g. Size M, Medium compression, day 3"
-          className="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-rose-700 focus:ring-2 focus:ring-rose-100"
+          className="mt-1.5 flex h-11 w-full rounded-2xl border border-neutral-300 bg-white px-4 py-2 text-sm shadow-sm outline-none transition-all placeholder:text-neutral-400 focus:border-rose-700 focus:ring-4 focus:ring-rose-100"
         />
       </div>
-      {error && <p className="text-sm text-rose-700">{error}</p>}
-      <Button type="submit" disabled={submitting || !productId}>
+      {error && <p className="text-sm font-medium leading-relaxed text-rose-700" role="alert">{error}</p>}
+      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submitting || !productId}>
         {submitting ? <Loader2 className="animate-spin" aria-hidden /> : <UploadCloud aria-hidden />}
         {submitting ? "Uploading…" : "Share my fit"}
       </Button>

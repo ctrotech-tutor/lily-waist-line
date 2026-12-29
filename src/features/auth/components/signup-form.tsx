@@ -59,11 +59,11 @@ export function SignupForm({ referralCode = "" }: { referralCode?: string }) {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-2 text-center">
-        <h1 className="font-serif text-3xl tracking-tight text-neutral-950">
-          Create your account
+      <div className="space-y-3 text-center">
+        <h1 className="font-serif text-4xl tracking-tight text-neutral-950">
+          Create <em className="italic text-rose-800">your</em> account
         </h1>
-        <p className="text-sm text-neutral-500">
+        <p className="text-[0.95rem] leading-relaxed text-neutral-600">
           Join Lily Waist Line for faster checkout, order tracking, and exclusive offers.
         </p>
       </div>
@@ -123,7 +123,7 @@ export function SignupForm({ referralCode = "" }: { referralCode?: string }) {
           id="password"
           label="Password"
           error={errors.password?.message}
-          hint="At least 8 characters."
+          hint="At least 8 characters. Choose something unique to this account."
         >
           <PasswordInput
             id="password"
@@ -145,20 +145,20 @@ export function SignupForm({ referralCode = "" }: { referralCode?: string }) {
         </FormField>
 
         <div className="space-y-1.5">
-          <label className="flex cursor-pointer items-start gap-2.5 text-sm text-neutral-600">
+          <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-neutral-700">
             <input
               type="checkbox"
-              className="mt-0.5 size-4 rounded border-neutral-300 accent-rose-700"
+              className="mt-0.5 size-[18px] shrink-0 rounded border-neutral-300 accent-rose-800"
               aria-invalid={!!errors.agreeToTerms}
               {...register("agreeToTerms")}
             />
             <span>
               I agree to the{" "}
-              <Link href={ROUTES.TERMS} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+              <Link href={ROUTES.TERMS} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
                 Terms of Service
               </Link>{" "}
               and{" "}
-              <Link href={ROUTES.PRIVACY} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+              <Link href={ROUTES.PRIVACY} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
                 Privacy Policy
               </Link>
             </span>
@@ -177,16 +177,16 @@ export function SignupForm({ referralCode = "" }: { referralCode?: string }) {
       </form>
 
       <div className="flex items-center gap-4" aria-hidden>
-        <span className="h-px flex-1 bg-neutral-200" />
-        <span className="text-xs uppercase tracking-wider text-neutral-400">or</span>
-        <span className="h-px flex-1 bg-neutral-200" />
+        <span aria-hidden className="h-px flex-1 bg-rose-100" />
+        <span className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-rose-700">or</span>
+        <span aria-hidden className="h-px flex-1 bg-rose-100" />
       </div>
 
       <GoogleSignInButton />
 
       <p className="text-center text-sm text-neutral-500">
         Already have an account?{" "}
-        <Link href={ROUTES.LOGIN} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+        <Link href={ROUTES.LOGIN} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
           Sign in
         </Link>
       </p>

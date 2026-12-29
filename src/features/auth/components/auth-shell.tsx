@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BadgeCheck, Gift, Package } from "lucide-react";
 
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
@@ -11,6 +12,12 @@ interface AuthShellProps {
   brandSubtext?: string;
   showBrandPanel?: boolean;
 }
+
+const BRAND_PERKS = [
+  { icon: BadgeCheck, label: "Faster checkout" },
+  { icon: Package, label: "Live order tracking" },
+  { icon: Gift, label: "Points and referrals" },
+] as const;
 
 /**
  * Split-screen auth layout (brand panel + form panel), ported from the
@@ -24,60 +31,79 @@ export function AuthShell({
   showBrandPanel = true,
 }: AuthShellProps) {
   return (
-    <div className={cn("flex min-h-screen flex-col bg-white lg:flex-row", className)}>
+    <div className={cn("flex min-h-screen flex-col overflow-x-clip bg-porcelain lg:flex-row", className)}>
       {showBrandPanel && (
-        <div className="relative hidden overflow-hidden bg-neutral-950 lg:flex lg:w-1/2">
+        <div className="relative hidden overflow-hidden bg-rose-950 lg:flex lg:w-[46%] xl:w-1/2">
           <Image
-            src="/auth-1.png"
-            alt="Editorial campaign"
+            src="/images/brand/auth-welcome.jpg"
+            alt="A customer in a nude waist trainer and cream cardigan by a sunlit arched window"
             fill
             priority
-            className="object-cover opacity-70"
+            sizes="50vw"
+            className="object-cover object-[62%_center]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-rose-950/30 via-transparent to-porcelain/60" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-rose-950/75 via-rose-950/5 to-white/10" />
 
-          <div className="absolute inset-0 flex flex-col justify-between p-12 xl:p-20">
+          <div className="absolute inset-0 flex flex-col justify-between p-10 xl:p-14">
             <div className="relative z-10">
-              <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">
+              <Link
+                href={ROUTES.HOME}
+                aria-label="Lily Waist Line home"
+                className="inline-flex rounded-full bg-white/85 px-5 py-2.5 shadow-soft backdrop-blur transition-transform duration-200 hover:-translate-y-px"
+              >
                 <Image
                   src="/logo-gold.png"
                   alt="Lily Waist Line"
                   width={180}
                   height={60}
                   priority
-                  className="h-12 w-auto object-contain brightness-0 invert opacity-90 xl:h-14"
+                  className="h-10 w-auto object-contain xl:h-11"
                 />
               </Link>
             </div>
 
-            <div className="relative z-10 max-w-md space-y-6">
-              <h2 className="font-serif text-3xl leading-tight text-white xl:text-4xl">
+            <div className="relative z-10 max-w-md space-y-5">
+              <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.24em] text-gold-soft">
+                <span aria-hidden className="h-px w-8 bg-gold-soft" />
+                Welcome to Lily
+              </p>
+              <h2 className="font-serif text-4xl leading-[1.12] tracking-tight text-white xl:text-5xl">
                 {brandHeading}
               </h2>
-              <p className="text-sm leading-relaxed text-white/75 xl:text-base">
+              <p className="max-w-sm text-sm leading-relaxed text-white/80 xl:text-base">
                 {brandSubtext}
               </p>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/20 pt-5 text-sm font-medium text-white/85">
+                {BRAND_PERKS.map((perk) => (
+                  <li key={perk.label} className="flex items-center gap-2">
+                    <perk.icon className="size-4 text-gold-soft" aria-hidden />
+                    {perk.label}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
           <div
             aria-hidden
-            className="absolute bottom-10 right-10 select-none font-serif text-[120px] italic leading-none tracking-tighter text-white opacity-10 xl:text-[160px]"
+            className="pointer-events-none absolute bottom-8 right-8 select-none font-serif text-[130px] italic leading-none tracking-tighter text-white opacity-10 xl:text-[160px]"
           >
-            LWL
+            Lily
           </div>
         </div>
       )}
 
       <div
         className={cn(
-          "relative flex min-h-screen flex-col items-center justify-center px-5 py-12",
-          showBrandPanel ? "w-full lg:w-1/2" : "w-full",
+          "relative flex min-h-screen flex-col items-center justify-center px-5 py-14",
+          showBrandPanel ? "w-full lg:w-[54%] xl:w-1/2" : "w-full",
         )}
       >
+        <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-80 rounded-full bg-blush/80 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-32 size-96 rounded-full bg-gold-soft/30 blur-3xl" />
         {showBrandPanel && (
-          <div className="absolute left-0 right-0 top-8 flex justify-center lg:hidden">
+          <div className="absolute left-0 right-0 top-7 z-10 flex justify-center lg:hidden">
             <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">
               <Image
                 src="/logo-gold.png"
@@ -85,12 +111,12 @@ export function AuthShell({
                 width={140}
                 height={48}
                 priority
-                className="h-10 w-auto object-contain"
+                className="h-11 w-auto object-contain"
               />
             </Link>
           </div>
         )}
-        <div className="w-full max-w-md">{children}</div>
+        <div className="relative z-10 w-full max-w-md">{children}</div>
       </div>
     </div>
   );

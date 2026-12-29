@@ -80,8 +80,8 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
   };
 
   return (
-    <div className="flex items-center gap-5">
-      <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-rose-100 ring-1 ring-rose-200">
+    <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+      <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-blush shadow-card ring-2 ring-gold-soft/80">
         {avatarUrl ? (
           <Image
             src={avatarUrl}
@@ -91,7 +91,7 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
             className="object-cover"
           />
         ) : (
-          <span className="flex size-full items-center justify-center font-serif text-2xl text-rose-800">
+          <span className="flex size-full items-center justify-center font-serif text-3xl font-semibold text-rose-900">
             {initials(fullName) || "?"}
           </span>
         )}
@@ -151,7 +151,7 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
               </Button>
             ))}
         </div>
-        <p className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF, up to 2 MB.</p>
+        <p className="text-xs leading-relaxed text-neutral-500">JPEG, PNG, WebP, or GIF, up to 2 MB.</p>
       </div>
 
       <input

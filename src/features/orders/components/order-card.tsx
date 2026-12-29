@@ -19,11 +19,11 @@ export function OrderCard({ order }: OrderCardProps) {
 
   return (
     <Link href={`/orders/${order.id}`} className="block">
-      <Card className="transition-shadow hover:shadow-md">
-        <CardContent className="space-y-3 pt-5">
+      <Card className="group overflow-hidden border-neutral-200/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+        <CardContent className="space-y-4 p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-neutral-950">{order.orderNumber}</span>
-            <span className="text-sm text-neutral-400">
+            <span className="font-serif text-xl font-semibold tracking-tight text-neutral-950">{order.orderNumber}</span>
+            <span className="rounded-full border border-neutral-200 bg-cream px-2.5 py-0.5 text-xs font-medium text-neutral-600">
               {new Date(order.createdAt).toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
@@ -33,7 +33,7 @@ export function OrderCard({ order }: OrderCardProps) {
             <span className="ml-auto flex items-center gap-1.5">
               <PaymentStatusBadge status={order.paymentStatus} />
               <FulfillmentStatusBadge status={order.fulfillmentStatus} />
-              <ChevronRight className="size-4 text-neutral-300" aria-hidden />
+              <ChevronRight className="size-4 text-neutral-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-rose-800" aria-hidden />
             </span>
           </div>
 
@@ -41,7 +41,7 @@ export function OrderCard({ order }: OrderCardProps) {
             {firstItems.map((item) => (
               <li key={item.id} className="flex justify-between gap-3">
                 <span className="min-w-0 truncate">
-                  <span className="font-medium text-neutral-900">{item.productName}</span>{" "}
+                  <span className="font-semibold text-neutral-950">{item.productName}</span>{" "}
                   · {item.size} · {item.compressionLevel}
                   {item.color ? ` · ${item.color}` : ""} × {item.quantity}
                 </span>
@@ -53,11 +53,11 @@ export function OrderCard({ order }: OrderCardProps) {
             )}
           </ul>
 
-          <div className="flex items-center justify-between border-t border-neutral-100 pt-3 text-sm">
-            <span className="text-neutral-500">
+          <div className="flex items-center justify-between border-t border-rose-100/80 pt-3.5 text-sm">
+            <span className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-neutral-400">
               {order.itemCount} {order.itemCount === 1 ? "item" : "items"}
             </span>
-            <span className="font-semibold text-neutral-950">
+            <span className="font-serif text-xl font-semibold tracking-tight text-rose-950">
               {formatPrice(order.total, order.currency)}
             </span>
           </div>
