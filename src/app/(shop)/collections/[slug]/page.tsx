@@ -51,7 +51,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
       <div className="brand-sheen grid overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card lg:grid-cols-2">
         <div className="space-y-3 p-7 sm:p-10">
           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
-            <span aria-hidden className="h-px w-10 bg-gold" /> Shop by goal
+            Shop by goal
           </p>
           <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
             {collection.name}

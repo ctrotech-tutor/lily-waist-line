@@ -16,7 +16,7 @@ export default async function AccountProfilePage() {
     <div className="space-y-8">
       <div className="space-y-3">
         <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
-          <span aria-hidden className="h-px w-8 bg-gold" />
+
           Profile
         </p>
         <div>

@@ -22,7 +22,7 @@ export default async function OrdersPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-3">
           <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
-            <span aria-hidden className="h-px w-8 bg-gold" />
+
             Orders
           </p>
           <div>

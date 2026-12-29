@@ -222,3 +222,17 @@ the account action pinned at the bottom with safe-area padding)
 while keeping the existing Escape, outside-click, focus-return, and
 active-route behavior. Cart badge, live search suggestions, and
 account wiring are unchanged.
+
+### Hero image and label cleanup (same day)
+
+A new editorial hero photograph was generated to match the reference
+mood (model seated on warm stone steps in a waist trainer and
+leggings, model right-of-frame): the hero now treats the photo as a
+full-bleed background panel on desktop (flush to the section edges
+with a porcelain gradient blend into the copy column, circular badge
+floating over the steps, trust card anchored over the photo) and a
+full-width edge-to-edge band under the copy on mobile. The small
+line-before-text eyebrow label was removed from the hero entirely,
+and the gold dash line was removed from every remaining eyebrow
+label site-wide (29 occurrences across shop, account, checkout, and
+content pages); the label text itself stays where it names a section.

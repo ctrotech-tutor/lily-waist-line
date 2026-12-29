@@ -47,9 +47,9 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
     <article className="mx-auto max-w-3xl space-y-10">
       <header className="space-y-4 text-center">
         <p className="flex items-center justify-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
-          <span aria-hidden className="h-px w-8 bg-gold" />
+
           Journal · {formatDate(post.publishedAt)}
-          <span aria-hidden className="h-px w-8 bg-gold" />
+
         </p>
         <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-neutral-950 sm:text-5xl">
           {post.title}

@@ -170,7 +170,7 @@ export default function FaqPage() {
     <div className="mx-auto w-full max-w-3xl space-y-10">
       <div className="space-y-4">
         <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
-          <span aria-hidden className="h-px w-8 bg-gold" />
+
           Help center
         </p>
         <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">

@@ -64,7 +64,7 @@ export function AuthShell({
 
             <div className="relative z-10 max-w-md space-y-5">
               <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.24em] text-gold-soft">
-                <span aria-hidden className="h-px w-8 bg-gold-soft" />
+
                 Welcome to Lily
               </p>
               <h2 className="font-serif text-4xl leading-[1.12] tracking-tight text-white xl:text-5xl">
