@@ -218,7 +218,7 @@ export async function expireUnpaidOrders(now: Date = new Date()): Promise<number
     }
 
     let expiredThisRun = false;
-    await prisma.$transaction(async (tx: never) => {
+    await prisma.$transaction(async (tx) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const client = tx as any;
       const updated = await client.order.updateMany({

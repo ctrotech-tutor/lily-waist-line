@@ -247,8 +247,8 @@ export async function clearAllStoreDataAction(input: { confirmPhrase: string }) 
       const proofPaths: string[] = proofRows.map((row: Row) => String(row.storagePath));
       const imagePaths: string[] = imageRows.map((row: Row) => String(row.storagePath));
 
-      const counts = await prisma.$transaction<{ users: number; orders: number; products: number }>(
-        async (tx: never) => {
+      const counts = await prisma.$transaction(
+        async (tx) => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const client = tx as any;
           const beforeCounts = {

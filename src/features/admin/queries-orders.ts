@@ -49,8 +49,8 @@ export async function getAdminOrders(filters: AdminOrdersFilters): Promise<Admin
       where: where as never,
       include: {
         user: { select: { id: true, fullName: true, email: true } },
-        orderItems: { orderBy: { createdAt: "asc" } },
-        shipments: { orderBy: { createdAt: "desc" } },
+        orderItems: true,
+        shipments: { orderBy: { shippedAt: "desc" } },
       },
       orderBy: { createdAt: "desc" },
       skip: (filters.page - 1) * filters.pageSize,

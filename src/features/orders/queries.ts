@@ -93,8 +93,8 @@ function mapOrder(row: Row, detailed: boolean): OrderSummary | OrderDetail {
 }
 
 const ORDER_INCLUDE = {
-  orderItems: { orderBy: { createdAt: "asc" } },
-  shipments: { orderBy: { createdAt: "desc" } },
+  orderItems: true,
+  shipments: { orderBy: { shippedAt: "desc" } },
 } as const;
 
 /** Signed-in customer's orders, newest first. */

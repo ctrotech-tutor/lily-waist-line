@@ -73,11 +73,7 @@ export async function verifyPaymentAction(input: VerifyPaymentInput) {
     async ({ user }, data) => {
       const now = new Date();
 
-      const outcome = await prisma.$transaction<{
-        orderNumber: string;
-        newPaymentStatus: string;
-        proofCount: number;
-      }>(async (tx: never) => {
+      const outcome = await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 
@@ -234,10 +230,7 @@ export async function updateFulfillmentAction(
       const now = new Date();
       const newStatus = data.newStatus as FulfillmentStatus;
 
-      const outcome = await prisma.$transaction<{
-        orderNumber: string;
-        previousStatus: string;
-      }>(async (tx: never) => {
+      const outcome = await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 
@@ -297,7 +290,7 @@ export async function updateFulfillmentAction(
         if (newStatus === "SHIPPED") {
           const existing = await client.shipment.findFirst({
             where: { orderId: order.id },
-            orderBy: { createdAt: "desc" },
+            orderBy: { shippedAt: "desc" },
           });
           if (existing) {
             await client.shipment.update({
@@ -392,11 +385,7 @@ export async function addTrackingAction(input: z.infer<typeof addTrackingSchema>
       const trackingUrl = data.trackingUrl || null;
       const estimatedDelivery = data.estimatedDelivery || null;
 
-      const outcome = await prisma.$transaction<{
-        orderNumber: string;
-        shipmentId: string;
-        statusAdvanced: boolean;
-      }>(async (tx: never) => {
+      const outcome = await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 
@@ -431,7 +420,7 @@ export async function addTrackingAction(input: z.infer<typeof addTrackingSchema>
 
         const existing = await client.shipment.findFirst({
           where: { orderId: order.id },
-          orderBy: { createdAt: "desc" },
+          orderBy: { shippedAt: "desc" },
         });
 
         const shipment = existing

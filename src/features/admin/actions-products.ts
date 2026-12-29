@@ -76,8 +76,8 @@ export async function createProductAction(input: CreateProductInput) {
       }
       const stockByVariant = distributeTotalStock(data.stockQuantity, combos.length);
 
-      const created = await prisma.$transaction<{ id: string; slug: string }>(
-        async (tx: never) => {
+      const created = await prisma.$transaction(
+        async (tx) => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const client = tx as any;
 
@@ -184,11 +184,7 @@ export async function updateProductAction(input: UpdateProductInput) {
     async ({ user }, data) => {
       const removedStoragePaths: string[] = [];
 
-      const result = await prisma.$transaction<{
-        id: string;
-        slug: string;
-        previousStatus: string;
-      }>(async (tx: never) => {
+      const result = await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 

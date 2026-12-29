@@ -31,7 +31,7 @@ export async function cancelOrderAction(input: z.infer<typeof cancelOrderSchema>
     async ({ user }, data) => {
       const now = new Date();
 
-      await prisma.$transaction(async (tx: never) => {
+      await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 

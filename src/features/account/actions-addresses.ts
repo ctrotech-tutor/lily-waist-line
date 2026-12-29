@@ -46,7 +46,7 @@ export async function createAddressAction(input: CreateAddressInput) {
       audit: { action: "account.address.create", entity: "Address" },
     },
     async ({ user }, data) => {
-      const created = await prisma.$transaction(async (tx: never) => {
+      const created = await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
         if (data.isDefault) {
@@ -90,7 +90,7 @@ export async function updateAddressAction(input: UpdateAddressInput) {
       audit: { action: "account.address.update", entity: "Address", entityId: input.id },
     },
     async ({ user }, data) => {
-      await prisma.$transaction(async (tx: never) => {
+      await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 
@@ -142,7 +142,7 @@ export async function deleteAddressAction(input: AddressIdInput) {
       audit: { action: "account.address.delete", entity: "Address", entityId: input.id },
     },
     async ({ user }, data) => {
-      await prisma.$transaction(async (tx: never) => {
+      await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 
@@ -202,7 +202,7 @@ export async function setDefaultAddressAction(input: AddressIdInput) {
       audit: { action: "account.address.setDefault", entity: "Address", entityId: input.id },
     },
     async ({ user }, data) => {
-      await prisma.$transaction(async (tx: never) => {
+      await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 

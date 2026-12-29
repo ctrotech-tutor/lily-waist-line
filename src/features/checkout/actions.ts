@@ -205,10 +205,7 @@ export async function placeOrderAction(input: PlaceOrderInput) {
       const sessionId = await readCheckoutSessionId();
       const now = new Date();
 
-      const result = await prisma.$transaction<{
-        orderId: string;
-        orderNumber: string;
-      }>(async (tx: never) => {
+      const result = await prisma.$transaction(async (tx) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const client = tx as any;
 

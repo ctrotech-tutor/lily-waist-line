@@ -42,7 +42,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
 
   const order = (await prisma.order.findUnique({
     where: { id },
-    include: { orderItems: { orderBy: { createdAt: "asc" } } },
+    include: { orderItems: true },
   })) as unknown as Row | null;
 
   if (!order || (order.userId !== user.id && user.role !== "ADMIN")) {

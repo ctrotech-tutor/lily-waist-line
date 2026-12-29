@@ -121,7 +121,7 @@ export async function getDashboardMetrics(): Promise<DashboardMetrics> {
     prisma.order.findMany({
       include: {
         user: { select: { id: true, fullName: true, email: true } },
-        orderItems: { orderBy: { createdAt: "asc" } },
+        orderItems: true,
       },
       orderBy: { createdAt: "desc" },
       take: 8,
