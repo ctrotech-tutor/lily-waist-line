@@ -84,11 +84,13 @@ Vercel cron invocation logs if it does not.
 - [ ] **Remove demo data**: if `supabase/seed/demo-catalog.sql` was ever applied, use
       Admin → Settings → Danger zone → Clear all data (typed confirmation), then create the
       real catalog. Never run the demo seed in production.
-      (audit 2026-12-28: demo catalog is live, 3 products and 1 demo order.
-      Plan: keep it until the E2E browser proof has run on it, then wipe on
-      launch day in the same sitting as setting the real payment destinations
-      and adding the real catalog, so the store never takes real orders
-      against demo data.)
+      (audit 2026-12-28: demo catalog is live. It was expanded the same day
+      with the rich demo seed (`supabase/seed/demo-rich-catalog.sql`): 9 demo
+      products, 6 journal posts, 10 demo reviews, 4 demo customer photos,
+      2 bundles, 2 coupons, plus 1 demo order. Plan: keep it until the E2E
+      browser proof has run on it, then wipe on launch day in the same
+      sitting as setting the real payment destinations and adding the real
+      catalog, so the store never takes real orders against demo data.)
 - [ ] Create real products via Admin → Products (or seed SQL kept private)
 
 ## 5. Domain & DNS
@@ -106,7 +108,7 @@ Vercel cron invocation logs if it does not.
 ## 6. Smoke checklist (production)
 
 - [x] `/` and `/shop` render with products; product page variant/stock correct
-      (fetched live 2026-12-28; still the 3 demo products until cutover)
+      (fetched live 2026-12-28; demo catalog only until cutover)
 - [ ] Sign up → confirmation email arrives → verify → login alert email arrives
 - [ ] Add to cart → checkout → place order → confirmation + payment-instructions emails arrive
 - [ ] Upload payment proof → admin verifies → payment-received email; order shows timeline
