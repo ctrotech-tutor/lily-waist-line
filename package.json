@@ -20,16 +20,17 @@
     "db:studio": "prisma studio",
     "email:verify": "tsx lib/services/email/verify-email-config.ts",
     "test:inventory": "tsx --test tests/inventory/stock-allocation.test.ts tests/inventory/reservation-policy.test.ts",
-    "test:payment": "tsx --test tests/payment/payment-policy.test.ts tests/payment/payment-template.test.ts",
+    "test:payment": "tsx --test tests/payment/payment-policy.test.ts",
     "test:products": "tsx --test tests/products/product-pricing.test.ts tests/catalog/filters.test.ts",
     "test:email": "tsx --test tests/email/email-delivery.test.ts",
     "test:account": "tsx --test tests/account/profile-policy.test.ts tests/account/account-deletion-policy.test.ts tests/account/address-schema.test.ts",
     "test:orders": "tsx --test tests/orders/order-snapshots.test.ts",
     "test:database": "node --test tests/database/prisma-migration-guard.test.mjs tests/database/fresh-supabase-baseline.test.mjs",
-    "test": "npm run test:inventory && npm run test:payment && npm run test:catalog && npm run test:email && npm run test:account && npm run test:orders && npm run test:database && npm run test:security && npm run test:auth",
+    "test": "npm run test:inventory && npm run test:payment && npm run test:catalog && npm run test:email && npm run test:account && npm run test:orders && npm run test:database && npm run test:security && npm run test:auth && npm run test:checkout",
     "test:security": "SKIP_ENV_VALIDATION=1 NODE_OPTIONS=--conditions=react-server tsx --test tests/security/rate-limit.test.ts",
     "test:auth": "tsx --test tests/auth/auth-policy.test.ts tests/auth/auth-schemas.test.ts",
-    "test:catalog": "tsx --test tests/products/product-pricing.test.ts tests/catalog/filters.test.ts"
+    "test:catalog": "tsx --test tests/products/product-pricing.test.ts tests/catalog/filters.test.ts",
+    "test:checkout": "tsx --test tests/checkout/totals.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

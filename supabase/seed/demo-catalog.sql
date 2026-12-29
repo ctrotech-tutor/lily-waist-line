@@ -39,3 +39,10 @@ select gen_random_uuid()::text, p.id, img.url, img.url, p.name, 'gallery', img.s
 from public."Product" p
 cross join (values ('/img-p-1.png',0),('/img-p-2.png',1),('/img-1.png',2),('/img-p-3.png',3)) as img(url, sort_order)
 where not exists (select 1 from public."ProductImage" pi where pi."productId" = p.id);
+
+-- Demo payment recipients + welcome coupon (dev/preview only).
+update public."PaymentConfiguration" set "cashAppHandle" = '$LilyWaistLineDemo', enabled = true, "updatedAt" = now() where "paymentMethod" = 'CASH_APP';
+update public."PaymentConfiguration" set "paypalHandle" = 'lilywaistline-demo', "paypalEmail" = 'payments-demo@lilywaistline.com', enabled = true, "updatedAt" = now() where "paymentMethod" = 'PAYPAL';
+insert into public."Coupon" (id, code, type, value, "minSubtotal", "maxDiscount", "usageLimit", "usedCount", active, "createdAt", "updatedAt")
+values (gen_random_uuid()::text, 'WELCOME10', 'PERCENT'::"CouponType", 10, 0, 25, null, 0, true, now(), now())
+on conflict (code) do nothing;

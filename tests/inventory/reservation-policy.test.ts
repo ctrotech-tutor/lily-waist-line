@@ -4,7 +4,7 @@ import {
   createReservationExpiry,
   isReservationExpired,
   ORDER_PAYMENT_PROOF_WINDOW_MS,
-} from "../../lib/services/reservation-policy";
+} from "../../src/features/inventory/policy.ts";
 
 describe("24-hour payment-proof reservation policy", () => {
   it("creates a deadline exactly 24 hours after order creation", () => {
