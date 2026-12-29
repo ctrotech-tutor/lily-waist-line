@@ -163,3 +163,32 @@
 .animate-spin-slow {
   animation: spin-slow 18s linear infinite;
 }
+
+/* Mobile drawer slide-in and backdrop fade (frozen by the reduced-motion rule) */
+@keyframes drawer-in {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.24s ease-out;
+}

@@ -101,7 +101,7 @@ export function HeaderSearch({ className }: { className?: string }) {
           }}
           placeholder="Search trainers"
           autoComplete="off"
-          className="h-11 w-full rounded-full border border-neutral-300 bg-white pl-10 pr-4 text-sm text-neutral-900 shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="h-11 w-full rounded-full border border-white/70 bg-white/90 pl-10 pr-4 text-sm text-neutral-900 shadow-soft backdrop-blur outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         />
       </form>
 
