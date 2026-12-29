@@ -7,7 +7,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { requireAdminPage } from "@/features/admin/guards";
-import { ProductRowActions, productStatusClassName } from "@/features/admin/components/product-row-actions";
+import { ProductRowActions } from "@/features/admin/components/product-row-actions";
+import { productStatusClassName } from "@/features/admin/product-status";
 import {
   getAdminProducts,
   type AdminStockFilter,

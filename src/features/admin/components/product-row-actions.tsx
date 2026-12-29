@@ -6,7 +6,6 @@ import { Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 import { deleteProductAction, setProductStatusAction } from "../actions-products";
 import { PRODUCT_STATUSES } from "../schemas";
@@ -122,11 +121,3 @@ export function ProductRowActions({
   );
 }
 
-export function productStatusClassName(status: string): string {
-  return cn(
-    "inline-flex rounded-full px-2.5 py-1 text-xs font-semibold",
-    status === "ACTIVE" && "bg-emerald-100 text-emerald-900",
-    status === "DRAFT" && "bg-amber-100 text-amber-900",
-    status === "ARCHIVED" && "bg-neutral-200 text-neutral-600",
-  );
-}
