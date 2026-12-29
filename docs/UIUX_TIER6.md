@@ -194,3 +194,16 @@ utility across the storefront and admin joins the palette without
 per-page rewrites. The gold logo asset was trimmed to its artwork,
 real favicon and app icons were added (dark bronze rounded tiles), and
 the social share image now shows the gold mark on dark bronze.
+
+### Hero redesign (same day)
+
+The homepage hero was rebuilt in the split editorial style of a modern
+activewear storefront, adapted to the brand: bold uppercase sans
+headline with a serif italic gold accent line, a working search pill
+(submits to the existing shop `q` filter), popular-collection pills,
+an initials avatar stack with a live published-review rating summary,
+the studio hero photo in a tall rounded panel, a slowly rotating
+circular text badge, and a floating trust card carrying the real
+store facts (flat $10 tracked shipping, 30-day returns, Cash App and
+PayPal checkout, fit quiz link). Hero section only; everything below
+kept its current design.

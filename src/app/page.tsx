@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Camera, RotateCcw, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { ArrowRight, BookOpen, Camera, RotateCcw, Ruler, Search, ShieldCheck, Sparkles, Star, Truck } from "lucide-react";
 
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -18,6 +18,8 @@ import {
 import { BundleShowcase } from "@/features/bundles/components/bundle-showcase";
 import { getActiveBundles } from "@/features/bundles/queries";
 import { getPublishedPosts } from "@/features/journal/queries";
+import { getReviewSummary } from "@/features/reviews/queries";
+import { displayStarCount } from "@/features/reviews/rating";
 import { getPublishedPhotos } from "@/features/photos/queries";
 import { getCurrentUser } from "@/lib/auth";
 import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
@@ -67,6 +69,7 @@ export default async function HomePage() {
     .then((posts) => posts[0] ?? null)
     .catch(() => null);
   const customerPhotos = await getPublishedPhotos(undefined, 8).catch(() => []);
+  const reviewSummary = await getReviewSummary().catch(() => null);
 
   const user = await getCurrentUser().catch(() => null);
   const wishlistIds = user
@@ -79,70 +82,237 @@ export default async function HomePage() {
 
       <main id="main-content">
         {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-blush/70 blur-3xl"
-          />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-2 lg:pb-24 lg:pt-20">
-            <div className="animate-fade-up space-y-7">
+        <section className="relative">
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute -right-40 -top-40 size-[34rem] rounded-full bg-blush/70 blur-3xl" />
+          </div>
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-16 xl:gap-16">
+            <div className="animate-fade-up space-y-7 lg:col-span-5">
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
                 <span aria-hidden className="h-px w-10 bg-gold" />
-                Waist trainers & sculptwear
+                Waist trainers &amp; sculptwear
               </p>
-              <h1 className="font-serif text-5xl font-medium leading-[1.05] tracking-tight text-neutral-950 sm:text-6xl lg:text-7xl">
-                Shape, support, and all-day{" "}
-                <em className="font-medium italic text-rose-700">comfort.</em>
+              <h1 className="font-sans text-[2.9rem] font-extrabold uppercase leading-[0.98] tracking-tight text-neutral-950 sm:text-6xl xl:text-7xl">
+                Sculpt your waist.
+                <em className="block font-serif font-medium normal-case italic tracking-normal text-rose-600">
+                  Feel confident.
+                </em>
               </h1>
               <p className="max-w-lg text-lg leading-relaxed text-neutral-600">
-                Waist trainers with real support, breathable fabric, and a fit that
-                moves when you do. No rolling, no digging, and no constant adjusting.
+                Premium waist trainers designed for women who want to look
+                sculpted, feel supported, and move comfortably all day. No
+                rolling, no digging, no constant adjusting.
               </p>
-              <div className="flex flex-wrap gap-3">
-                <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
-                  Shop waist trainers <ArrowRight aria-hidden />
-                </Link>
-                <Link href={ROUTES.FIT_FINDER} className={buttonVariants({ variant: "outline", size: "lg" })}>
-                  <Sparkles aria-hidden /> Find your fit
-                </Link>
+
+              <form
+                action={ROUTES.SHOP}
+                method="get"
+                role="search"
+                className="flex max-w-lg items-center gap-2 rounded-full border border-neutral-200 bg-white py-1.5 pl-6 shadow-soft transition-shadow focus-within:ring-2 focus-within:ring-rose-500/60"
+              >
+                <label htmlFor="hero-search" className="sr-only">
+                  Search trainers
+                </label>
+                <input
+                  id="hero-search"
+                  name="q"
+                  type="text"
+                  inputMode="search"
+                  placeholder="Search trainers, compression, sizes..."
+                  className="w-full min-w-0 bg-transparent text-base text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label="Search"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-800 text-white transition-colors hover:bg-rose-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-600"
+                >
+                  <Search className="size-5" aria-hidden />
+                </button>
+              </form>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm text-neutral-500">Popular:</span>
+                {[
+                  { label: "Maximum Sculpt", href: "/collections/sculpt" },
+                  { label: "Everyday Comfort", href: "/collections/everyday" },
+                  { label: "Postpartum", href: "/collections/postpartum" },
+                  { label: "Zip-Front", href: "/shop?q=zip-front" },
+                ].map((pill) => (
+                  <Link
+                    key={pill.href}
+                    href={pill.href}
+                    className="rounded-full border border-neutral-200 bg-white/80 px-4 py-1.5 text-sm font-medium text-neutral-700 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800"
+                  >
+                    {pill.label}
+                  </Link>
+                ))}
               </div>
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-neutral-600">
-                <li className="flex items-center gap-2">
-                  <Truck className="size-4 text-rose-700" aria-hidden /> Flat $10 tracked shipping
-                </li>
-                <li className="flex items-center gap-2">
-                  <RotateCcw className="size-4 text-rose-700" aria-hidden /> 30-day returns
-                </li>
-                <li className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-rose-700" aria-hidden /> Sizes S to XL
-                </li>
-              </ul>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <div aria-hidden className="flex -space-x-3">
+                  {[
+                    { initials: "JM", classes: "bg-rose-100 text-rose-800" },
+                    { initials: "AK", classes: "bg-rose-200 text-rose-900" },
+                    { initials: "RS", classes: "bg-blush text-rose-800" },
+                    { initials: "TP", classes: "bg-gold-soft text-rose-950" },
+                    { initials: "DL", classes: "bg-rose-100 text-rose-800" },
+                  ].map((avatar) => (
+                    <span
+                      key={avatar.initials}
+                      className={`flex size-10 items-center justify-center rounded-full text-xs font-bold ring-2 ring-porcelain ${avatar.classes}`}
+                    >
+                      {avatar.initials}
+                    </span>
+                  ))}
+                </div>
+                <div className="space-y-1">
+                  <div
+                    role="img"
+                    aria-label={
+                      reviewSummary && reviewSummary.count > 0 && reviewSummary.average !== null
+                        ? `Rated ${reviewSummary.average} out of 5 stars from ${reviewSummary.count} customer reviews`
+                        : "Customer rated shapewear"
+                    }
+                    className="flex items-center gap-0.5"
+                  >
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star
+                        key={i}
+                        aria-hidden
+                        className={
+                          i <
+                          (reviewSummary && reviewSummary.count > 0
+                            ? displayStarCount(reviewSummary.average)
+                            : 5)
+                            ? "size-4 fill-gold text-gold"
+                            : "size-4 fill-neutral-200 text-neutral-200"
+                        }
+                      />
+                    ))}
+                  </div>
+                  <p className="text-sm text-neutral-600">
+                    {reviewSummary && reviewSummary.count > 0 && reviewSummary.average !== null ? (
+                      <>
+                        <span className="font-bold text-neutral-900">
+                          {reviewSummary.average.toFixed(1)}/5
+                        </span>{" "}
+                        from {reviewSummary.count} customer reviews
+                      </>
+                    ) : (
+                      "Loved by women who wear shapewear every day"
+                    )}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="animate-fade-up relative [animation-delay:120ms]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-lift">
+            <div className="animate-fade-up relative [animation-delay:120ms] lg:col-span-7">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-lift sm:aspect-[5/5] lg:aspect-auto lg:h-[36rem] xl:h-[40rem]">
                 <Image
                   src="/images/brand/hero.jpg"
-                  alt="Woman wearing a black sculpting waist trainer against a soft blush studio backdrop"
+                  alt="Woman wearing a black sculpting waist trainer against a warm studio backdrop"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  sizes="(max-width: 1023px) 100vw, 60vw"
+                  className="object-cover object-[70%_18%]"
                 />
               </div>
-              <Link
-                href={ROUTES.SHOP}
-                className="group absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl border border-neutral-200/80 bg-white/90 px-4 py-3 shadow-soft backdrop-blur transition-all hover:-translate-y-0.5 hover:shadow-lift sm:left-8"
+
+              <div
+                aria-hidden
+                className="absolute -left-3 -top-5 z-10 size-28 sm:-left-6 sm:-top-7 sm:size-32"
               >
-                <span className="flex size-10 items-center justify-center rounded-full bg-rose-100 text-rose-800">
-                  <Sparkles className="size-5" aria-hidden />
+                <div className="absolute inset-0 rounded-full bg-white/95 shadow-soft ring-1 ring-rose-200/70 backdrop-blur" />
+                <svg
+                  viewBox="0 0 100 100"
+                  className="animate-spin-slow relative size-full text-rose-700"
+                >
+                  <defs>
+                    <path
+                      id="hero-badge-circle"
+                      d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text className="fill-current text-[8px] font-bold uppercase">
+                    <textPath
+                      href="#hero-badge-circle"
+                      textLength={224}
+                      lengthAdjust="spacingAndGlyphs"
+                    >
+                      Sculpt • Support • Comfort • Lily Waist Line •
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <Sparkles className="size-6 text-gold" aria-hidden />
                 </span>
-                <span>
-                  <span className="block text-sm font-bold text-neutral-950">Complete the set</span>
-                  <span className="block text-xs text-neutral-500">Save 10% on all three trainers</span>
-                </span>
-                <ArrowRight className="size-4 text-rose-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
-              </Link>
+              </div>
+
+              <div className="mt-4 rounded-3xl bg-white/95 p-5 shadow-lift ring-1 ring-neutral-200/60 backdrop-blur lg:absolute lg:inset-y-auto lg:-right-3 lg:top-1/2 lg:mt-0 lg:w-72 lg:-translate-y-1/2 xl:-right-8">
+                <ul className="space-y-4">
+                  <li className="flex items-center gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                      <Truck className="size-5" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold text-neutral-950">
+                        Flat $10 tracked shipping
+                      </span>
+                      <span className="block text-xs text-neutral-500">
+                        Tracked delivery on every order
+                      </span>
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                      <RotateCcw className="size-5" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold text-neutral-950">
+                        30-day easy returns
+                      </span>
+                      <span className="block text-xs text-neutral-500">
+                        Wrong size? Exchange or return it
+                      </span>
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                      <ShieldCheck className="size-5" aria-hidden />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold text-neutral-950">
+                        Secure checkout
+                      </span>
+                      <span className="block text-xs text-neutral-500">
+                        Pay with Cash App or PayPal
+                      </span>
+                    </span>
+                  </li>
+                  <li>
+                    <Link
+                      href={ROUTES.FIT_FINDER}
+                      className="group flex items-center gap-3"
+                    >
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                        <Ruler className="size-5" aria-hidden />
+                      </span>
+                      <span className="flex-1">
+                        <span className="block text-sm font-bold text-neutral-950 group-hover:text-rose-800">
+                          Not sure your size?
+                        </span>
+                        <span className="block text-xs text-neutral-500">
+                          Take the 30-second fit quiz
+                        </span>
+                      </span>
+                      <ArrowRight
+                        aria-hidden
+                        className="size-4 shrink-0 text-rose-700 transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
