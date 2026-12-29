@@ -36,13 +36,6 @@ export async function SiteHeader() {
 
   return (
     <>
-      <div className="bg-rose-950 px-5 py-2.5 text-center text-[11px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-rose-100 sm:text-xs">
-        Flat $10 tracked shipping on every order
-        <span aria-hidden className="mx-3 text-gold-soft">✦</span>
-        30-day returns
-        <span aria-hidden className="mx-3 hidden text-gold-soft md:inline">✦</span>
-        <span className="hidden md:inline">Sizes S–XL</span>
-      </div>
       <HeaderShell>
         <div className="flex items-center justify-between gap-3 sm:gap-4">
           <Link href={ROUTES.HOME} aria-label="Lily Waist Line home" className="shrink-0">
