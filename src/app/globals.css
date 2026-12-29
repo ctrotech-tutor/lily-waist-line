@@ -7,8 +7,8 @@
  * serif display type paired with a soft sans.
  *
  * The rose and neutral scales are intentionally redefined here so every
- * existing rose-*/neutral-* utility across the storefront and admin joins
- * the brand palette without per-page rewrites. Token names stay "rose"
+ * existing rose and neutral utility class across the storefront and
+ * admin joins the brand palette without per-page rewrites. Token names stay "rose"
  * for compatibility; the values are now the bronze-gold scale (500 is
  * the deep logo gold, 600/700 carry text and button contrast, 950 is
  * the dark bronze ground). --color-gold (#a87f4e) remains the brighter
