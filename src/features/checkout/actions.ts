@@ -43,6 +43,10 @@ import {
 } from "./schemas";
 import { getCartDetails } from "@/features/cart/queries";
 import { moneyToNumber } from "@/features/catalog/pricing";
+import {
+  createOrderItemSnapshot,
+  createShippingAddressSnapshot,
+} from "@/features/orders/snapshots";
 
 type Row = Record<string, unknown>;
 

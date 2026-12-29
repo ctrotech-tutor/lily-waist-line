@@ -7,6 +7,8 @@ import { z } from "zod";
 export const verifyPaymentSchema = z
   .object({
     orderId: z.string().min(1, "Order ID is required"),
+    /** Optional: verify one specific proof; omitted = latest pending proof(s). */
+    proofId: z.string().min(1).optional(),
     action: z.enum(["APPROVE", "REJECT"]),
     reason: z.string().trim().max(500).optional(),
   })

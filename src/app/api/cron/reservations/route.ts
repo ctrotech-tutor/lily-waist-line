@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { sweepExpiredReservations } from "@/features/inventory/service";
+import {
+  expireUnpaidOrders,
+  sweepExpiredReservations,
+} from "@/features/inventory/service";
 import { serverEnv } from "@/lib/env/server";
 
 /**

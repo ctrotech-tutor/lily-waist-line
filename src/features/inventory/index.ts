@@ -15,4 +15,6 @@ export {
   releaseCheckoutSession,
   reserveCartItems,
   sweepExpiredReservations,
+  restockOrderInTransaction,
+  expireUnpaidOrders,
 } from "./service";

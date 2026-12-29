@@ -3,7 +3,10 @@ import "server-only";
 import prisma from "@/lib/db/prisma";
 import { ActionError, ERROR_CODES } from "@/lib/security";
 
+import { canExpireUnpaidOrder } from "@/features/orders/policy";
+
 import {
+  ORDER_PAYMENT_PROOF_WINDOW_MS,
   computeAvailableQuantity,
   createCheckoutHoldExpiry,
   type ReservationHoldLike,
@@ -125,4 +128,107 @@ export async function reserveCartItems(
   }
 
   return lines.length;
+}
+
+// ── Order restock + unpaid expiry (Phase 6) ──────────────────
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyClient = any;
+
+/**
+ * Return an order's reserved units to stock exactly once: increments each
+ * variant by its COMMITTED reservation quantities and marks those
+ * reservations RELEASED. Runs inside the caller's transaction.
+ * Returns units restocked (0 when already released / nothing committed).
+ */
+export async function restockOrderInTransaction(
+  tx: AnyClient,
+  orderId: string,
+  now: Date = new Date(),
+): Promise<number> {
+  const committed = (await tx.inventoryReservation.findMany({
+    where: { orderId, status: "COMMITTED" },
+    select: { id: true, variantId: true, quantity: true },
+  })) as Array<{ id: string; variantId: string; quantity: number }>;
+  if (committed.length === 0) return 0;
+
+  const byVariant = new Map<string, number>();
+  for (const row of committed) {
+    byVariant.set(row.variantId, (byVariant.get(row.variantId) ?? 0) + row.quantity);
+  }
+
+  let units = 0;
+  for (const [variantId, quantity] of byVariant) {
+    await tx.productVariant.update({
+      where: { id: variantId },
+      data: { stockQuantity: { increment: quantity } },
+    });
+    units += quantity;
+  }
+
+  await tx.inventoryReservation.updateMany({
+    where: { orderId, status: "COMMITTED" },
+    data: { status: "RELEASED", releasedAt: now },
+  });
+
+  return units;
+}
+
+/**
+ * Cancel + restock orders that stayed unpaid past the 24h payment-proof
+ * window with no proof awaiting review. Idempotent; safe to run on a cron.
+ */
+export async function expireUnpaidOrders(now: Date = new Date()): Promise<number> {
+  const deadline = new Date(now.getTime() - ORDER_PAYMENT_PROOF_WINDOW_MS);
+  const candidates = (await prisma.order.findMany({
+    where: {
+      paymentStatus: "PENDING",
+      fulfillmentStatus: "PENDING",
+      createdAt: { lte: deadline },
+    },
+    select: {
+      id: true,
+      paymentStatus: true,
+      fulfillmentStatus: true,
+      createdAt: true,
+      paymentProofs: { select: { status: true } },
+    },
+  })) as unknown as Array<{
+    id: string;
+    paymentStatus: string;
+    fulfillmentStatus: string;
+    createdAt: Date | string;
+    paymentProofs: Array<{ status: string }>;
+  }>;
+
+  let expired = 0;
+  for (const candidate of candidates) {
+    if (
+      !canExpireUnpaidOrder(
+        candidate,
+        candidate.paymentProofs.map((proof) => proof.status),
+        now,
+      )
+    ) {
+      continue;
+    }
+
+    await prisma.$transaction(async (tx: never) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const client = tx as any;
+      const updated = await client.order.updateMany({
+        where: {
+          id: candidate.id,
+          paymentStatus: "PENDING",
+          fulfillmentStatus: "PENDING",
+        },
+        data: { fulfillmentStatus: "CANCELLED" },
+      });
+      if (updated.count === 1) {
+        await restockOrderInTransaction(client, candidate.id, now);
+        expired += 1;
+      }
+    });
+  }
+
+  return expired;
 }
