@@ -153,17 +153,6 @@
     radial-gradient(120% 90% at 85% 0%, rgb(222 196 147 / 0.35), rgb(222 196 147 / 0) 55%);
 }
 
-/* Slow rotation for the hero circular badge (the reduced-motion rule above freezes it) */
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 18s linear infinite;
-}
-
 /* Mobile drawer slide-in and backdrop fade (frozen by the reduced-motion rule) */
 @keyframes drawer-in {
   from {
@@ -197,16 +186,10 @@
    height per breakpoint so the hero photo slides under the transparent
    bar. Values bias a few px tall so the photo tucks under, never gaps. */
 :root {
-  --hero-under-header: 8.5rem;
+  --hero-under-header: 5rem;
 }
 
 @media (min-width: 640px) {
-  :root {
-    --hero-under-header: 9.25rem;
-  }
-}
-
-@media (min-width: 768px) {
   :root {
     --hero-under-header: 5.75rem;
   }
@@ -216,4 +199,10 @@
   :root {
     --hero-under-header: 6.13rem;
   }
+}
+
+/* Subtle film grain for the hero photo (SVG turbulence tile, blend overlay) */
+.hero-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }

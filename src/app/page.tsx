@@ -49,30 +49,6 @@ const COLLECTION_IMAGES: Record<string, string> = {
   sculpt: "/images/brand/product-sculpt.jpg",
 };
 
-function HeroBadge({ circleId, className }: { circleId: string; className?: string }) {
-  return (
-    <div aria-hidden className={cn("relative size-28 sm:size-32", className)}>
-      <div className="absolute inset-0 rounded-full bg-white/95 shadow-soft ring-1 ring-rose-200/70 backdrop-blur" />
-      <svg viewBox="0 0 100 100" className="animate-spin-slow relative size-full text-rose-700">
-        <defs>
-          <path
-            id={circleId}
-            d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-          />
-        </defs>
-        <text className="fill-current text-[8px] font-bold uppercase">
-          <textPath href={`#${circleId}`} textLength={224} lengthAdjust="spacingAndGlyphs">
-            Sculpt • Support • Comfort • Lily Waist Line •
-          </textPath>
-        </text>
-      </svg>
-      <span className="absolute inset-0 flex items-center justify-center">
-        <Sparkles className="size-6 text-gold" />
-      </span>
-    </div>
-  );
-}
-
 export default async function HomePage() {
   let featured: Awaited<ReturnType<typeof getFeaturedProducts>> = [];
   try {
@@ -120,15 +96,16 @@ export default async function HomePage() {
               aria-hidden
               className="absolute inset-0 bg-gradient-to-r from-porcelain/45 via-porcelain/10 to-transparent"
             />
-            <HeroBadge
-              circleId="hero-badge-circle-desktop"
-              className="absolute right-[5%] top-44 z-10 xl:top-52"
+            <div
+              aria-hidden
+              className="hero-noise absolute inset-0 opacity-[0.35] mix-blend-overlay"
             />
           </div>
 
           <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-[calc(var(--hero-under-header)_+_2.5rem)] lg:pb-28 lg:pt-[calc(var(--hero-under-header)_+_4rem)]">
             <div className="grid lg:grid-cols-12">
-              <div className="animate-fade-up space-y-7 lg:col-span-6">
+              <div className="animate-fade-up space-y-8 lg:col-span-6">
+                <div className="space-y-5">
                 <h1 className="font-sans text-[2.9rem] font-extrabold uppercase leading-[0.98] tracking-tight text-neutral-950 sm:text-6xl xl:text-7xl">
                   Sculpt your waist.
                   <em className="block font-serif font-medium normal-case italic tracking-normal text-rose-600">
@@ -140,6 +117,7 @@ export default async function HomePage() {
                   sculpted, feel supported, and move comfortably all day. No
                   rolling, no digging, no constant adjusting.
                 </p>
+                </div>
 
                 <form
                   action={ROUTES.SHOP}
@@ -256,9 +234,9 @@ export default async function HomePage() {
                 sizes="100vw"
                 className="object-cover object-[68%_32%]"
               />
-              <HeroBadge
-                circleId="hero-badge-circle-mobile"
-                className="absolute -top-6 right-5 z-10"
+              <div
+                aria-hidden
+                className="hero-noise absolute inset-0 opacity-[0.35] mix-blend-overlay"
               />
             </div>
 
