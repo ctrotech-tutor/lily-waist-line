@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { filterByCollection, GOAL_COLLECTIONS } from "@/features/catalog/collections";
 import { getCatalogProducts } from "@/features/catalog/queries";
 import { ROUTE_BUILDERS, ROUTES } from "@/lib/config/routes";
@@ -41,6 +42,7 @@ export default async function CollectionsPage() {
         </p>
       </div>
 
+      <Reveal>
       <div className="grid gap-6 sm:grid-cols-3">
         {GOAL_COLLECTIONS.map((collection) => {
           const count = filterByCollection(products, collection).length;
@@ -54,7 +56,7 @@ export default async function CollectionsPage() {
             <Link
               key={collection.slug}
               href={ROUTE_BUILDERS.collection(collection.slug)}
-              className="group overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+              className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
               <span className="relative block aspect-[16/10] overflow-hidden bg-blush">
                 <Image
@@ -65,7 +67,7 @@ export default async function CollectionsPage() {
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </span>
-              <span className="block p-6">
+              <span className="block flex-1 p-6">
                 <h2 className="font-serif text-3xl font-medium text-neutral-950">{collection.name}</h2>
                 <span className="mt-1 block text-sm font-bold text-rose-700">{collection.tagline}</span>
                 <span className="mt-3 line-clamp-3 block text-sm leading-relaxed text-neutral-600">
@@ -80,7 +82,9 @@ export default async function CollectionsPage() {
           );
         })}
       </div>
+      </Reveal>
 
+      <Reveal>
       <div className="brand-sheen grid overflow-hidden rounded-[2.5rem] bg-neutral-950 text-white shadow-lift lg:grid-cols-2">
         <div className="relative min-h-56">
           <Image
@@ -110,6 +114,7 @@ export default async function CollectionsPage() {
           </Link>
         </div>
       </div>
+      </Reveal>
     </div>
   );
 }

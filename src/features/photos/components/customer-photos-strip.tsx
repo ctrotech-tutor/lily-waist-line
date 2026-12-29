@@ -32,7 +32,8 @@ export async function CustomerPhotosStrip({ productId }: { productId: string }) 
               alt={photo.caption ?? `Customer photo of ${photo.productName}`}
               width={160}
               height={200}
-              className="aspect-[4/5] w-36 rounded-2xl bg-neutral-100 object-cover transition-transform group-hover:scale-[1.02]"
+              sizes="144px"
+              className="aspect-[4/5] w-36 rounded-2xl bg-blush object-cover transition-transform group-hover:scale-[1.02]"
             />
             <span className="mt-1.5 block max-w-36 truncate text-xs text-neutral-500">
               {photo.authorName}

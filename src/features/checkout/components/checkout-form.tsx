@@ -487,7 +487,7 @@ export function CheckoutForm({
           {placing && <Loader2 className="animate-spin" aria-hidden />}
           {placing ? "Placing order…" : "Place order"}
         </Button>
-        <p className="text-center text-xs leading-relaxed text-neutral-400">
+        <p className="text-center text-xs leading-relaxed text-neutral-500">
           Your items are reserved while you check out. You&apos;ll get payment
           instructions on the next screen.
         </p>

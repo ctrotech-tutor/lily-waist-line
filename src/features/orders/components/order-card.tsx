@@ -49,12 +49,12 @@ export function OrderCard({ order }: OrderCardProps) {
               </li>
             ))}
             {extraCount > 0 && (
-              <li className={cn("text-neutral-400")}>+ {extraCount} more {extraCount === 1 ? "item" : "items"}</li>
+              <li className={cn("text-neutral-500")}>+ {extraCount} more {extraCount === 1 ? "item" : "items"}</li>
             )}
           </ul>
 
           <div className="flex items-center justify-between border-t border-rose-100/80 pt-3.5 text-sm">
-            <span className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-neutral-400">
+            <span className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-neutral-500">
               {order.itemCount} {order.itemCount === 1 ? "item" : "items"}
             </span>
             <span className="font-serif text-xl font-semibold tracking-tight text-rose-950">

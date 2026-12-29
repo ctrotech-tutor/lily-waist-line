@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SearchX, Sparkles } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { filterByCollection, getGoalCollection } from "@/features/catalog/collections";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getCatalogProducts, getWishlistProductIds } from "@/features/catalog/queries";
@@ -86,19 +87,11 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
       {products.length > 0 ? (
         <ProductGrid products={products} wishlistIds={wishlistIds} />
       ) : (
-        <div className="flex flex-col items-center gap-4 rounded-[2rem] border border-dashed border-rose-300 bg-white px-6 py-16 text-center shadow-card">
-          <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-800">
-            <SearchX className="size-7" aria-hidden />
-          </span>
-          <div className="space-y-1.5">
-            <h2 className="font-serif text-3xl font-medium text-neutral-950">
-              New trainers are on the way
-            </h2>
-            <p className="mx-auto max-w-sm text-sm text-neutral-500">
-              This goal does not have trainers listed right now. Browse the full shop, or let
-              the fit finder point you somewhere close.
-            </p>
-          </div>
+        <EmptyState
+          icon={SearchX}
+          title="New trainers are on the way"
+          description="This goal does not have trainers listed right now. Browse the full shop, or let the fit finder point you somewhere close."
+        >
           <div className="flex flex-wrap justify-center gap-3">
             <Link href={ROUTES.SHOP} className={buttonVariants({ variant: "outline" })}>
               Browse all trainers
@@ -107,7 +100,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
               <Sparkles className="size-4" aria-hidden /> Find my fit
             </Link>
           </div>
-        </div>
+        </EmptyState>
       )}
 
       <p className="text-sm text-neutral-500">

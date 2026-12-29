@@ -18,7 +18,7 @@ export function FormField({ id, label, error, hint, optional, children }: FormFi
     <div className="space-y-2">
       <Label htmlFor={id} className="font-semibold text-neutral-900">
         {label}
-        {optional && <span className="ml-1.5 font-normal text-neutral-400">(optional)</span>}
+        {optional && <span className="ml-1.5 font-normal text-neutral-500">(optional)</span>}
       </Label>
       {children}
       {error ? (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BadgeCheck, Feather } from "lucide-react";
 
+import { EmptyState } from "@/components/ui/empty-state";
 import { ROUTES } from "@/lib/config/routes";
 
 import { distributionPercent, type ReviewRatingSummary } from "../rating";
@@ -73,7 +74,7 @@ export function ReviewsSection({
                 <span className="w-7 shrink-0 text-neutral-600">{star} star</span>
                 <span className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-100">
                   <span
-                    className="block h-full rounded-full bg-amber-400"
+                    className="block h-full rounded-full bg-gold"
                     style={{ width: `${distributionPercent(summary, star)}%` }}
                   />
                 </span>
@@ -85,14 +86,13 @@ export function ReviewsSection({
           </ul>
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-8 text-center">
-          <Feather className="mx-auto size-6 text-neutral-300" aria-hidden />
-          <p className="mt-2 font-medium text-neutral-900">No reviews yet</p>
-          <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-500">
-            Be the first to share how it fits. Reviews come from verified buyers who received
-            their order.
-          </p>
-        </div>
+        <EmptyState
+          icon={Feather}
+          title="No reviews yet"
+          titleLevel={3}
+          compact
+          description="Be the first to share how it fits. Reviews come from verified buyers who received their order."
+        />
       )}
 
       {reviews.length > 0 && (

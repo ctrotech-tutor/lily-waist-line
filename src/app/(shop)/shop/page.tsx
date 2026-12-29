@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SearchX } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Pagination } from "@/features/catalog/components/pagination";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { ShopFilters } from "@/features/catalog/components/shop-filters";
@@ -79,22 +80,19 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           {result && <Pagination filters={filters} totalPages={result.totalPages} />}
         </>
       ) : (
-        <div className="flex flex-col items-center gap-4 rounded-[2rem] border border-dashed border-rose-300 bg-white px-6 py-16 text-center shadow-card">
-          <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-800">
-            <SearchX className="size-7" aria-hidden />
-          </span>
-          <div className="space-y-1.5">
-            <h2 className="font-serif text-3xl font-medium text-neutral-950">No products found</h2>
-            <p className="mx-auto max-w-sm text-sm text-neutral-500">
-              {total === 0 && !filters.q && !filters.size && !filters.compression && !filters.availability
-                ? "The catalog is being prepared. Please check back soon."
-                : "Try a different search term or clear your filters to see more products."}
-            </p>
-          </div>
+        <EmptyState
+          icon={SearchX}
+          title="No products found"
+          description={
+            total === 0 && !filters.q && !filters.size && !filters.compression && !filters.availability
+              ? "The catalog is being prepared. Please check back soon."
+              : "Try a different search term or clear your filters to see more products."
+          }
+        >
           <Link href={ROUTES.SHOP} className={buttonVariants({ variant: "outline" })}>
             Clear filters
           </Link>
-        </div>
+        </EmptyState>
       )}
     </div>
   );

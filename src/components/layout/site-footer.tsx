@@ -50,7 +50,7 @@ export function SiteFooter() {
               height={54}
               className="h-12 w-auto object-contain"
             />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-neutral-400">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-neutral-300">
               Waist trainers and sculptwear designed for real support, breathable
               comfort, and a fit that moves with you.
             </p>
@@ -71,12 +71,12 @@ export function SiteFooter() {
               <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-rose-200">
                 {column.title}
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-1.5 text-sm">
                 {column.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-neutral-400 transition-colors hover:text-white"
+                      className="inline-flex min-h-8 items-center rounded-full text-neutral-300 transition-colors hover:text-white focus-visible:text-white"
                     >
                       {link.label}
                     </Link>
@@ -87,9 +87,9 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-neutral-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-neutral-400 sm:flex-row">
           <p>© {new Date().getFullYear()} Lily Waist Line. All rights reserved.</p>
-          <p className="font-serif text-sm italic text-neutral-400">
+          <p className="font-serif text-sm italic text-neutral-300">
             Shape, support, and all-day comfort.
           </p>
         </div>

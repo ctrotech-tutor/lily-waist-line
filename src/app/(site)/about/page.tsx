@@ -58,6 +58,7 @@ export default function AboutPage() {
             width={1500}
             height={1000}
             priority
+            sizes="(max-width: 1024px) calc(100vw - 40px), 50vw"
             className="aspect-[4/3] w-full object-cover lg:aspect-[16/11]"
           />
         </div>

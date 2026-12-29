@@ -5,6 +5,7 @@ import { Package, ShoppingBag } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { CartItemControls } from "@/features/cart/components/cart-item-controls";
 import { getCartDetails } from "@/features/cart/queries";
 import { formatPrice } from "@/features/catalog/pricing";
@@ -34,20 +35,15 @@ export default async function CartPage() {
       </div>
 
       {cart.items.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 rounded-[2rem] border border-dashed border-rose-300 bg-white px-6 py-16 text-center shadow-card">
-          <span className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-800">
-            <ShoppingBag className="size-7" aria-hidden />
-          </span>
-          <div className="space-y-1.5">
-            <h2 className="font-serif text-3xl font-medium text-neutral-950">Your cart is empty</h2>
-            <p className="mx-auto max-w-sm text-sm text-neutral-500">
-              Browse the collection and find a fit that feels right. We&apos;ll help with sizing if you need it.
-            </p>
-          </div>
+        <EmptyState
+          icon={ShoppingBag}
+          title="Your cart is empty"
+          description="Browse the collection and find a fit that feels right. We will help with sizing if you need it."
+        >
           <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
             Start shopping
           </Link>
-        </div>
+        </EmptyState>
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
           <div className="space-y-4">
@@ -83,14 +79,14 @@ export default async function CartPage() {
                           Size {item.variant.size} · {item.variant.compressionLevel}
                           {item.variant.color ? ` · ${item.variant.color}` : ""}
                         </p>
-                        <p className="text-xs text-neutral-400">SKU {item.variant.sku}</p>
+                        <p className="text-xs text-neutral-500">SKU {item.variant.sku}</p>
                       </div>
                       <p className="shrink-0 font-semibold text-neutral-950">
                         {formatPrice(item.lineTotal)}
                       </p>
                     </div>
 
-                    <p className="text-xs text-neutral-400">
+                    <p className="text-xs text-neutral-500">
                       {formatPrice(item.unitPrice)} each
                       {item.variant.stockQuantity <= item.variant.lowStockThreshold && (
                         <span className="ml-2 font-medium text-amber-700">
@@ -143,7 +139,7 @@ export default async function CartPage() {
                   </div>
                 </dl>
                 <BeginCheckoutButton />
-                <p className="text-center text-xs leading-relaxed text-neutral-400">
+                <p className="text-center text-xs leading-relaxed text-neutral-500">
                   Items are reserved for 15 minutes once you start checkout.
                 </p>
                 <Link

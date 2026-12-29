@@ -22,7 +22,7 @@ interface ReviewFormProps {
 }
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25";
+  "w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20";
 
 /** Verified-buyer review form with interactive star picker. */
 export function ReviewForm({ productId, productName, verifiedSize, initialReview }: ReviewFormProps) {
@@ -34,6 +34,35 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
   const [pending, setPending] = React.useState(false);
 
   const activeStars = hovered || rating;
+
+  // APG radio pattern for the star picker: arrows move and select,
+  // Home and End jump to 1 and 5 stars, one tab stop for the group.
+  const onStarKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const target = event.target;
+    if (!(target instanceof HTMLButtonElement) || target.getAttribute("role") !== "radio") return;
+    const options = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]'),
+    );
+    const index = options.indexOf(target);
+    if (index < 0) return;
+
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = index >= options.length - 1 ? 0 : index + 1;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = index <= 0 ? options.length - 1 : index - 1;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = options.length - 1;
+    }
+    if (nextIndex === null) return;
+
+    event.preventDefault();
+    const next = options[nextIndex];
+    next?.focus();
+    next?.click();
+  };
 
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -94,6 +123,7 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
           role="radiogroup"
           aria-labelledby="review-rating-label"
           onMouseLeave={() => setHovered(0)}
+          onKeyDown={onStarKeyDown}
         >
           {[1, 2, 3, 4, 5].map((value) => (
             <button
@@ -102,21 +132,24 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
               role="radio"
               aria-checked={rating === value}
               aria-label={`${value} star${value === 1 ? "" : "s"}`}
+              tabIndex={rating === value || (rating === 0 && value === 1) ? 0 : -1}
               onClick={() => setRating(value)}
               onMouseEnter={() => setHovered(value)}
-              className="rounded-full p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/40"
+              onFocus={() => setHovered(value)}
+              onBlur={() => setHovered(0)}
+              className="flex size-11 items-center justify-center rounded-full p-1 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/40"
             >
               <Star
                 aria-hidden
                 fill={value <= activeStars ? "currentColor" : "none"}
                 className={cn(
                   "size-7 transition-colors",
-                  value <= activeStars ? "text-amber-400" : "text-neutral-300",
+                  value <= activeStars ? "text-gold" : "text-neutral-300",
                 )}
               />
             </button>
           ))}
-          <span className="ml-2 text-sm text-neutral-500">
+          <span className="ml-2 text-sm text-neutral-600" role="status">
             {activeStars === 0 ? "Tap to rate" : `${activeStars} of 5`}
           </span>
         </div>
@@ -124,7 +157,7 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
 
       <div>
         <label htmlFor="review-title" className="text-sm font-medium text-neutral-900">
-          Headline <span className="font-normal text-neutral-400">(optional)</span>
+          Headline <span className="font-normal text-neutral-500">(optional)</span>
         </label>
         <input
           id="review-title"
@@ -150,7 +183,7 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
           placeholder="Tell other shoppers about the fit, comfort, and quality. Did you size up or down?"
           className={cn(FIELD_CLASS, "mt-1.5 resize-y")}
         />
-        <p className="mt-1 text-right text-xs text-neutral-400">{body.trim().length}/2000</p>
+        <p className="mt-1 text-right text-xs text-neutral-500">{body.trim().length}/2000</p>
       </div>
 
       <Button type="submit" disabled={pending} className="w-full sm:w-auto sm:px-8">

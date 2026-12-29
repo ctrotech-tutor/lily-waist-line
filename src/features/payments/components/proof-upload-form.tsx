@@ -116,7 +116,7 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
 
       <div className="space-y-2">
         <Label htmlFor="transaction-ref">
-          Transaction reference <span className="font-normal text-neutral-400">(optional)</span>
+          Transaction reference <span className="font-normal text-neutral-500">(optional)</span>
         </Label>
         <Input
           id="transaction-ref"

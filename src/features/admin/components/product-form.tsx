@@ -273,7 +273,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
             onChange={(e) => setDescription(e.target.value)}
             rows={5}
             maxLength={10000}
-            className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-400 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+            className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -413,7 +413,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
                     <button
                       type="button"
                       aria-label={`Remove variant image for size ${size}`}
-                      className="text-neutral-400 transition-colors hover:text-rose-800"
+                      className="text-neutral-500 transition-colors hover:text-rose-800"
                       onClick={() => {
                         setVariantUploads((prev) =>
                           Object.fromEntries(

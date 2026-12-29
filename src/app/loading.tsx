@@ -1,7 +1,10 @@
+import { DetailSkeleton } from "@/components/ui/page-skeletons";
+
+/** Branded route skeleton while any uncovered segment loads. */
 export default function Loading() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center text-neutral-500">
-      Loading…
-    </main>
+    <div className="mx-auto w-full max-w-7xl px-5 py-8 lg:py-10" aria-busy="true" aria-label="Loading">
+      <DetailSkeleton />
+    </div>
   );
 }

@@ -135,7 +135,7 @@ export function CustomerLoyaltyPanel({
               <li key={tx.id} className="flex items-start justify-between gap-3 rounded-2xl border border-rose-100/80 bg-white px-4 py-3 text-sm shadow-sm">
                 <span>
                   <span className="font-semibold tracking-tight text-neutral-950">{tx.type.replaceAll("_", " ")}</span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-neutral-400">
+                  <span className="mt-0.5 block text-xs leading-relaxed text-neutral-500">
                     {formatDate(tx.createdAt)}
                     {tx.note ? ` · ${tx.note}` : ""}
                   </span>

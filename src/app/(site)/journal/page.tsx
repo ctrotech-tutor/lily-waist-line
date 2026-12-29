@@ -49,6 +49,7 @@ export default async function JournalPage() {
             width={1400}
             height={1050}
             priority
+            sizes="(max-width: 1024px) calc(100vw - 40px), 50vw"
             className="aspect-[4/3] w-full object-cover lg:aspect-[16/11]"
           />
         </div>
@@ -89,6 +90,7 @@ export default async function JournalPage() {
                     alt=""
                     width={1200}
                     height={800}
+                    sizes="(max-width: 1024px) calc(100vw - 40px), 50vw"
                     className="aspect-[16/10] h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 lg:aspect-auto"
                   />
                 </span>
@@ -130,6 +132,7 @@ export default async function JournalPage() {
                         alt=""
                         width={640}
                         height={360}
+                        sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) calc(50vw - 25px), 33vw"
                         className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </span>

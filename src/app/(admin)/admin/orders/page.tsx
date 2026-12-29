@@ -76,7 +76,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
 
       <form method="get" action={ROUTES.ADMIN_ORDERS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-100/80 bg-white p-3 shadow-card">
         <div className="relative min-w-56 flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" aria-hidden />
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" aria-hidden />
           <Input
             name="q"
             defaultValue={filter.q}

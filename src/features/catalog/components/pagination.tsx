@@ -16,7 +16,7 @@ function pageHref(filters: CatalogFilters, page: number): string {
 }
 
 const linkClassName =
-  "inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm font-medium transition-colors";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3.5 text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain";
 
 /** Prev/numbers/next pagination for the shop grid. */
 export function Pagination({ filters, totalPages }: PaginationProps) {
@@ -29,16 +29,16 @@ export function Pagination({ filters, totalPages }: PaginationProps) {
   for (let p = start; p <= end; p++) pages.push(p);
 
   return (
-    <nav aria-label="Pagination" className="flex items-center justify-center gap-2">
+    <nav aria-label="Pagination" className="flex flex-wrap items-center justify-center gap-2">
       {current > 1 ? (
         <Link
           href={pageHref(filters, current - 1)}
-          className={cn(linkClassName, "border-neutral-300 bg-white text-neutral-800 shadow-sm hover:bg-neutral-50")}
+          className={cn(linkClassName, "border-neutral-300 bg-white text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900")}
         >
           Previous
         </Link>
       ) : (
-        <span className={cn(linkClassName, "cursor-not-allowed border border-neutral-200 text-neutral-300")}>
+        <span aria-disabled="true" className={cn(linkClassName, "cursor-not-allowed border border-neutral-200 bg-neutral-100 text-neutral-500")}>
           Previous
         </span>
       )}
@@ -51,8 +51,8 @@ export function Pagination({ filters, totalPages }: PaginationProps) {
           className={cn(
             linkClassName,
             page === current
-              ? "border-rose-700 bg-rose-700 text-white shadow-sm"
-              : "border-neutral-300 bg-white text-neutral-800 shadow-sm hover:bg-neutral-50",
+              ? "border-rose-800 bg-rose-800 text-white shadow-soft"
+              : "border-neutral-300 bg-white text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900",
           )}
         >
           {page}
@@ -62,12 +62,12 @@ export function Pagination({ filters, totalPages }: PaginationProps) {
       {current < totalPages ? (
         <Link
           href={pageHref(filters, current + 1)}
-          className={cn(linkClassName, "border-neutral-300 bg-white text-neutral-800 shadow-sm hover:bg-neutral-50")}
+          className={cn(linkClassName, "border-neutral-300 bg-white text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900")}
         >
           Next
         </Link>
       ) : (
-        <span className={cn(linkClassName, "cursor-not-allowed border border-neutral-200 text-neutral-300")}>
+        <span aria-disabled="true" className={cn(linkClassName, "cursor-not-allowed border border-neutral-200 bg-neutral-100 text-neutral-500")}>
           Next
         </span>
       )}

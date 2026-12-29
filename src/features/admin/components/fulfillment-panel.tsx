@@ -168,7 +168,7 @@ export function FulfillmentPanel({
 
       <form onSubmit={handleTracking} className="space-y-4 border-t border-rose-100/80 pt-5">
         <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-neutral-500">
-          Tracking {latestShipment && <span className="font-normal text-neutral-400">(update existing shipment)</span>}
+          Tracking {latestShipment && <span className="font-normal text-neutral-500">(update existing shipment)</span>}
         </h3>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -196,7 +196,7 @@ export function FulfillmentPanel({
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="tracking-url">
-            Tracking URL <span className="font-normal text-neutral-400">(optional)</span>
+            Tracking URL <span className="font-normal text-neutral-500">(optional)</span>
           </Label>
           <Input
             id="tracking-url"

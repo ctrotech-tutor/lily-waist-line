@@ -76,7 +76,7 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
                 <dd>{formatPrice(discountedTotal)}</dd>
               </div>
             </dl>
-            <p className="mt-2 text-xs leading-relaxed text-neutral-400">
+            <p className="mt-2 text-xs leading-relaxed text-neutral-500">
               Starting prices shown. Your cart confirms the exact discount after you choose sizes.
             </p>
           </div>

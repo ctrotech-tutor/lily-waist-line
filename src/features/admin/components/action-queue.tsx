@@ -65,7 +65,7 @@ export function ActionQueue({ items }: { items: ActionQueueItem[] }) {
                     <span className="block font-serif text-2xl font-semibold tracking-tight text-rose-950">
                       {item.count}
                     </span>
-                    <span className="block text-xs text-neutral-400">{item.ageLabel}</span>
+                    <span className="block text-xs text-neutral-500">{item.ageLabel}</span>
                   </span>
                   <ArrowRight
                     className="size-4 text-neutral-300 transition-transform group-hover:translate-x-0.5 group-hover:text-rose-700"
