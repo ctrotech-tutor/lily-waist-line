@@ -91,13 +91,13 @@ const BUNDLE_INCLUDE = {
           basePrice: true,
           images: {
             where: { deletedAt: null },
-            orderBy: [{ isDefault: "desc" }, { sortOrder: "asc" }],
+            orderBy: [{ isDefault: "desc" as const }, { sortOrder: "asc" as const }],
             take: 1,
             select: { url: true },
           },
           variants: {
             where: { deletedAt: null },
-            orderBy: [{ position: "asc" }, { createdAt: "asc" }],
+            orderBy: [{ position: "asc" as const }, { createdAt: "asc" as const }],
             select: {
               id: true,
               size: true,
