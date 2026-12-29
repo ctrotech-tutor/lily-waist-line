@@ -17,7 +17,7 @@ import {
  *    - protected + signed-out        → /login?redirectTo=<path>
  *    - protected + unverified email  → /verify-email
  *    - guest-only + signed-in        → verified ? / : /verify-email
- *    Role checks (ADMIN) need the DB, so they happen in layouts/actions —
+ *    Role checks (ADMIN) need the DB, so they happen in layouts/actions -
  *    the edge only knows "authenticated + verified".
  */
 const SKIP_PREFIXES = [
@@ -66,7 +66,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     },
   );
 
-  // IMPORTANT: always call getUser() — this is what refreshes the session.
+  // IMPORTANT: always call getUser() - this is what refreshes the session.
   const {
     data: { user },
   } = await supabase.auth.getUser();

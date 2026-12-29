@@ -60,7 +60,7 @@ export function ForgotPasswordForm() {
           <div className="flex flex-col items-center gap-2 text-center">
             <MailCheck className="size-8 text-neutral-300" aria-hidden />
             <p className="text-sm text-neutral-500">
-              The link expires soon — open it on this device to choose a new password.
+              The link expires soon. Open it on this device to choose a new password.
             </p>
           </div>
         </div>

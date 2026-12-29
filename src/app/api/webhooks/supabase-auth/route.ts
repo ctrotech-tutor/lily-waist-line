@@ -8,7 +8,7 @@ import prisma from "@/lib/db/prisma";
 import { serverEnv } from "@/lib/env/server";
 
 /**
- * Supabase Auth webhook receiver — keeps public."User" in sync with
+ * Supabase Auth webhook receiver - keeps public."User" in sync with
  * auth.users independently of user-driven requests (defense in depth:
  * the callback/action sync paths remain the primary mechanism).
  *
@@ -21,7 +21,7 @@ import { serverEnv } from "@/lib/env/server";
  *  - Database webhook: { type: "INSERT"|"UPDATE"|"DELETE", table?, record }
  *  - Auth-hook style:  { event: "user.created"|..., user }
  *
- * DELETE soft-deletes the profile (deletedAt + isActive=false) — order
+ * DELETE soft-deletes the profile (deletedAt + isActive=false) - order
  * history is never destroyed. INSERT/UPDATE upserts + syncs the role claim.
  */
 
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
   const record = payload.record ?? payload.user;
   const userId = record?.id;
   if (!userId) {
-    // Not a user event we care about — acknowledge so Supabase doesn't retry.
+    // Not a user event we care about - acknowledge so Supabase doesn't retry.
     return NextResponse.json({ received: true, ignored: true });
   }
 
@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
           where: { id: userId },
           data: { deletedAt: new Date(), isActive: false },
         })
-        .catch(() => undefined); // profile may not exist yet — fine.
+        .catch(() => undefined); // profile may not exist yet. That's fine.
       return NextResponse.json({ received: true, action: "soft-deleted" });
     }
 

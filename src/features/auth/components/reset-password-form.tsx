@@ -51,7 +51,7 @@ export function ResetPasswordForm() {
       <div className="space-y-2 text-center">
         <h1 className="font-serif text-3xl tracking-tight text-neutral-950">Choose a new password</h1>
         <p className="text-sm text-neutral-500">
-          Use at least 8 characters — something unique to your Lily Waist Line account.
+          Use at least 8 characters, ideally something unique to this account.
         </p>
       </div>
 

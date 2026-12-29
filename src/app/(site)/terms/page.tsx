@@ -32,7 +32,7 @@ export default function TermsPage() {
         <p>
           Checkout requires an account with a verified email address. You&apos;re responsible for
           keeping your credentials secure and for activity under your account. Provide accurate
-          shipping information — orders ship to the address provided at purchase.
+          shipping information. Orders ship to the address given at purchase.
         </p>
 
         <h2 className="text-xl font-semibold text-neutral-950">4. Shipping &amp; returns</h2>

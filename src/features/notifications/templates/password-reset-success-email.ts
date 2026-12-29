@@ -8,7 +8,7 @@ export const getPasswordResetSuccessEmailTemplate = (data: PasswordResetSuccessE
   const { appUrl, firstName, email } = data;
 
   return {
-    subject: "Your password has been updated — Lily Waist Line",
+    subject: "Your password has been updated",
     html: `
       <!DOCTYPE html>
       <html>
@@ -116,14 +116,14 @@ export const getPasswordResetSuccessEmailTemplate = (data: PasswordResetSuccessE
 
           <div class="footer">
             <div class="gold-accent">© 2026 Lily Waist Line</div>
-            <div>Luxury • Confidence • Transformation</div>
+            <div>Waist Trainers & Sculptwear</div>
           </div>
         </div>
       </body>
       </html>
     `,
     text: `
-Your password has been updated — Lily Waist Line
+Your password has been updated
 
 Password updated, ${firstName}
 
@@ -136,7 +136,7 @@ If you did not make this change, please contact our support team immediately.
 This email was sent to ${email}.
 
 © 2026 Lily Waist Line
-Luxury • Confidence • Transformation
+Waist Trainers & Sculptwear
     `,
   };
 };

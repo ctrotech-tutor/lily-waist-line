@@ -1,5 +1,5 @@
 /**
- * Security event logging — structured, sanitized, never sensitive.
+ * Security event logging - structured, sanitized, never sensitive.
  * Never log: passwords, tokens, secrets, payment details, full payloads.
  */
 

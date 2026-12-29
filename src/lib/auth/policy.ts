@@ -1,6 +1,6 @@
 /**
  * Pure auth policy helpers (framework-free, unit-tested).
- * No imports from next/supabase/prisma — safe to run anywhere.
+ * No imports from next/supabase/prisma - safe to run anywhere.
  */
 
 export interface AuthUserLike {
@@ -44,7 +44,7 @@ export function isAuthEmailVerified(user: AuthUserLike): boolean {
 
 /**
  * Sanitize a user-supplied post-auth redirect target.
- * Only same-site absolute paths are allowed — no protocol-relative or
+ * Only same-site absolute paths are allowed - no protocol-relative or
  * absolute URLs (open-redirect protection).
  */
 export function sanitizeNextPath(

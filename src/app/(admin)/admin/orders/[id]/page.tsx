@@ -77,7 +77,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
               ) : (
                 <div className="space-y-3">
                   <p className="text-sm text-neutral-500">
-                    Payment is {order.paymentStatus.toLowerCase()} — no further review needed.
+                    Payment is {order.paymentStatus.toLowerCase()}. No further review needed.
                   </p>
                   <VerifyPaymentPanel orderId={order.id} proofs={proofs} />
                 </div>

@@ -32,7 +32,7 @@ describe("parseCatalogFilters", () => {
     assert.equal(filters.page, 3);
   });
 
-  it("never breaks on invalid params — falls back safely", () => {
+  it("never breaks on invalid params and falls back safely", () => {
     const filters = parseCatalogFilters({
       sort: "bogus",
       availability: "sometimes",

@@ -32,7 +32,7 @@ export interface EmailCustomer {
 type RenderedTemplate = { subject: string; html: string; text: string };
 
 /**
- * Deliver a rendered template. NEVER throws — email failures must not
+ * Deliver a rendered template. NEVER throws - email failures must not
  * break checkout, auth, or admin actions (legacy trigger semantics).
  * With no provider configured the underlying service logs a skip.
  */
@@ -150,7 +150,7 @@ export async function sendCustomPasswordResetEmail(firstName: string, email: str
 export async function sendCustomVerificationEmail(firstName: string, email: string) {
   try {
     const appUrl = getAppUrl();
-    // Resend case: user already exists with a password — the SDK type
+    // Resend case: user already exists with a password - the SDK type
     // requires `password` for signup links, so cast (legacy did the same).
     const { data, error } = await getSupabaseAdmin().auth.admin.generateLink({
       type: "signup",

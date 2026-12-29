@@ -14,7 +14,7 @@ interface AuthShellProps {
 
 /**
  * Split-screen auth layout (brand panel + form panel), ported from the
- * legacy design. Server component — pure presentation.
+ * legacy design. Server component - pure presentation.
  */
 export function AuthShell({
   children,
@@ -39,7 +39,7 @@ export function AuthShell({
 
           <div className="absolute inset-0 flex flex-col justify-between p-12 xl:p-20">
             <div className="relative z-10">
-              <Link href={ROUTES.HOME} aria-label="Lily Waist Line — home">
+              <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">
                 <Image
                   src="/logo.png"
                   alt="Lily Waist Line"
@@ -78,7 +78,7 @@ export function AuthShell({
       >
         {showBrandPanel && (
           <div className="absolute left-0 right-0 top-8 flex justify-center lg:hidden">
-            <Link href={ROUTES.HOME} aria-label="Lily Waist Line — home">
+            <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">
               <Image
                 src="/logo.png"
                 alt="Lily Waist Line"

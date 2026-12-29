@@ -28,7 +28,7 @@ export default async function CartPage() {
         <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">Your cart</h1>
         <p className="text-sm text-neutral-500">
           {cart.itemCount > 0
-            ? `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"} — quantities update instantly.`
+            ? `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"}. Quantities update as soon as you change them.`
             : "Items you add will appear here."}
         </p>
       </div>
@@ -41,7 +41,7 @@ export default async function CartPage() {
           <div className="space-y-1.5">
             <h2 className="font-serif text-2xl text-neutral-950">Your cart is empty</h2>
             <p className="mx-auto max-w-sm text-sm text-neutral-500">
-              Discover a trainer that sculpts and supports — your perfect fit is waiting.
+              Browse the collection and find a fit that feels right. We'll help with sizing if you need it.
             </p>
           </div>
           <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>

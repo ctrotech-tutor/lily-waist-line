@@ -1,6 +1,6 @@
 /**
  * Pure catalog pricing/stock helpers (framework-free, unit-tested).
- * Ported from legacy lib/services/product-pricing.ts — same semantics:
+ * Ported from legacy lib/services/product-pricing.ts - same semantics:
  * displayed price = min/max effective price among IN-STOCK variants,
  * falling back to the product base price when nothing is in stock.
  */
@@ -84,7 +84,7 @@ export interface PriceSortRow {
 }
 
 /**
- * Order product ids by effective (card-displayed) price — the same
+ * Order product ids by effective (card-displayed) price - the same
  * semantics as the legacy SQL sort: in-stock variant minimum, base-price
  * fallback, then newest, then id ascending for stability.
  */

@@ -5,15 +5,15 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lilywaistline.com"),
   title: {
-    default: "Lily Waist Line — Premium Waist Trainers & Sculptwear",
-    template: "%s — Lily Waist Line",
+    default: "Lily Waist Line | Waist Trainers & Sculptwear",
+    template: "%s | Lily Waist Line",
   },
   description:
-    "Premium waist trainers and sculptwear in Light, Medium, and High compression. Shop sizes S–XL with tracked shipping and 30-day returns.",
+    "Waist trainers and sculptwear in Light, Medium, and High compression. Sizes S–XL, tracked shipping on every order, and 30-day returns.",
   openGraph: {
     type: "website",
     siteName: "Lily Waist Line",
-    title: "Lily Waist Line — Premium Waist Trainers & Sculptwear",
+    title: "Lily Waist Line | Waist Trainers & Sculptwear",
     description:
       "Premium waist trainers and sculptwear in Light, Medium, and High compression, sizes S–XL.",
     url: "https://www.lilywaistline.com",

@@ -23,7 +23,7 @@ export default async function AccountProfilePage() {
       {!user.emailVerified && (
         <FormAlert
           tone="info"
-          message="Your email isn't verified yet. Check your inbox for the confirmation link — some features unlock after verification."
+          message="Your email isn't verified yet. Check your inbox for the confirmation link. Some features unlock after verification."
         />
       )}
 

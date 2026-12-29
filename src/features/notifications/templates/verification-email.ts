@@ -9,7 +9,7 @@ export const getVerificationEmailTemplate = (data: VerificationEmailData) => {
   const { firstName, email, verificationLink } = data;
 
   return {
-    subject: "Verify your email — Lily Waist Line",
+    subject: "Verify your email",
     html: `
       <!DOCTYPE html>
       <html>
@@ -124,14 +124,14 @@ export const getVerificationEmailTemplate = (data: VerificationEmailData) => {
 
           <div class="footer">
             <div class="gold-accent">© 2026 Lily Waist Line</div>
-            <div>Luxury • Confidence • Transformation</div>
+            <div>Waist Trainers & Sculptwear</div>
           </div>
         </div>
       </body>
       </html>
     `,
     text: `
-Verify your email — Lily Waist Line
+Verify your email
 
 Almost there, ${firstName}!
 
@@ -146,7 +146,7 @@ This link will expire in 24 hours. If you didn't create an account, please ignor
 This email was sent to ${email}.
 
 © 2026 Lily Waist Line
-Luxury • Confidence • Transformation
+Waist Trainers & Sculptwear
     `,
   };
 };

@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 
 import prisma from "@/lib/db/prisma";
 
-/** Plain JSON value — structurally compatible with Prisma's InputJsonValue. */
+/** Plain JSON value - structurally compatible with Prisma's InputJsonValue. */
 export type AuditJsonValue =
   | string
   | number
@@ -16,7 +16,7 @@ export type AuditJsonValue =
 /**
  * Audit trail writes. Every privileged mutation (admin actions, payment
  * verification, user role changes, destructive ops) must write a row.
- * Failures are logged, never thrown — an audit outage must not break the
+ * Failures are logged, never thrown - an audit outage must not break the
  * underlying operation, but it must be loud in the server logs.
  */
 

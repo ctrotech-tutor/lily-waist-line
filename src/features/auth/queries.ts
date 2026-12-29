@@ -20,7 +20,7 @@ export type { AuthUser };
 
 /**
  * Sync a Supabase Auth user into the Prisma profile and mirror the role
- * claim for storage RLS. Idempotent — safe to call on every sign-in,
+ * claim for storage RLS. Idempotent - safe to call on every sign-in,
  * email confirmation, OAuth callback and webhook event.
  */
 export async function syncAuthUserProfile(

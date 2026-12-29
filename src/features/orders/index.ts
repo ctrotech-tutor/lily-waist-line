@@ -1,6 +1,6 @@
 /**
  * Orders feature barrel. Client components must import policy/types
- * from their source modules directly — this barrel also re-exports
+ * from their source modules directly - this barrel also re-exports
  * server-only queries/actions for server-side consumers.
  */
 export {

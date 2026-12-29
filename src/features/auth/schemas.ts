@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Shared auth form schemas — used by Server Actions (server) and by the
+ * Shared auth form schemas - used by Server Actions (server) and by the
  * login/signup forms (client, Phase 3) so both sides validate identically.
  * Zod v4 API.
  */

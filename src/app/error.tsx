@@ -12,8 +12,8 @@ export default function Error({
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
       <h1 className="font-serif text-3xl text-neutral-950">Something went wrong</h1>
       <p className="text-neutral-500">
-        An unexpected error occurred. Please try again — if the problem keeps happening,
-        contact support and we&apos;ll take care of it.
+        Something went wrong on our end. Please try again, and if it keeps happening, contact
+        support so we can fix it.
       </p>
       <div className="flex gap-2">
         <button

@@ -79,7 +79,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
       {order.paymentStatus === "REJECTED" && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
           Your payment proof was rejected and this order was cancelled. Please place a new
-          order when you’re ready — contact support if you think this was a mistake.
+          order when you’re ready. Contact support if you think this was a mistake.
         </div>
       )}
 

@@ -5,7 +5,7 @@ export const CHECKOUT_SESSION_COOKIE = "lwl-checkout-session";
 
 /**
  * Place-order input. Money is NEVER taken from the client: `expectedTotalCents`
- * is only an integrity check (legacy pattern) — the server recomputes every
+ * is only an integrity check (legacy pattern) - the server recomputes every
  * amount from DB prices, the coupon row and the flat-shipping policy.
  */
 export const placeOrderSchema = z.object({

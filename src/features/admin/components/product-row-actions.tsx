@@ -86,7 +86,7 @@ export function ProductRowActions({
         ))}
       </select>
       {hasOrderHistory ? (
-        <span className="text-xs text-neutral-400" title="Has order history — archive instead of deleting">
+        <span className="text-xs text-neutral-400" title="Has order history. Archive instead of deleting">
           Has orders
         </span>
       ) : confirmingDelete ? (

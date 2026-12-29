@@ -1,6 +1,6 @@
 /**
  * Central route table + access policy, consumed by middleware and guards.
- * Keep this the single source of truth — never hard-code paths elsewhere.
+ * Keep this the single source of truth - never hard-code paths elsewhere.
  */
 export const ROUTES = {
   HOME: "/",
@@ -13,7 +13,7 @@ export const ROUTES = {
   ORDER: "/order",
   ACCOUNT: "/account",
   ADDRESSES: "/account/addresses",
-  /** Legacy path — redirects to ADDRESSES. */
+  /** Legacy path - redirects to ADDRESSES. */
   ADDRESS: "/address",
   ABOUT: "/about",
   CONTACT: "/contact",

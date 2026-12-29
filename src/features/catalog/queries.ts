@@ -24,7 +24,7 @@ import type {
  * Catalog read model.
  *
  * - Public catalog reads are cached with `unstable_cache` (tag: products,
- *   5-min revalidate) — admin mutations revalidate via lib/cache helpers.
+ *   5-min revalidate) - admin mutations revalidate via lib/cache helpers.
  * - Wishlist reads are per-user and deliberately UNCACHED.
  * - Rows are mapped to plain serializable summaries at this boundary
  *   (Decimal → number, Date → ISO string) so components never touch Prisma.

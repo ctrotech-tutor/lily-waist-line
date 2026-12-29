@@ -12,10 +12,10 @@ import {
 } from "@/lib/storage/service";
 
 /**
- * Payment-proof upload (dedicated FormData action — files can't use the
+ * Payment-proof upload (dedicated FormData action - files can't use the
  * JSON wrapper). Proofs go to the PRIVATE payment-proofs bucket; only the
  * storagePath is persisted and reads mint signed URLs (queries.ts).
- * Server-action body limit is 6MB (next.config) — cap files at 5MB.
+ * Server-action body limit is 6MB (next.config) - cap files at 5MB.
  */
 
 const MAX_PROOF_BYTES = 5 * 1024 * 1024;

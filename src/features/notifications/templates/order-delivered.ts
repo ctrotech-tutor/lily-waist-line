@@ -23,14 +23,14 @@ export const getOrderDeliveredTemplate = (data: OrderDeliveredData) => {
             <div class="badge" style="background:#28a745">Package Arrived</div>
             <p class="text">Dear ${firstName},</p>
             <p class="text">Your order <strong>${orderNumber}</strong> has been delivered. We hope everything meets your expectations!</p>
-            <p class="text">Experience the difference of premium sculptwear crafted for women who embrace discipline, confidence, and transformation.</p>
-            <p class="text">Love your purchase? Share your journey with us — your transformation inspires us every day.</p>
+            <p class="text">We hope it fits well and feels comfortable from the first wear.</p>
+            <p class="text">If you love your purchase, we'd love to hear from you. A short review helps other shoppers choose with confidence.</p>
             <p class="text" style="color:#d4af37;font-weight:600">Thank you for choosing Lily Waist Line.</p>
           </div>
-          <div class="footer"><p>Lily Waist Line — Luxury Sculptwear</p></div>
+          <div class="footer"><p>Lily Waist Line · Luxury Sculptwear</p></div>
         </div>
       </body>
       </html>`,
-    text: `Your Order Has Been Delivered - ${orderNumber}\n\nDear ${firstName},\n\nYour order ${orderNumber} has been delivered. We hope everything meets your expectations!\n\nExperience the difference of premium sculptwear.\n\nThank you for choosing Lily Waist Line.`,
+    text: `Your Order Has Been Delivered - ${orderNumber}\n\nDear ${firstName},\n\nYour order ${orderNumber} has been delivered. We hope everything meets your expectations!\n\nWe hope it fits well and feels comfortable from the first wear.\n\nThank you for choosing Lily Waist Line.`,
   };
 };

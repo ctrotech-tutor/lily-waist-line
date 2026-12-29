@@ -5,7 +5,7 @@ import { z } from "zod";
 
 /**
  * Server-side environment schema (t3-env).
- * Importing this module from client code throws — use `@/lib/env/client` there.
+ * Importing this module from client code throws - use `@/lib/env/client` there.
  * Set SKIP_ENV_VALIDATION=1 to bypass validation (e.g. Docker builds).
  */
 export const serverEnv = createEnv({
@@ -29,7 +29,7 @@ export const serverEnv = createEnv({
     SMTP_PASSWORD: z.string().min(1).optional(),
     EMAIL_FROM: z.string().min(1).optional(),
 
-    // Shared-store rate limiting (optional — falls back to in-memory in dev)
+    // Shared-store rate limiting (optional - falls back to in-memory in dev)
     UPSTASH_REDIS_REST_URL: z.string().url().optional(),
     UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
 
