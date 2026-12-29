@@ -106,7 +106,7 @@ export default async function HomePage() {
               <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-12 text-center">
                 <p className="font-medium text-neutral-900">New styles are on the way</p>
                 <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-500">
-                  We're stocking new styles now. Check the shop page for what's available today.
+                  We&apos;re stocking new styles now. Check the shop page for what&apos;s available today.
                 </p>
               </div>
             )}

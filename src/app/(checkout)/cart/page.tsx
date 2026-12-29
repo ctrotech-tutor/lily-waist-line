@@ -41,7 +41,7 @@ export default async function CartPage() {
           <div className="space-y-1.5">
             <h2 className="font-serif text-2xl text-neutral-950">Your cart is empty</h2>
             <p className="mx-auto max-w-sm text-sm text-neutral-500">
-              Browse the collection and find a fit that feels right. We'll help with sizing if you need it.
+              Browse the collection and find a fit that feels right. We&apos;ll help with sizing if you need it.
             </p>
           </div>
           <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
