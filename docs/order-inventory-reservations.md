@@ -1,5 +1,9 @@
 # Order inventory reservation rollout
 
+## Current fresh-project path
+
+For the replacement empty Supabase project, follow `docs/fresh-supabase-rebuild.md`. Its current baseline already includes reservation, payment, and order-display snapshot columns, plus the new Storage/RLS setup. The incremental SQL files discussed below have been moved to `supabase/archive/migrations/`; they are historical upgrade notes only and must not be replayed on the new project.
+
 ## Policy now implemented in source
 
 - Checkout reserves stock immediately by atomically decrementing each variant's available `stockQuantity`.
@@ -10,19 +14,25 @@
 - A request key makes checkout retries idempotent. Existing orders are not retroactively treated as reservations.
 - Admin-entered stock is a total across the configured variants and is distributed evenly when the total/variant set changes. Stock/variant changes are blocked while a product has an outstanding reservation; unrelated edits and an unchanged stock total remain allowed.
 
-## Deployment order
+## Legacy upgrade order for an existing populated database (not the fresh project)
+
+Do not use these steps for the replacement project. They are retained only to document how the archived incremental changes were originally intended for an existing database. Before any such upgrade, verify the target and obtain an actual backup.
 
 1. Back up the target database, confirm the deployed schema/table names, inspect order/order-item row counts, and rehearse the migration duration against a production-sized staging copy.
 2. Schedule a low-traffic maintenance window and pause checkout/order creation across all running app versions. Keep it paused until the new deployment is healthy: the display-snapshot migration makes columns `NOT NULL` without defaults, so pre-H-10 application instances cannot create orders after it commits.
-3. Apply `supabase/migrations/20261003100000_order_inventory_reservations.sql` to staging and verify the reservation/idempotency columns and indexes.
+3. Apply `supabase/archive/migrations/20261003100000_order_inventory_reservations.sql` to staging and verify the reservation/idempotency columns and indexes.
 4. Apply `supabase/migrations/20261003120000_payment_recipient_snapshot.sql` and verify `Order.paymentRecipient` and `Order.paymentUrl` exist.
 5. Apply `supabase/migrations/20261003130000_payment_proof_rejection_reason.sql` and verify `PaymentProof.rejectionReason` exists.
-6. Apply `supabase/migrations/20261003140000_order_display_snapshots.sql`. Verify every existing order has the required shipping snapshots and every order item has its product name, size, compression, and SKU snapshot populated; spot-check against the current related rows before deployment.
+6. Apply `supabase/archive/migrations/20261003140000_order_display_snapshots.sql`. Verify every existing order has the required shipping snapshots and every order item has its product name, size, compression, and SKU snapshot populated; spot-check against the current related rows before deployment.
 7. Run the concurrency, payment configuration, order-snapshot, and state-transition checks below in staging.
 8. Set `CRON_SECRET` in the Vercel production environment to a random value of at least 32 characters, then deploy the code. Vercel automatically sends this value in the `Authorization` header with the `Bearer` prefix ([Vercel cron security guidance](https://vercel.com/docs/cron-jobs/manage-cron-jobs)).
 9. Verify the cron endpoint is unauthorized without that header and reports a successful sweep with it, then resume checkout.
 
-Do not deploy this code before all four new application migrations are applied: checkout, proof upload, and expiry queries use reservation columns; order creation and payment details use the payment snapshot columns; rejected-proof review uses `PaymentProof.rejectionReason`; and customer/admin order reads require the display-snapshot columns. The migrations intentionally leave historical orders' reservation markers and payment destination snapshots `NULL`. The display-snapshot migration backfills legacy addresses and product/variant labels from related records as they exist when the migration runs. This is best-effort: it cannot recover values that were edited before migration, and it fails rather than silently leaving required snapshots blank if a legacy relation is missing. New orders capture the values at order time. Approving a legacy pending order attempts an atomic stock check at approval and may require an admin to resolve shortages manually; legacy orders without a payment destination snapshot must have their recipient confirmed by support rather than reusing today's settings.
+For an existing populated database only, the current application code requires the columns represented by all four archived deltas: reservation fields, payment-recipient snapshots, payment-proof rejection reasons, and order display snapshots. Do not deploy that code to an old database until those columns and data are verified. The new-project baseline creates all of them up front. Historical orders in the old upgrade path intentionally retain `NULL` reservation markers/payment-recipient snapshots; display labels were only best-effort values from related rows at migration time. That legacy path cannot recover edits made before migration, and missing required references must be diagnosed rather than filled with invented labels. New orders capture values at order time. Approving a legacy pending order attempts an atomic stock check at approval and may require an admin to resolve shortages manually; legacy orders without a payment destination snapshot need support confirmation rather than today's settings.
+
+### If the archived order display-snapshot migration failed on the old project
+
+Do not rerun the migration blindly and do not fill unknown labels with invented defaults. It is wrapped in a transaction, so PostgreSQL ordinarily rolls back on an error, but the SQL Editor's actual execution state has not been inspected; verify the live columns and NULL counts rather than assuming rollback. First run the read-only checks in `docs/order-display-snapshot-preflight.sql` to confirm which columns exist and whether Product/Variant references are missing or mismatched. A parent-product mismatch is only one possible cause of the reported `productNameSnapshot contains null values` error; a genuinely missing Product or Variant is another. Do not choose or apply a repair until those counts and the exact applied-migration history are known. If a referenced row is missing, recover from an authoritative backup/export or agree on an explicit unavailable-label policy rather than fabricating historical data. Do not resume checkout on a deployment that queries these columns until the production schema is verified.
 
 ## Expiry scheduling
 
