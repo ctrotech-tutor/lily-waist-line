@@ -46,12 +46,12 @@ export default async function FitFinderPage({ searchParams }: FitFinderPageProps
       <div className="space-y-12">
         <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-5">
-            <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+            <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
               Fit finder
             </p>
             <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-              Find your <em className="italic text-rose-800">perfect fit</em>
+              Find your <em className="italic text-rose-300">perfect fit</em>
             </h1>
             <p className="max-w-lg leading-relaxed text-neutral-600">
               Tell us your goal, your experience, and how firm you like it. We will match you
@@ -61,7 +61,7 @@ export default async function FitFinderPage({ searchParams }: FitFinderPageProps
             <ul className="space-y-3 pt-1">
               {FIT_PERKS.map((perk) => (
                 <li key={perk.text} className="flex items-center gap-3 text-sm text-neutral-700">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                     <perk.icon className="size-4" aria-hidden />
                   </span>
                   {perk.text}
@@ -133,21 +133,21 @@ export default async function FitFinderPage({ searchParams }: FitFinderPageProps
           {collection ? collection.name : "Your match"}
         </h1>
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-          <span className="rounded-full border border-rose-200 bg-white px-4 py-1.5 text-sm text-neutral-600 shadow-card">
+          <span className="rounded-full border border-rose-700 bg-neutral-100 px-4 py-1.5 text-sm text-neutral-600 shadow-card">
             Compression:{" "}
-            <span className="font-bold text-rose-900">
+            <span className="font-bold text-rose-200">
               {compressionLabel(recommendation.compressionLevel)}
             </span>
           </span>
           {recommendation.size && (
-            <span className="rounded-full border border-rose-200 bg-white px-4 py-1.5 text-sm text-neutral-600 shadow-card">
-              Size: <span className="font-bold text-rose-900">{recommendation.size}</span>
+            <span className="rounded-full border border-rose-700 bg-neutral-100 px-4 py-1.5 text-sm text-neutral-600 shadow-card">
+              Size: <span className="font-bold text-rose-200">{recommendation.size}</span>
             </span>
           )}
         </div>
       </div>
 
-      <Card className="brand-sheen border-rose-100 bg-gradient-to-br from-rose-50 via-white to-blush/50 shadow-soft">
+      <Card className="brand-sheen border-rose-800 bg-gradient-to-br from-rose-900 via-neutral-100 to-blush/50 shadow-soft">
         <CardHeader>
           <CardTitle className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center rounded-full bg-rose-700 text-white">
@@ -167,13 +167,13 @@ export default async function FitFinderPage({ searchParams }: FitFinderPageProps
               </li>
             ))}
           </ul>
-          <p className="mt-6 border-t border-rose-100 pt-4 text-sm text-neutral-600">
+          <p className="mt-6 border-t border-rose-800 pt-4 text-sm text-neutral-600">
             Still deciding?{" "}
-            <Link href={ROUTES.SIZE_GUIDE} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+            <Link href={ROUTES.SIZE_GUIDE} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
               Read the size guide
             </Link>{" "}
             or{" "}
-            <Link href={ROUTES.FIT_FINDER} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+            <Link href={ROUTES.FIT_FINDER} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
               retake the fit finder
             </Link>
             .
@@ -185,7 +185,7 @@ export default async function FitFinderPage({ searchParams }: FitFinderPageProps
         <>
           <div>
             <h2 className="mb-5 font-serif text-3xl tracking-tight text-neutral-950">
-              Your <em className="italic text-rose-800">best match</em>
+              Your <em className="italic text-rose-300">best match</em>
             </h2>
             <ProductGrid products={[bestMatch]} wishlistIds={wishlistIds} />
             {productHref && (
@@ -216,7 +216,7 @@ export default async function FitFinderPage({ searchParams }: FitFinderPageProps
           )}
         </>
       ) : (
-        <Card className="border-dashed border-rose-200 bg-white shadow-card">
+        <Card className="border-dashed border-rose-700 bg-neutral-100 shadow-card">
           <CardContent className="space-y-4 px-6 py-12 text-center">
             <p className="font-serif text-2xl text-neutral-950">
               No trainer in this goal is listed right now

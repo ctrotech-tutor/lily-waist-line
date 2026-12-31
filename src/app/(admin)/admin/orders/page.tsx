@@ -74,7 +74,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
         }
       />
 
-      <form method="get" action={ROUTES.ADMIN_ORDERS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-100/80 bg-white p-3 shadow-card">
+      <form method="get" action={ROUTES.ADMIN_ORDERS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-800/80 bg-neutral-100 p-3 shadow-card">
         <div className="relative min-w-56 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" aria-hidden />
           <Input
@@ -88,7 +88,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
           name="paymentStatus"
           defaultValue={filter.paymentStatus}
           aria-label="Payment status"
-          className="h-11 rounded-2xl border border-neutral-300 bg-white px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         >
           {PAYMENT_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>
@@ -100,7 +100,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
           name="fulfillmentStatus"
           defaultValue={filter.fulfillmentStatus}
           aria-label="Fulfillment status"
-          className="h-11 rounded-2xl border border-neutral-300 bg-white px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         >
           {FULFILLMENT_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>
@@ -120,14 +120,14 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
           description="Try clearing the search or filters."
         />
       ) : (
-        <Card className="overflow-hidden border-rose-100/80 shadow-card">
+        <Card className="overflow-hidden border-rose-800/80 shadow-card">
           <CardContent className="p-0">
             <ul className="divide-y divide-rose-100/70">
               {result.orders.map((order) => (
                 <li key={order.id}>
                   <Link
                     href={`/admin/orders/${order.id}`}
-                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-50/60"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-900/60"
                   >
                     <span className="min-w-40">
                       <span className="block font-semibold tracking-tight text-neutral-950">{order.orderNumber}</span>
@@ -165,7 +165,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
 
       {result.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between">
-          <span className="rounded-full border border-rose-100 bg-white px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
+          <span className="rounded-full border border-rose-800 bg-neutral-100 px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
             Page {result.page} of {result.totalPages}
           </span>
           <div className="flex gap-2">

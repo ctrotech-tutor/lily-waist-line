@@ -49,7 +49,7 @@ export default async function AdminCustomersPage({ searchParams }: AdminCustomer
         description={`${result.total} ${result.total === 1 ? "customer" : "customers"}`}
       />
 
-      <form method="get" action={ROUTES.ADMIN_CUSTOMERS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-100/80 bg-white p-3 shadow-card">
+      <form method="get" action={ROUTES.ADMIN_CUSTOMERS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-800/80 bg-neutral-100 p-3 shadow-card">
         <div className="relative min-w-56 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" aria-hidden />
           <Input name="q" defaultValue={params.q ?? ""} placeholder="Search name or email…" className="pl-9" />
@@ -66,16 +66,16 @@ export default async function AdminCustomersPage({ searchParams }: AdminCustomer
           description="Customers appear here after signing up."
         />
       ) : (
-        <Card className="overflow-hidden border-rose-100/80 shadow-card">
+        <Card className="overflow-hidden border-rose-800/80 shadow-card">
           <CardContent className="p-0">
             <ul className="divide-y divide-rose-100/70">
               {result.customers.map((customer) => (
                 <li key={customer.id}>
                   <Link
                     href={`${ROUTES.ADMIN_CUSTOMERS}/${customer.id}`}
-                    className="group flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-50/60"
+                    className="group flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-900/60"
                   >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-100 font-serif text-base font-semibold text-rose-900 ring-1 ring-rose-200/70" aria-hidden>
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-900 font-serif text-base font-semibold text-rose-200 ring-1 ring-rose-200/70" aria-hidden>
                       {customer.fullName
                         .split(/\s+/)
                         .filter(Boolean)
@@ -123,7 +123,7 @@ export default async function AdminCustomersPage({ searchParams }: AdminCustomer
 
       {result.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between">
-          <span className="rounded-full border border-rose-100 bg-white px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
+          <span className="rounded-full border border-rose-800 bg-neutral-100 px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
             Page {result.page} of {result.totalPages}
           </span>
           <div className="flex gap-2">

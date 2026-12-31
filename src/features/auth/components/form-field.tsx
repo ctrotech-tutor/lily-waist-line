@@ -22,7 +22,7 @@ export function FormField({ id, label, error, hint, optional, children }: FormFi
       </Label>
       {children}
       {error ? (
-        <p className="text-sm font-medium leading-relaxed text-rose-700" role="alert">
+        <p className="text-sm font-medium leading-relaxed text-rose-400" role="alert">
           {error}
         </p>
       ) : hint ? (
@@ -46,9 +46,9 @@ export function FormAlert({ tone, message, className }: FormAlertProps) {
       role={tone === "error" ? "alert" : "status"}
       className={cn(
         "flex items-start gap-2.5 rounded-2xl border px-4 py-3.5 text-sm leading-relaxed shadow-sm",
-        tone === "error" && "border-rose-200 bg-rose-50/80 text-rose-950",
+        tone === "error" && "border-rose-700 bg-rose-900/80 text-rose-950",
         tone === "success" && "border-emerald-200 bg-emerald-50 text-emerald-950",
-        tone === "info" && "border-rose-200 bg-blush/60 text-rose-950",
+        tone === "info" && "border-rose-700 bg-blush/60 text-rose-950",
         className,
       )}
     >

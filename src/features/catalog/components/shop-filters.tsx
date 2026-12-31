@@ -22,7 +22,7 @@ interface ShopFiltersProps {
 }
 
 const selectClassName =
-  "h-11 rounded-full border border-neutral-300 bg-white px-4 text-sm font-medium text-neutral-900 shadow-sm transition-all hover:border-rose-300 focus-visible:outline-none focus-visible:border-rose-700 focus-visible:ring-4 focus-visible:ring-rose-600/20";
+  "h-11 rounded-full border border-neutral-300 bg-neutral-100 px-4 text-sm font-medium text-neutral-900 shadow-sm transition-all hover:border-rose-300 focus-visible:outline-none focus-visible:border-rose-700 focus-visible:ring-4 focus-visible:ring-rose-600/20";
 
 const labelClassName = "text-xs font-medium uppercase tracking-wide text-neutral-500";
 
@@ -50,7 +50,7 @@ export function ShopFilters({ filters, facets }: ShopFiltersProps) {
   };
 
   return (
-    <div className="space-y-4 rounded-[1.75rem] border border-neutral-200/80 bg-white p-4 shadow-card sm:p-5">
+    <div className="space-y-4 rounded-[1.75rem] border border-neutral-200/80 bg-neutral-100 p-4 shadow-card sm:p-5">
       <form onSubmit={submitSearch} role="search" className="flex gap-2">
         <div className="relative flex-1">
           <Search
@@ -143,7 +143,7 @@ export function ShopFilters({ filters, facets }: ShopFiltersProps) {
               setSearchInput("");
               router.push(ROUTES.SHOP, { scroll: false });
             }}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-rose-800 underline-offset-4 hover:bg-rose-50 hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-rose-300 underline-offset-4 hover:bg-rose-900 hover:underline"
           >
             <X className="size-3.5" aria-hidden /> Clear all filters
           </button>

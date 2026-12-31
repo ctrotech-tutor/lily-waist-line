@@ -93,7 +93,7 @@ export function DangerZone() {
   };
 
   return (
-    <div className="brand-sheen space-y-4 rounded-[1.5rem] border border-rose-300/80 bg-rose-50/70 p-6 shadow-soft">
+    <div className="brand-sheen space-y-4 rounded-[1.5rem] border border-rose-300/80 bg-rose-900/70 p-6 shadow-soft">
       <h2 className="flex items-center gap-3 font-serif text-2xl tracking-tight text-rose-950">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-800 text-white shadow-soft"><AlertTriangle className="size-4.5" aria-hidden /></span> Danger zone
       </h2>
@@ -101,7 +101,7 @@ export function DangerZone() {
         These actions are powerful and audited. Export a backup before clearing data.
       </p>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-100 bg-white px-5 py-4 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-800 bg-neutral-100 px-5 py-4 shadow-card">
         <span>
           <span className="block font-semibold tracking-tight text-neutral-950">Export store data (JSON)</span>
           <span className="mt-0.5 block text-sm leading-relaxed text-neutral-500">
@@ -114,7 +114,7 @@ export function DangerZone() {
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-100 bg-white px-5 py-4 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-800 bg-neutral-100 px-5 py-4 shadow-card">
         <span>
           <span className="block font-semibold tracking-tight text-neutral-950">Reset payment settings</span>
           <span className="mt-0.5 block text-sm leading-relaxed text-neutral-500">
@@ -137,14 +137,14 @@ export function DangerZone() {
             variant="outline"
             disabled={pending}
             onClick={() => setConfirming("reset")}
-            className="border-rose-300 text-rose-800 hover:bg-rose-50"
+            className="border-rose-300 text-rose-300 hover:bg-rose-900"
           >
             <RotateCcw aria-hidden /> Reset
           </Button>
         )}
       </div>
 
-      <div className="rounded-2xl border border-rose-100 bg-white px-5 py-4 shadow-card">
+      <div className="rounded-2xl border border-rose-800 bg-neutral-100 px-5 py-4 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span>
             <span className="block font-semibold tracking-tight text-neutral-950">Clear all store data</span>
@@ -160,7 +160,7 @@ export function DangerZone() {
               variant="outline"
               disabled={pending}
               onClick={() => setConfirming("clear")}
-              className="border-rose-300 text-rose-800 hover:bg-rose-50"
+              className="border-rose-300 text-rose-300 hover:bg-rose-900"
             >
               <Trash2 aria-hidden /> Clear data
             </Button>
@@ -168,7 +168,7 @@ export function DangerZone() {
         </div>
         {confirming === "clear" && (
           <form
-            className="mt-4 space-y-4 border-t border-rose-100 pt-5"
+            className="mt-4 space-y-4 border-t border-rose-800 pt-5"
             onSubmit={(event) => {
               event.preventDefault();
               void handleClear();

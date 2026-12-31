@@ -170,7 +170,7 @@ export function BundleAdminForm({ bundle, productOptions, mode }: BundleAdminFor
           maxLength={500}
           rows={2}
           placeholder="One or two sentences shown on the product page."
-          className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         />
       </div>
 
@@ -178,9 +178,9 @@ export function BundleAdminForm({ bundle, productOptions, mode }: BundleAdminFor
         <p className="text-sm font-semibold text-neutral-950">
           Trainers in this set <span className="font-normal text-neutral-500">({selected.size} picked, minimum 2)</span>
         </p>
-        <div className="mt-2 max-h-44 space-y-1 overflow-y-auto rounded-2xl border border-rose-100 bg-blush/30 p-3">
+        <div className="mt-2 max-h-44 space-y-1 overflow-y-auto rounded-2xl border border-rose-800 bg-blush/30 p-3">
           {productOptions.map((product) => (
-            <label key={product.id} className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-white/80">
+            <label key={product.id} className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100/80">
               <input
                 type="checkbox"
                 checked={selected.has(product.id)}

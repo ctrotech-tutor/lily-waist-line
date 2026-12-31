@@ -62,7 +62,7 @@ export function RecentlyViewedRail({
                   <Search className="size-6" aria-hidden />
                 </span>
               )}
-              <span className="mt-2.5 block line-clamp-2 text-sm font-medium leading-snug text-neutral-950 group-hover:text-rose-800">
+              <span className="mt-2.5 block line-clamp-2 text-sm font-medium leading-snug text-neutral-950 group-hover:text-rose-300">
                 {entry.name}
               </span>
               <span className="mt-0.5 block text-sm text-neutral-500">

@@ -33,7 +33,7 @@ export function OrderCard({ order }: OrderCardProps) {
             <span className="ml-auto flex items-center gap-1.5">
               <PaymentStatusBadge status={order.paymentStatus} />
               <FulfillmentStatusBadge status={order.fulfillmentStatus} />
-              <ChevronRight className="size-4 text-neutral-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-rose-800" aria-hidden />
+              <ChevronRight className="size-4 text-neutral-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-rose-300" aria-hidden />
             </span>
           </div>
 
@@ -53,7 +53,7 @@ export function OrderCard({ order }: OrderCardProps) {
             )}
           </ul>
 
-          <div className="flex items-center justify-between border-t border-rose-100/80 pt-3.5 text-sm">
+          <div className="flex items-center justify-between border-t border-rose-800/80 pt-3.5 text-sm">
             <span className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-neutral-500">
               {order.itemCount} {order.itemCount === 1 ? "item" : "items"}
             </span>

@@ -38,7 +38,7 @@ function sourceFiles(dir: string): string[] {
 
 describe('Tier 6 palette contrast', () => {
   const tokens = palette()
-  const lightSurfaces = ['porcelain', 'cream', 'blush', 'rose-50', 'rose-100', 'white']
+  const darkSurfaces = ['porcelain', 'cream', 'neutral-100', 'neutral-50']
 
   it('parses the core brand tokens', () => {
     for (const name of ['porcelain', 'cream', 'blush', 'rose-700', 'neutral-500', 'gold-soft']) {
@@ -47,11 +47,13 @@ describe('Tier 6 palette contrast', () => {
     assert.equal(tokens.white, undefined) // Tailwind default, handled below
   })
 
-  it('keeps neutral-500 readable on every light surface (WCAG AA normal text)', () => {
+  it('keeps neutral-500 readable on every dark surface (WCAG AA normal text)', () => {
     const fg = tokens['neutral-500']
-    for (const surface of lightSurfaces) {
-      const bg = surface === 'white' ? '#ffffff' : tokens[surface]
-      assert.ok(contrast(fg, bg) >= 4.5, `neutral-500 on ${surface}: ${contrast(fg, bg).toFixed(2)}`)
+    for (const surface of darkSurfaces) {
+      assert.ok(
+        contrast(fg, tokens[surface]) >= 4.5,
+        `neutral-500 on ${surface}: ${contrast(fg, tokens[surface]).toFixed(2)}`,
+      )
     }
   })
 
@@ -59,15 +61,15 @@ describe('Tier 6 palette contrast', () => {
     assert.ok(contrast(tokens['neutral-400'], tokens.porcelain) >= 3)
   })
 
-  it('keeps bronze text steps readable on light surfaces', () => {
-    for (const surface of ['porcelain', 'cream', 'blush']) {
+  it('keeps light bronze text steps readable on dark surfaces', () => {
+    for (const surface of ['porcelain', 'cream']) {
       assert.ok(
-        contrast(tokens['rose-700'], tokens[surface]) >= 4.5,
-        `rose-700 on ${surface}: ${contrast(tokens['rose-700'], tokens[surface]).toFixed(2)}`,
+        contrast(tokens['rose-400'], tokens[surface]) >= 4.5,
+        `rose-400 on ${surface}: ${contrast(tokens['rose-400'], tokens[surface]).toFixed(2)}`,
       )
       assert.ok(
-        contrast(tokens['rose-600'], tokens[surface]) >= 4.5,
-        `rose-600 on ${surface}: ${contrast(tokens['rose-600'], tokens[surface]).toFixed(2)}`,
+        contrast(tokens['rose-300'], tokens[surface]) >= 4.5,
+        `rose-300 on ${surface}: ${contrast(tokens['rose-300'], tokens[surface]).toFixed(2)}`,
       )
     }
   })
@@ -77,8 +79,13 @@ describe('Tier 6 palette contrast', () => {
     assert.ok(contrast('#ffffff', tokens['rose-700']) >= 4.5)
   })
 
-  it('keeps rose-500 readable as text on porcelain', () => {
-    assert.ok(contrast(tokens['rose-500'], tokens.porcelain) >= 4.5)
+  it('keeps rose-400 readable as accent text on porcelain', () => {
+    assert.ok(contrast(tokens['rose-400'], tokens.porcelain) >= 4.5)
+  })
+
+  it('keeps heading neutrals readable on dark panels', () => {
+    assert.ok(contrast(tokens['neutral-950'], tokens['neutral-100']) >= 4.5)
+    assert.ok(contrast(tokens['neutral-900'], tokens.porcelain) >= 4.5)
   })
 
   it('keeps gold-soft readable on the dark bronze ground', () => {

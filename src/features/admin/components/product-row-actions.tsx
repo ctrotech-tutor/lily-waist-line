@@ -76,7 +76,7 @@ export function ProductRowActions({
         value={currentStatus}
         disabled={pending}
         onChange={(event) => void handleStatus(event.target.value)}
-        className="h-9 rounded-full border border-neutral-300 bg-white px-3 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+        className="h-9 rounded-full border border-neutral-300 bg-neutral-100 px-3 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
       >
         {PRODUCT_STATUSES.map((option) => (
           <option key={option} value={option}>
@@ -111,7 +111,7 @@ export function ProductRowActions({
           size="sm"
           disabled={pending}
           onClick={() => setConfirmingDelete(true)}
-          className="text-rose-800 hover:bg-rose-50 hover:text-rose-950"
+          className="text-rose-300 hover:bg-rose-900 hover:text-rose-950"
           aria-label="Delete product"
         >
           <Trash2 aria-hidden />

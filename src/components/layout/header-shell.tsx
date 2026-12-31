@@ -8,11 +8,20 @@ import { cn } from "@/lib/utils";
  * Sticky storefront header shell. Transparent at the top of the page
  * (no bottom border), then frosted porcelain glass with a soft shadow
  * once the shopper scrolls. The vertical padding contracts slightly
- * when scrolled so the bar feels lighter, never heavier. Rendered on
+ * when scrolled so the bar feels lighter, never heavier. Pages whose
+ * hero photo runs under the bar (`glassTop`) get dark frosted glass
+ * while unscrolled so the light nav stays readable on the photo.
+ * Rendered on
  * the server as a wrapper around this client shell so cart, account,
  * and search data fetching stay server-side.
  */
-export function HeaderShell({ children }: { children: React.ReactNode }) {
+export function HeaderShell({
+  children,
+  glassTop = false,
+}: {
+  children: React.ReactNode;
+  glassTop?: boolean;
+}) {
   const [scrolled, setScrolled] = React.useState(false);
 
   React.useEffect(() => {
@@ -38,7 +47,9 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         "sticky top-0 z-40 transition-[background-color,box-shadow] duration-300",
         scrolled
           ? "bg-porcelain/85 shadow-soft backdrop-blur-xl"
-          : "bg-transparent shadow-none",
+          : glassTop
+            ? "bg-neutral-100/70 backdrop-blur-md"
+            : "bg-transparent shadow-none",
       )}
     >
       <div

@@ -22,7 +22,7 @@ interface ReviewFormProps {
 }
 
 const FIELD_CLASS =
-  "w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20";
+  "w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-sm text-neutral-900 shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20";
 
 /** Verified-buyer review form with interactive star picker. */
 export function ReviewForm({ productId, productName, verifiedSize, initialReview }: ReviewFormProps) {
@@ -102,7 +102,7 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6">
+    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-neutral-200 bg-neutral-100 p-5 shadow-sm sm:p-6">
       <div>
         <h3 className="font-medium text-neutral-950">
           {initialReview ? "Edit your review" : `Review ${productName}`}
@@ -144,7 +144,7 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
                 fill={value <= activeStars ? "currentColor" : "none"}
                 className={cn(
                   "size-7 transition-colors",
-                  value <= activeStars ? "text-gold" : "text-neutral-300",
+                  value <= activeStars ? "text-gold" : "text-neutral-500",
                 )}
               />
             </button>

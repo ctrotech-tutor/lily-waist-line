@@ -268,3 +268,20 @@ mobile) along with its spin utility. A subtle SVG film-grain layer
 editorial finish, and the hero copy stack uses an intentional rhythm
 (headline and subcopy grouped tighter, wider gaps before the search
 pill, pills, and proof row) so the block reads calmer.
+
+### Black-and-gold retheme (owner request, same day)
+
+The whole site moved from cream to a deep black-and-gold scheme.
+The neutral scale was inverted (low steps are now near-black panel
+surfaces, high steps are light text), porcelain/cream/blush became
+dark grounds, and the app background variables followed with
+`color-scheme: dark` for native controls. Site-wide sweeps mapped
+white surfaces to dark panels, deep bronze text to light gold steps,
+pale gold chips and gradient stops to dark bronze, and near-black
+surfaces to the bronze-black token, so cards, drawers, forms, admin,
+and checkout all join the theme without per-page rewrites. The
+homepage keeps its photo hero, now washed from the left in the dark
+ground and faded at the bottom into the page, with a dark-glass
+navbar state (`glassTop`) while unscrolled so the light nav stays
+readable on the photo. Guardrail tests now assert the dark-surface
+contrast pairs.

@@ -73,7 +73,7 @@ export function VerifyPaymentPanel({ orderId, proofs }: VerifyPaymentPanelProps)
         const pending = pendingId === proof.id;
         const isRejecting = rejectingId === proof.id;
         return (
-          <li key={proof.id} className="rounded-2xl border border-rose-100 bg-white px-4 py-3.5 shadow-card">
+          <li key={proof.id} className="rounded-2xl border border-rose-800 bg-neutral-100 px-4 py-3.5 shadow-card">
             <div className="flex flex-wrap items-center gap-3">
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold tracking-tight text-neutral-950">
@@ -84,7 +84,7 @@ export function VerifyPaymentPanel({ orderId, proofs }: VerifyPaymentPanelProps)
                   {proof.transactionRef ? ` · Ref ${proof.transactionRef}` : ""}
                 </span>
                 {proof.rejectionReason && (
-                  <span className="mt-1 block rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium leading-relaxed text-rose-900 ring-1 ring-rose-100">
+                  <span className="mt-1 block rounded-xl bg-rose-900 px-3 py-2 text-xs font-medium leading-relaxed text-rose-200 ring-1 ring-rose-100">
                     “{proof.rejectionReason}”
                   </span>
                 )}
@@ -102,7 +102,7 @@ export function VerifyPaymentPanel({ orderId, proofs }: VerifyPaymentPanelProps)
                   href={proof.signedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-rose-50 px-3.5 py-1.5 text-sm font-semibold text-rose-800 ring-1 ring-rose-200 transition-all hover:bg-rose-100"
+                  className="rounded-full bg-rose-900 px-3.5 py-1.5 text-sm font-semibold text-rose-300 ring-1 ring-rose-200 transition-all hover:bg-rose-900"
                 >
                   View proof
                 </a>
@@ -110,7 +110,7 @@ export function VerifyPaymentPanel({ orderId, proofs }: VerifyPaymentPanelProps)
             </div>
 
             {proof.status === "PENDING" && (
-              <div className="mt-4 space-y-3 border-t border-rose-100/80 pt-4">
+              <div className="mt-4 space-y-3 border-t border-rose-800/80 pt-4">
                 {isRejecting ? (
                   <div className="space-y-2">
                     <label htmlFor={`reject-reason-${proof.id}`} className="text-sm font-semibold text-neutral-900">
@@ -123,7 +123,7 @@ export function VerifyPaymentPanel({ orderId, proofs }: VerifyPaymentPanelProps)
                       rows={2}
                       maxLength={500}
                       placeholder="e.g. Amount doesn't match the order total"
-                      className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+                      className="w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
                     />
                     <div className="flex gap-2">
                       <Button
@@ -170,7 +170,7 @@ export function VerifyPaymentPanel({ orderId, proofs }: VerifyPaymentPanelProps)
                       size="sm"
                       disabled={pending}
                       onClick={() => setRejectingId(proof.id)}
-                      className="border-rose-300 text-rose-800 hover:bg-rose-50"
+                      className="border-rose-300 text-rose-300 hover:bg-rose-900"
                     >
                       <X aria-hidden /> Reject
                     </Button>

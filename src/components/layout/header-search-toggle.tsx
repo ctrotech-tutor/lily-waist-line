@@ -64,8 +64,8 @@ export function HeaderSearchToggle() {
         aria-label={open ? "Close search" : "Search"}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "flex size-11 items-center justify-center rounded-full text-neutral-800 transition-colors hover:bg-rose-50 hover:text-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
-          open && "bg-rose-50 text-rose-900",
+          "flex size-11 items-center justify-center rounded-full text-neutral-800 transition-colors hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
+          open && "bg-rose-900 text-rose-200",
         )}
       >
         <Search className="size-5" aria-hidden />
@@ -74,7 +74,7 @@ export function HeaderSearchToggle() {
         <div
           ref={panelRef}
           id={panelId}
-          className="animate-fade-in absolute right-0 top-full z-50 mt-2 w-[min(26rem,calc(100vw-2rem))] rounded-3xl bg-white/95 p-2 shadow-lift ring-1 ring-neutral-200/70 backdrop-blur"
+          className="animate-fade-in absolute right-0 top-full z-50 mt-2 w-[min(26rem,calc(100vw-2rem))] rounded-3xl bg-neutral-100/95 p-2 shadow-lift ring-1 ring-neutral-200/70 backdrop-blur"
         >
           <HeaderSearch />
         </div>

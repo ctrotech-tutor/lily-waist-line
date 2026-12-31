@@ -46,7 +46,7 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
   return (
     <article className="mx-auto max-w-3xl space-y-10">
       <header className="space-y-4 text-center">
-        <p className="flex items-center justify-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+        <p className="flex items-center justify-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
           Journal · {formatDate(post.publishedAt)}
 
@@ -78,7 +78,7 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
             className={cn(
               "text-[1.05rem] leading-[1.9] text-neutral-800",
               index === 0 &&
-                "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-6xl first-letter:font-semibold first-letter:leading-[0.85] first-letter:text-rose-800",
+                "first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-6xl first-letter:font-semibold first-letter:leading-[0.85] first-letter:text-rose-300",
             )}
           >
             {paragraph}
@@ -102,7 +102,7 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
           </Link>
           <Link
             href={ROUTES.SIZE_GUIDE}
-            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white")}
+            className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/30 bg-transparent text-white hover:bg-neutral-100/10 hover:text-white")}
           >
             Size guide
           </Link>
@@ -112,7 +112,7 @@ export default async function JournalPostPage({ params }: JournalPostPageProps) 
       <p className="text-sm">
         <Link
           href={ROUTES.JOURNAL}
-          className="inline-flex items-center gap-1.5 font-semibold text-rose-800 underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-1.5 font-semibold text-rose-300 underline-offset-4 hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden /> Back to the journal
         </Link>

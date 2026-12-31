@@ -11,7 +11,7 @@ const FULFILLMENT_STYLES: Record<string, { label: string; className: string }> =
   PROCESSING: { label: "Processing", className: "bg-sky-100 text-sky-950 ring-sky-300/70" },
   SHIPPED: { label: "Shipped", className: "bg-violet-100 text-violet-950 ring-violet-300/70" },
   DELIVERED: { label: "Delivered", className: "bg-emerald-100 text-emerald-950 ring-emerald-300/70" },
-  CANCELLED: { label: "Cancelled", className: "bg-neutral-900 text-white ring-neutral-950/40" },
+  CANCELLED: { label: "Cancelled", className: "bg-rose-900 text-white ring-neutral-950/40" },
 };
 
 export function PaymentStatusBadge({ status }: { status: string }) {

@@ -16,15 +16,15 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
   const discountedTotal = setTotal * (1 - bundle.discountPercent / 100);
 
   return (
-    <article className="brand-sheen overflow-hidden rounded-[2rem] border border-rose-200/70 bg-white shadow-card transition-shadow hover:shadow-lift">
-      <div className="flex items-center justify-between gap-3 border-b border-rose-100 bg-gradient-to-r from-rose-50 to-cream px-6 py-5">
+    <article className="brand-sheen overflow-hidden rounded-[2rem] border border-rose-700/70 bg-neutral-100 shadow-card transition-shadow hover:shadow-lift">
+      <div className="flex items-center justify-between gap-3 border-b border-rose-800 bg-gradient-to-r from-rose-900 to-cream px-6 py-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-400">
             Set bundle
           </p>
           <h3 className="mt-1 font-serif text-3xl font-medium text-neutral-950">{bundle.name}</h3>
         </div>
-        <span className="rounded-full bg-neutral-950 px-3.5 py-1.5 text-sm font-bold text-rose-50 shadow-soft">
+        <span className="rounded-full bg-rose-950 px-3.5 py-1.5 text-sm font-bold text-rose-50 shadow-soft">
           Save {bundle.discountPercent}%
         </span>
       </div>
@@ -47,7 +47,7 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 ) : (
-                  <span className="flex size-full items-center justify-center text-neutral-300">
+                  <span className="flex size-full items-center justify-center text-neutral-500">
                     <Package className="size-8" aria-hidden />
                   </span>
                 )}
@@ -100,10 +100,10 @@ export function BundleShowcase({ bundles }: { bundles: BundleSummary[] }) {
     <section className="mx-auto max-w-7xl px-5 py-20">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-rose-700">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-rose-400">
             <Sparkles className="size-4" aria-hidden /> Bundle and save
           </p>
-          <h2 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">Complete the <em className="italic text-rose-700">set</em></h2>
+          <h2 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">Complete the <em className="italic text-rose-400">set</em></h2>
           <p className="max-w-xl text-sm text-neutral-500">
             Bundle the styles in a set and the discount applies automatically when every piece
             is in your cart.

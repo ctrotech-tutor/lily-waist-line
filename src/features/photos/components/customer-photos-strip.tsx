@@ -14,12 +14,12 @@ export async function CustomerPhotosStrip({ productId }: { productId: string }) 
     <section aria-label="Customer photos" className="space-y-4">
       <div className="flex items-end justify-between gap-4">
         <h2 className="flex items-center gap-2 font-serif text-2xl tracking-tight text-neutral-950">
-          <Camera className="size-5 text-rose-700" aria-hidden />
+          <Camera className="size-5 text-rose-400" aria-hidden />
           Worn by customers
         </h2>
         <Link
           href={ROUTES.GALLERY}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-rose-400 underline-offset-4 hover:underline"
         >
           See the wall <ArrowRight className="size-4" aria-hidden />
         </Link>

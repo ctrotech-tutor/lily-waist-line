@@ -46,7 +46,7 @@ export default function ShippingPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-10">
       <div className="space-y-4">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
           Help and policies
         </p>
@@ -63,9 +63,9 @@ export default function ShippingPage() {
         {HIGHLIGHTS.map((item) => (
           <div
             key={item.label}
-            className="rounded-[1.5rem] border border-neutral-200/80 bg-white p-6 shadow-card"
+            className="rounded-[1.5rem] border border-neutral-200/80 bg-neutral-100 p-6 shadow-card"
           >
-            <span className="flex size-11 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-11 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <item.icon className="size-5" aria-hidden />
             </span>
             <p className="mt-3.5 font-serif text-xl tracking-tight text-neutral-950">

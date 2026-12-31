@@ -54,7 +54,7 @@ const FAQS: Array<{ q: string; a: React.ReactNode }> = [
     a: (
       <>
         Measure your natural waist and match it to our{" "}
-        <Link href={ROUTES.SIZE_GUIDE} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+        <Link href={ROUTES.SIZE_GUIDE} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
           size guide
         </Link>
         . For Light and Medium compression your usual clothing size is a good starting point.
@@ -81,7 +81,7 @@ const FAQS: Array<{ q: string; a: React.ReactNode }> = [
         processing once payment is verified, usually within one business day of your proof
         upload. Delivery times then depend on your carrier and destination. Full details are
         on our{" "}
-        <Link href={ROUTES.SHIPPING} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+        <Link href={ROUTES.SHIPPING} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
           shipping page
         </Link>
         .
@@ -96,7 +96,7 @@ const FAQS: Array<{ q: string; a: React.ReactNode }> = [
         delivery. Email us your order number and we will reply with return instructions.
         Shipping fees are not refundable, and return shipping is the customer&apos;s
         responsibility unless the item arrived damaged or incorrect. See our{" "}
-        <Link href={ROUTES.RETURNS} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+        <Link href={ROUTES.RETURNS} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
           returns page
         </Link>{" "}
         for the full policy.
@@ -169,12 +169,12 @@ export default function FaqPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-10">
       <div className="space-y-4">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
           Help center
         </p>
         <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-          Frequently asked <em className="italic text-rose-800">questions</em>
+          Frequently asked <em className="italic text-rose-300">questions</em>
         </h1>
         <p className="leading-relaxed text-neutral-600">
           The honest answers to the questions we hear most, especially sizing and how manual
@@ -186,7 +186,7 @@ export default function FaqPage() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-900 shadow-card transition-all hover:-translate-y-px hover:border-rose-300 hover:bg-rose-50"
+              className="rounded-full border border-rose-700 bg-neutral-100 px-4 py-2 text-sm font-semibold text-rose-200 shadow-card transition-all hover:-translate-y-px hover:border-rose-300 hover:bg-rose-900"
             >
               {link.label}
             </Link>
@@ -198,13 +198,13 @@ export default function FaqPage() {
         {FAQS.map((item) => (
           <details
             key={item.q}
-            className="group rounded-[1.5rem] border border-neutral-200/80 bg-white px-6 py-5 shadow-card transition-shadow open:shadow-soft"
+            className="group rounded-[1.5rem] border border-neutral-200/80 bg-neutral-100 px-6 py-5 shadow-card transition-shadow open:shadow-soft"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg tracking-tight text-neutral-950 [&::-webkit-details-marker]:hidden">
               {item.q}
               <span
                 aria-hidden
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800 transition-all duration-300 group-open:rotate-45 group-open:bg-rose-800 group-open:text-white"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300 transition-all duration-300 group-open:rotate-45 group-open:bg-rose-800 group-open:text-white"
               >
                 <Plus className="size-4" />
               </span>
@@ -214,9 +214,9 @@ export default function FaqPage() {
         ))}
       </div>
 
-      <div className="brand-sheen flex flex-col items-start justify-between gap-5 rounded-[2rem] border border-rose-100 bg-gradient-to-br from-rose-50 to-blush/60 px-7 py-8 shadow-soft sm:flex-row sm:items-center sm:px-9">
+      <div className="brand-sheen flex flex-col items-start justify-between gap-5 rounded-[2rem] border border-rose-800 bg-gradient-to-br from-rose-900 to-blush/60 px-7 py-8 shadow-soft sm:flex-row sm:items-center sm:px-9">
         <div className="flex items-start gap-4">
-          <span className="hidden size-12 shrink-0 items-center justify-center rounded-full bg-white text-rose-800 shadow-card sm:flex">
+          <span className="hidden size-12 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-rose-300 shadow-card sm:flex">
             <MessageCircleHeart className="size-5" aria-hidden />
           </span>
           <div>

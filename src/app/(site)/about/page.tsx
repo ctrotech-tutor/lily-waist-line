@@ -36,12 +36,12 @@ export default function AboutPage() {
     <div className="space-y-14">
       <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-5">
-          <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+          <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
             Our story
           </p>
           <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-            About <em className="italic text-rose-800">Lily</em> Waist Line
+            About <em className="italic text-rose-300">Lily</em> Waist Line
           </h1>
           <p className="text-lg leading-relaxed text-neutral-600">
             Shapewear should feel as good as it looks. That simple idea is where we started,
@@ -88,9 +88,9 @@ export default function AboutPage() {
         {VALUES.map((value) => (
           <div
             key={value.title}
-            className="rounded-[1.75rem] border border-neutral-200/80 bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+            className="rounded-[1.75rem] border border-neutral-200/80 bg-neutral-100 p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
           >
-            <span className="flex size-12 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-12 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <value.icon className="size-5" aria-hidden />
             </span>
             <h2 className="mt-4 font-serif text-xl tracking-tight text-neutral-950">
@@ -114,7 +114,7 @@ export default function AboutPage() {
           <Link href={ROUTES.FIT_FINDER} className={cn(buttonVariants({ size: "lg" }), "bg-gold-soft text-neutral-950 hover:bg-gold-soft/85")}>
             Try the fit finder
           </Link>
-          <Link href={ROUTES.SHOP} className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white")}>
+          <Link href={ROUTES.SHOP} className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/30 bg-transparent text-white hover:bg-neutral-100/10 hover:text-white")}>
             Shop trainers
           </Link>
         </div>

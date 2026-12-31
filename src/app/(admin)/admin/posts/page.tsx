@@ -25,10 +25,10 @@ export default async function AdminPostsPage() {
         description="Write fit guides and honest store notes. Published posts appear on /journal and in the sitemap for search engines. Plain paragraphs only: a blank line starts a new one."
       />
 
-      <Card className="border-rose-100/80 shadow-soft">
+      <Card className="border-rose-800/80 shadow-soft">
         <CardHeader>
           <CardTitle className="flex items-center gap-3 tracking-tight">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <BookOpen className="size-4.5" aria-hidden />
             </span>
             New post
@@ -47,7 +47,7 @@ export default async function AdminPostsPage() {
         />
       ) : (
         posts.map((post) => (
-          <Card key={post.id} className="border-rose-100/80 shadow-card">
+          <Card key={post.id} className="border-rose-800/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex flex-wrap items-center gap-2.5">
                 {post.title}
@@ -63,7 +63,7 @@ export default async function AdminPostsPage() {
                 {post.status === "PUBLISHED" && (
                   <Link
                     href={ROUTE_BUILDERS.journalPost(post.slug)}
-                    className="text-sm font-semibold text-rose-800 underline-offset-4 hover:underline"
+                    className="text-sm font-semibold text-rose-300 underline-offset-4 hover:underline"
                   >
                     View live
                   </Link>

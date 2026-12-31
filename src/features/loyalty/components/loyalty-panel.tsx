@@ -46,8 +46,8 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="brand-sheen rounded-[1.5rem] border border-rose-100 bg-gradient-to-br from-rose-50 to-blush/60 p-6 shadow-card">
-          <span className="flex size-11 items-center justify-center rounded-full bg-white text-rose-800 shadow-card"><Sparkles className="size-5" aria-hidden /></span>
+        <div className="brand-sheen rounded-[1.5rem] border border-rose-800 bg-gradient-to-br from-rose-900 to-blush/60 p-6 shadow-card">
+          <span className="flex size-11 items-center justify-center rounded-full bg-neutral-100 text-rose-300 shadow-card"><Sparkles className="size-5" aria-hidden /></span>
           <p className="mt-4 font-serif text-4xl font-semibold tracking-tight text-neutral-950">
             {summary.balance.toLocaleString()}
           </p>
@@ -55,15 +55,15 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
             Points available. 100 points equals $1.00 off merchandise.
           </p>
         </div>
-        <div className="rounded-[1.5rem] border border-neutral-200/80 bg-white p-6 shadow-card">
-          <span className="flex size-11 items-center justify-center rounded-full bg-rose-100 text-rose-800"><Users className="size-5" aria-hidden /></span>
+        <div className="rounded-[1.5rem] border border-neutral-200/80 bg-neutral-100 p-6 shadow-card">
+          <span className="flex size-11 items-center justify-center rounded-full bg-rose-900 text-rose-300"><Users className="size-5" aria-hidden /></span>
           <p className="mt-4 font-serif text-4xl font-semibold tracking-tight text-neutral-950">
             {summary.friendsJoined.toLocaleString()}
           </p>
           <p className="mt-1 text-sm text-neutral-600">Friends who joined with your code.</p>
         </div>
-        <div className="rounded-[1.5rem] border border-neutral-200/80 bg-white p-6 shadow-card">
-          <span className="flex size-11 items-center justify-center rounded-full bg-rose-100 text-rose-800"><Gift className="size-5" aria-hidden /></span>
+        <div className="rounded-[1.5rem] border border-neutral-200/80 bg-neutral-100 p-6 shadow-card">
+          <span className="flex size-11 items-center justify-center rounded-full bg-rose-900 text-rose-300"><Gift className="size-5" aria-hidden /></span>
           <p className="mt-4 font-serif text-4xl font-semibold tracking-tight text-neutral-950">
             {summary.referralBonusEarned.toLocaleString()}
           </p>
@@ -71,7 +71,7 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
         </div>
       </div>
 
-      <div className="rounded-[1.75rem] border border-rose-100/80 bg-white p-6 shadow-soft sm:p-7">
+      <div className="rounded-[1.75rem] border border-rose-800/80 bg-neutral-100 p-6 shadow-soft sm:p-7">
         <h3 className="font-serif text-2xl tracking-tight text-neutral-950">Share and earn 100 points</h3>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-600">
           Send your link to a friend. When they create an account with it and complete their
@@ -98,7 +98,7 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
         )}
       </div>
 
-      <div className="rounded-[1.75rem] border border-rose-100/80 bg-white p-6 shadow-soft sm:p-7">
+      <div className="rounded-[1.75rem] border border-rose-800/80 bg-neutral-100 p-6 shadow-soft sm:p-7">
         <h3 className="font-serif text-2xl tracking-tight text-neutral-950">Recent activity</h3>
         {summary.transactions.length === 0 ? (
           <p className="mt-3 text-sm leading-relaxed text-neutral-500">
@@ -127,7 +127,7 @@ export function LoyaltyPanel({ summary }: { summary: LoyaltySummary }) {
                   className={
                     transaction.points >= 0
                       ? "shrink-0 rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-emerald-900 ring-1 ring-emerald-200"
-                      : "shrink-0 rounded-full bg-rose-50 px-3 py-1 text-sm font-bold text-rose-900 ring-1 ring-rose-200"
+                      : "shrink-0 rounded-full bg-rose-900 px-3 py-1 text-sm font-bold text-rose-200 ring-1 ring-rose-200"
                   }
                 >
                   {formatPoints(transaction.points)} pts

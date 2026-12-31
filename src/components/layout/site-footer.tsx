@@ -39,7 +39,7 @@ const FOOTER_COLUMNS = [
 /** Storefront footer (server component) used by shop/checkout/site shells. */
 export function SiteFooter() {
   return (
-    <footer className="brand-sheen bg-neutral-950 text-neutral-300">
+    <footer className="brand-sheen bg-rose-950 text-neutral-500">
       <div className="mx-auto max-w-7xl px-5 py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -50,11 +50,11 @@ export function SiteFooter() {
               height={54}
               className="h-12 w-auto object-contain"
             />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-neutral-300">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-neutral-500">
               Waist trainers and sculptwear designed for real support, breathable
               comfort, and a fit that moves with you.
             </p>
-            <div className="mt-5 space-y-2 text-sm text-neutral-300">
+            <div className="mt-5 space-y-2 text-sm text-neutral-500">
               <p className="flex items-center gap-2">
                 <Truck className="size-4 text-gold-soft" aria-hidden />
                 Flat $10 tracked shipping on every order
@@ -76,7 +76,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-8 items-center rounded-full text-neutral-300 transition-colors hover:text-white focus-visible:text-white"
+                      className="inline-flex min-h-8 items-center rounded-full text-neutral-500 transition-colors hover:text-white focus-visible:text-white"
                     >
                       {link.label}
                     </Link>
@@ -89,7 +89,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-neutral-400 sm:flex-row">
           <p>© {new Date().getFullYear()} Lily Waist Line. All rights reserved.</p>
-          <p className="font-serif text-sm italic text-neutral-300">
+          <p className="font-serif text-sm italic text-neutral-500">
             Shape, support, and all-day comfort.
           </p>
         </div>

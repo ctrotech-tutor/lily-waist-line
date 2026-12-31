@@ -75,7 +75,7 @@ export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
         Continue with Google
       </Button>
       {error && (
-        <p className="text-center text-sm font-medium text-rose-700" role="alert">
+        <p className="text-center text-sm font-medium text-rose-400" role="alert">
           {error}
         </p>
       )}

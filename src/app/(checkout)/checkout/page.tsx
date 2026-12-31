@@ -24,11 +24,11 @@ export default async function CheckoutPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-3">
-        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-400">
           Almost yours
         </p>
         <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
-          <em className="italic text-rose-700">Checkout</em>
+          <em className="italic text-rose-400">Checkout</em>
         </h1>
         <p className="max-w-2xl text-neutral-500">
           Review your address and payment method, then place your order. Your items stay

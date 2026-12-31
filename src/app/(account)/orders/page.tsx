@@ -21,13 +21,13 @@ export default async function OrdersPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-3">
-          <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+          <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
             Orders
           </p>
           <div>
             <h2 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
-              My <em className="italic text-rose-800">orders</em>
+              My <em className="italic text-rose-300">orders</em>
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-500">
               Track payment, shipping and delivery for everything you have ordered.

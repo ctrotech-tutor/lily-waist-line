@@ -48,7 +48,7 @@ export function AccountNav() {
   return (
     <nav
       aria-label="Account"
-      className="flex gap-1.5 overflow-x-auto rounded-[1.5rem] border border-rose-100/80 bg-white p-2 shadow-card [scrollbar-width:thin] lg:flex-col lg:overflow-visible"
+      className="flex gap-1.5 overflow-x-auto rounded-[1.5rem] border border-rose-800/80 bg-neutral-100 p-2 shadow-card [scrollbar-width:thin] lg:flex-col lg:overflow-visible"
     >
       {NAV_ITEMS.map((item) => {
         const active = item.isActive(pathname);
@@ -61,7 +61,7 @@ export function AccountNav() {
               "flex min-h-11 shrink-0 items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 lg:rounded-2xl",
               active
                 ? "bg-rose-800 text-white shadow-soft"
-                : "text-neutral-700 hover:bg-rose-50 hover:text-rose-950",
+                : "text-neutral-700 hover:bg-rose-900 hover:text-rose-950",
             )}
           >
             <item.icon className="size-4 shrink-0" aria-hidden />

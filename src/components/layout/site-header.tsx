@@ -21,13 +21,13 @@ const NAV_LINKS = [
 ] as const;
 
 const NAV_LINK_CLASSES =
-  "relative py-1.5 text-sm font-semibold text-neutral-800 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-rose-600 after:transition-transform after:duration-300 hover:text-rose-900 hover:after:scale-x-100 focus-visible:text-rose-900 focus-visible:after:scale-x-100 focus-visible:outline-none";
+  "relative py-1.5 text-sm font-semibold text-neutral-800 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-rose-600 after:transition-transform after:duration-300 hover:text-rose-200 hover:after:scale-x-100 focus-visible:text-rose-200 focus-visible:after:scale-x-100 focus-visible:outline-none";
 
 /**
  * Storefront header (server component). Shows cart count for signed-in
  * users; cart page itself lands in Phase 5 (badge is live already).
  */
-export async function SiteHeader() {
+export async function SiteHeader({ glassTop = false }: { glassTop?: boolean } = {}) {
   const user = await getCurrentUser().catch(() => null);
   let cartCount = 0;
   if (user) {
@@ -36,7 +36,7 @@ export async function SiteHeader() {
 
   return (
     <>
-      <HeaderShell>
+      <HeaderShell glassTop={glassTop}>
         <div className="flex items-center justify-between gap-3 sm:gap-4">
           <Link href={ROUTES.HOME} aria-label="Lily Waist Line home" className="shrink-0">
             <Image
@@ -62,17 +62,17 @@ export async function SiteHeader() {
                 Collections
                 <ChevronDown
                   aria-hidden
-                  className="size-3.5 text-rose-700 transition-transform duration-300 group-hover:rotate-180"
+                  className="size-3.5 text-rose-400 transition-transform duration-300 group-hover:rotate-180"
                 />
               </Link>
               <div className="invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <div className="rounded-3xl bg-white p-2 shadow-lift ring-1 ring-neutral-200/70">
+                <div className="rounded-3xl bg-neutral-100 p-2 shadow-lift ring-1 ring-neutral-200/70">
                   <ul className="space-y-0.5">
                     {GOAL_COLLECTIONS.map((goal) => (
                       <li key={goal.slug}>
                         <Link
                           href={`/collections/${goal.slug}`}
-                          className="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 transition-colors hover:bg-rose-50 focus-visible:bg-rose-50 focus-visible:outline-none"
+                          className="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 transition-colors hover:bg-rose-900 focus-visible:bg-rose-900 focus-visible:outline-none"
                         >
                           <span>
                             <span className="block text-sm font-bold text-neutral-950">
@@ -82,14 +82,14 @@ export async function SiteHeader() {
                               {goal.tagline}
                             </span>
                           </span>
-                          <ArrowRight aria-hidden className="size-4 shrink-0 text-rose-600" />
+                          <ArrowRight aria-hidden className="size-4 shrink-0 text-rose-400" />
                         </Link>
                       </li>
                     ))}
                   </ul>
                   <Link
                     href={ROUTES.COLLECTIONS}
-                    className="mt-1.5 flex items-center justify-center gap-2 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-800 transition-colors hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+                    className="mt-1.5 flex items-center justify-center gap-2 rounded-2xl bg-rose-900 px-4 py-3 text-sm font-bold text-rose-300 transition-colors hover:bg-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
                   >
                     Shop all collections
                     <ArrowRight aria-hidden className="size-4" />
@@ -113,14 +113,14 @@ export async function SiteHeader() {
             <Link
               href={ROUTES.WISHLIST}
               aria-label="Wishlist"
-              className="hidden size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800 sm:flex"
+              className="hidden size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-900 focus-visible:text-rose-300 sm:flex"
             >
               <Heart className="size-5" aria-hidden />
             </Link>
             <Link
               href={ROUTES.CART}
               aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"}
-              className="relative flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800"
+              className="relative flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-900 focus-visible:text-rose-300"
             >
               <ShoppingBag className="size-5" aria-hidden />
               {cartCount > 0 && (
@@ -133,7 +133,7 @@ export async function SiteHeader() {
               <Link
                 href={ROUTES.ACCOUNT}
                 aria-label={`Your account (${user.email})`}
-                className="flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-50 focus-visible:text-rose-800"
+                className="flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-900 focus-visible:text-rose-300"
               >
                 <User className="size-5" aria-hidden />
               </Link>

@@ -78,7 +78,7 @@ export function OrderTotals({ order }: { order: OrderDetail }) {
           key={row.label}
           className={
             row.strong
-              ? "flex justify-between border-t border-rose-200 pt-3 text-lg font-semibold text-rose-950"
+              ? "flex justify-between border-t border-rose-700 pt-3 text-lg font-semibold text-rose-950"
               : "flex justify-between text-neutral-600"
           }
         >

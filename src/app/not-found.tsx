@@ -23,7 +23,7 @@ export default function NotFound() {
         priority
         className="w-44"
       />
-      <p className="font-serif text-7xl font-semibold tracking-tight text-rose-800 sm:text-8xl">
+      <p className="font-serif text-7xl font-semibold tracking-tight text-rose-300 sm:text-8xl">
         404
       </p>
       <div className="space-y-2.5">
@@ -43,7 +43,7 @@ export default function NotFound() {
           Go home
         </Link>
       </div>
-      <nav aria-label="Helpful pages" className="flex flex-wrap justify-center gap-x-5 gap-y-2 pt-2 text-sm font-semibold text-rose-800">
+      <nav aria-label="Helpful pages" className="flex flex-wrap justify-center gap-x-5 gap-y-2 pt-2 text-sm font-semibold text-rose-300">
         {HELPFUL_LINKS.map((link) => (
           <Link key={link.href} href={link.href} className="underline-offset-4 hover:underline">
             {link.label}

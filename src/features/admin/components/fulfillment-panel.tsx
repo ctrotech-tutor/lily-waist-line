@@ -103,9 +103,9 @@ export function FulfillmentPanel({
           {shipments.map((shipment) => (
             <li
               key={shipment.id}
-              className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-rose-100 bg-blush/40 px-4 py-3.5"
+              className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-rose-800 bg-blush/40 px-4 py-3.5"
             >
-              <Truck className="size-4 shrink-0 text-rose-700" aria-hidden />
+              <Truck className="size-4 shrink-0 text-rose-400" aria-hidden />
               <span className="font-semibold tracking-tight text-neutral-950">{shipment.carrier}</span>
               {shipment.trackingNumber && (
                 <span className="text-neutral-600">{shipment.trackingNumber}</span>
@@ -115,12 +115,12 @@ export function FulfillmentPanel({
                   href={shipment.trackingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-bold text-rose-800 shadow-sm ring-1 ring-rose-200 transition-all hover:bg-rose-50"
+                  className="inline-flex rounded-full bg-neutral-100 px-3 py-1 text-xs font-bold text-rose-300 shadow-sm ring-1 ring-rose-200 transition-all hover:bg-rose-900"
                 >
                   Track
                 </a>
               )}
-              <span className="ml-auto rounded-full bg-white/70 px-2.5 py-0.5 text-xs font-semibold capitalize text-neutral-500 ring-1 ring-rose-100">
+              <span className="ml-auto rounded-full bg-neutral-100/70 px-2.5 py-0.5 text-xs font-semibold capitalize text-neutral-500 ring-1 ring-rose-100">
                 {shipment.status.toLowerCase()}
                 {shipment.shippedAt
                   ? ` · ${new Date(shipment.shippedAt).toLocaleDateString("en-US")}`
@@ -150,7 +150,7 @@ export function FulfillmentPanel({
                   void handleStatus(status as Exclude<FulfillmentStatus, "PENDING">)
                 }
                 className={
-                  status === "CANCELLED" ? "border-rose-300 text-rose-800 hover:bg-rose-50" : undefined
+                  status === "CANCELLED" ? "border-rose-300 text-rose-300 hover:bg-rose-900" : undefined
                 }
               >
                 {statusPending && <Loader2 className="animate-spin" aria-hidden />}
@@ -166,7 +166,7 @@ export function FulfillmentPanel({
         )}
       </div>
 
-      <form onSubmit={handleTracking} className="space-y-4 border-t border-rose-100/80 pt-5">
+      <form onSubmit={handleTracking} className="space-y-4 border-t border-rose-800/80 pt-5">
         <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-neutral-500">
           Tracking {latestShipment && <span className="font-normal text-neutral-500">(update existing shipment)</span>}
         </h3>

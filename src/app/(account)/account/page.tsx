@@ -15,13 +15,13 @@ export default async function AccountProfilePage() {
   return (
     <div className="space-y-8">
       <div className="space-y-3">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
           Profile
         </p>
         <div>
           <h2 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
-            Profile <em className="italic text-rose-800">settings</em>
+            Profile <em className="italic text-rose-300">settings</em>
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-500">
             Manage your photo, contact details, and sign-in email.
@@ -36,10 +36,10 @@ export default async function AccountProfilePage() {
         />
       )}
 
-      <Card className="border-rose-100/80 shadow-soft">
+      <Card className="border-rose-800/80 shadow-soft">
         <CardHeader>
           <CardTitle className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-10 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <Camera className="size-4.5" aria-hidden />
             </span>
             Photo
@@ -51,10 +51,10 @@ export default async function AccountProfilePage() {
         </CardContent>
       </Card>
 
-      <Card className="border-rose-100/80 shadow-soft">
+      <Card className="border-rose-800/80 shadow-soft">
         <CardHeader>
           <CardTitle className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-10 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <UserRound className="size-4.5" aria-hidden />
             </span>
             Personal information

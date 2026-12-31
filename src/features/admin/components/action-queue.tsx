@@ -8,7 +8,7 @@ import type { ActionQueueItem } from "../queries-action-queue";
 const SEVERITY_STYLES: Record<ActionQueueItem["severity"], string> = {
   urgent: "border-red-200 bg-red-50 text-red-900",
   attention: "border-amber-200 bg-amber-50 text-amber-950",
-  info: "border-rose-200 bg-blush/60 text-rose-950",
+  info: "border-rose-700 bg-blush/60 text-rose-950",
 };
 
 const SEVERITY_LABELS: Record<ActionQueueItem["severity"], string> = {
@@ -19,10 +19,10 @@ const SEVERITY_LABELS: Record<ActionQueueItem["severity"], string> = {
 
 export function ActionQueue({ items }: { items: ActionQueueItem[] }) {
   return (
-    <Card className="border-rose-100/80 shadow-soft">
+    <Card className="border-rose-800/80 shadow-soft">
       <CardHeader>
         <CardTitle className="flex items-center gap-3 tracking-tight">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
             <ListChecks className="size-4.5" aria-hidden />
           </span>
           Action queue
@@ -46,7 +46,7 @@ export function ActionQueue({ items }: { items: ActionQueueItem[] }) {
               <li key={item.id}>
                 <Link
                   href={item.href}
-                  className="group flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-3 py-3.5 transition-colors hover:bg-rose-50/70"
+                  className="group flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-3 py-3.5 transition-colors hover:bg-rose-900/70"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
@@ -68,7 +68,7 @@ export function ActionQueue({ items }: { items: ActionQueueItem[] }) {
                     <span className="block text-xs text-neutral-500">{item.ageLabel}</span>
                   </span>
                   <ArrowRight
-                    className="size-4 text-neutral-300 transition-transform group-hover:translate-x-0.5 group-hover:text-rose-700"
+                    className="size-4 text-neutral-500 transition-transform group-hover:translate-x-0.5 group-hover:text-rose-400"
                     aria-hidden
                   />
                 </Link>

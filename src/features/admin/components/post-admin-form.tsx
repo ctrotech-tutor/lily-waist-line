@@ -121,7 +121,7 @@ export function PostAdminForm({ post, mode }: PostAdminFormProps) {
           maxLength={320}
           rows={2}
           placeholder="One or two sentences shown on the journal index and in search results."
-          className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         />
       </div>
 
@@ -135,7 +135,7 @@ export function PostAdminForm({ post, mode }: PostAdminFormProps) {
           maxLength={20000}
           rows={10}
           placeholder={"Write in plain paragraphs. Leave a blank line between paragraphs."}
-          className="w-full rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         />
         <p className="text-xs font-medium leading-relaxed text-neutral-500">{body.trim() ? body.trim().split(/\n{2,}/).filter(Boolean).length : 0} paragraphs · {body.length}/20000 characters</p>
       </div>
@@ -156,7 +156,7 @@ export function PostAdminForm({ post, mode }: PostAdminFormProps) {
             id={`${prefix}-status`}
             value={status}
             onChange={(event) => setStatus(event.target.value as Status)}
-            className="h-11 w-full rounded-2xl border border-neutral-300 bg-white px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+            className="h-11 w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
           >
             <option value="DRAFT">Draft (only visible here)</option>
             <option value="PUBLISHED">Published (live on /journal)</option>
