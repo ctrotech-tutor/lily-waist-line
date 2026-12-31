@@ -29,7 +29,7 @@ export function StarRating({ value, sizeClass = "size-4", className }: StarRatin
           fill={index <= filled ? "currentColor" : "none"}
           className={cn(
             sizeClass,
-            index <= filled ? "text-gold" : "text-neutral-300",
+            index <= filled ? "text-gold" : "text-neutral-500",
           )}
         />
       ))}

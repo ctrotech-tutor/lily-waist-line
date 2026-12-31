@@ -48,20 +48,20 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
 
   return (
     <div className="space-y-10">
-      <div className="brand-sheen grid overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card lg:grid-cols-2">
+      <div className="brand-sheen grid overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-neutral-100 shadow-card lg:grid-cols-2">
         <div className="space-y-3 p-7 sm:p-10">
-          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-400">
             Shop by goal
           </p>
           <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
             {collection.name}
           </h1>
-          <p className="text-sm font-bold text-rose-700">{collection.tagline}</p>
+          <p className="text-sm font-bold text-rose-400">{collection.tagline}</p>
           <p className="max-w-xl leading-relaxed text-neutral-600">
             {collection.description}
           </p>
           {products.length > 0 && (
-            <p className="inline-flex rounded-full bg-rose-100 px-3 py-1 text-xs font-bold text-rose-900">
+            <p className="inline-flex rounded-full bg-rose-900 px-3 py-1 text-xs font-bold text-rose-200">
               {products.length} {products.length === 1 ? "trainer" : "trainers"}
             </p>
           )}
@@ -106,13 +106,13 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
       <p className="text-sm text-neutral-500">
         <Link
           href={ROUTES.COLLECTIONS}
-          className="font-medium text-rose-700 underline-offset-4 hover:underline"
+          className="font-medium text-rose-400 underline-offset-4 hover:underline"
         >
           See all goals
         </Link>
-        <span aria-hidden className="mx-2 text-neutral-300">·</span>
+        <span aria-hidden className="mx-2 text-neutral-500">·</span>
         New here? Our{" "}
-        <Link href={ROUTES.SIZE_GUIDE} className="font-medium text-rose-700 underline-offset-4 hover:underline">
+        <Link href={ROUTES.SIZE_GUIDE} className="font-medium text-rose-400 underline-offset-4 hover:underline">
           size guide
         </Link>{" "}
         explains measuring and compression in two minutes.

@@ -91,7 +91,7 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
             className="object-cover"
           />
         ) : (
-          <span className="flex size-full items-center justify-center font-serif text-3xl font-semibold text-rose-900">
+          <span className="flex size-full items-center justify-center font-serif text-3xl font-semibold text-rose-200">
             {initials(fullName) || "?"}
           </span>
         )}
@@ -144,7 +144,7 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
                 size="sm"
                 disabled={pending !== null}
                 onClick={() => setConfirmDelete(true)}
-                className="text-rose-700 hover:bg-rose-50 hover:text-rose-800"
+                className="text-rose-400 hover:bg-rose-900 hover:text-rose-300"
               >
                 <Trash2 aria-hidden />
                 Remove

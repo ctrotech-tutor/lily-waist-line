@@ -41,7 +41,7 @@ function JsonDetails({ label, value }: { label: string; value: unknown }) {
   if (value === null || value === undefined) return null;
   return (
     <details className="mt-1">
-      <summary className="cursor-pointer text-xs font-bold text-rose-800 underline-offset-4 hover:underline">{label}</summary>
+      <summary className="cursor-pointer text-xs font-bold text-rose-300 underline-offset-4 hover:underline">{label}</summary>
       <pre className="mt-1.5 max-h-48 overflow-auto rounded-xl bg-rose-950 px-3.5 py-2.5 text-[11px] leading-relaxed text-rose-50">
         {JSON.stringify(value, null, 2)}
       </pre>
@@ -78,7 +78,7 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
   };
 
   const selectClassName =
-    "h-11 rounded-2xl border border-neutral-300 bg-white px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20";
+    "h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20";
 
   return (
     <div className="space-y-6">
@@ -88,7 +88,7 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
         description={`${result.total} recorded ${result.total === 1 ? "action" : "actions"}, newest first.`}
       />
 
-      <form method="get" action={ROUTES.ADMIN_AUDIT_LOGS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-100/80 bg-white p-3 shadow-card">
+      <form method="get" action={ROUTES.ADMIN_AUDIT_LOGS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-800/80 bg-neutral-100 p-3 shadow-card">
         <div className="relative min-w-56 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" aria-hidden />
           <Input name="q" defaultValue={filter.q} placeholder="Search entity ID or actor email…" className="pl-9" />
@@ -120,11 +120,11 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
           description="Actions across the store will appear here."
         />
       ) : (
-        <Card className="overflow-hidden border-rose-100/80 shadow-card">
+        <Card className="overflow-hidden border-rose-800/80 shadow-card">
           <CardContent className="p-0">
             <ul className="divide-y divide-rose-100/70">
               {result.logs.map((log) => (
-                <li key={log.id} className="px-5 py-3.5 transition-colors hover:bg-rose-50/50">
+                <li key={log.id} className="px-5 py-3.5 transition-colors hover:bg-rose-900/50">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="rounded-lg bg-rose-950 px-2.5 py-1 font-mono text-xs font-bold text-white shadow-sm">{log.action}</span>
                     <span className="rounded-full border border-neutral-200 bg-cream px-2.5 py-0.5 text-xs font-semibold text-neutral-700">
@@ -153,7 +153,7 @@ export default async function AdminAuditLogsPage({ searchParams }: AdminAuditLog
 
       {result.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between">
-          <span className="rounded-full border border-rose-100 bg-white px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
+          <span className="rounded-full border border-rose-800 bg-neutral-100 px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
             Page {result.page} of {result.totalPages}
           </span>
           <div className="flex gap-2">

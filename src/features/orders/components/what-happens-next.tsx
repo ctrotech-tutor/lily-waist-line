@@ -64,7 +64,7 @@ export function WhatHappensNext({ isPaid, proofUploaded }: WhatHappensNextProps)
   ];
 
   return (
-    <Card className="border-rose-100/80 shadow-soft">
+    <Card className="border-rose-800/80 shadow-soft">
       <CardHeader>
         <CardTitle className="tracking-tight">What happens next</CardTitle>
         <p className="text-sm text-neutral-500">
@@ -79,7 +79,7 @@ export function WhatHappensNext({ isPaid, proofUploaded }: WhatHappensNextProps)
                 className={cn(
                   "flex size-10 shrink-0 items-center justify-center rounded-full",
                   step.state === "done" && "bg-rose-800 text-white shadow-soft",
-                  step.state === "current" && "bg-rose-100 text-rose-800 ring-1 ring-rose-300",
+                  step.state === "current" && "bg-rose-900 text-rose-300 ring-1 ring-rose-300",
                   step.state === "upcoming" && "bg-cream text-neutral-500",
                 )}
               >
@@ -102,7 +102,7 @@ export function WhatHappensNext({ isPaid, proofUploaded }: WhatHappensNextProps)
           ))}
         </ol>
         {!isPaid && !proofUploaded && (
-          <p className="mt-6 rounded-2xl border border-rose-100 bg-blush/50 px-4 py-3.5 text-sm leading-relaxed text-neutral-700">
+          <p className="mt-6 rounded-2xl border border-rose-800 bg-blush/50 px-4 py-3.5 text-sm leading-relaxed text-neutral-700">
             Paid already but have not uploaded your screenshot yet? We will send a friendly
             reminder before your window closes, so your items stay reserved.
           </p>

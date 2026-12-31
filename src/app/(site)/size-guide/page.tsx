@@ -68,7 +68,7 @@ const CARE_NOTES = [
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+    <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
       {children}
     </p>
@@ -82,7 +82,7 @@ export default function SizeGuidePage() {
         <div className="space-y-5">
           <Eyebrow>Size guide</Eyebrow>
           <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-            Measure once, <em className="italic text-rose-800">fit beautifully</em>
+            Measure once, <em className="italic text-rose-300">fit beautifully</em>
           </h1>
           <p className="leading-relaxed text-neutral-600">
             Waist trainers are sized by your natural waist measurement, not by bra size or jean
@@ -123,7 +123,7 @@ export default function SizeGuidePage() {
           {MEASURE_STEPS.map((item) => (
             <li
               key={item.step}
-              className="rounded-[1.5rem] border border-neutral-200/80 bg-white p-6 shadow-card"
+              className="rounded-[1.5rem] border border-neutral-200/80 bg-neutral-100 p-6 shadow-card"
             >
               <span className="font-serif text-3xl italic text-gold">{item.step}</span>
               <h3 className="mt-3 font-serif text-xl tracking-tight text-neutral-950">
@@ -142,7 +142,7 @@ export default function SizeGuidePage() {
             Find your row
           </h2>
         </div>
-        <div className="overflow-hidden rounded-[1.5rem] border border-neutral-200/80 bg-white shadow-card">
+        <div className="overflow-hidden rounded-[1.5rem] border border-neutral-200/80 bg-neutral-100 shadow-card">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] text-left text-sm">
               <thead>
@@ -157,9 +157,9 @@ export default function SizeGuidePage() {
                 {SIZE_ROWS.map((row) => (
                   <tr
                     key={row.size}
-                    className="border-t border-neutral-100 transition-colors first:border-0 hover:bg-rose-50/60"
+                    className="border-t border-neutral-100 transition-colors first:border-0 hover:bg-rose-900/60"
                   >
-                    <td className="px-5 py-4 font-serif text-xl font-semibold text-rose-900">
+                    <td className="px-5 py-4 font-serif text-xl font-semibold text-rose-200">
                       {row.size}
                     </td>
                     <td className="px-5 py-4 text-neutral-700">{row.dress}</td>
@@ -171,8 +171,8 @@ export default function SizeGuidePage() {
             </table>
           </div>
         </div>
-        <div className="flex gap-4 rounded-[1.5rem] border border-rose-100 bg-blush/50 p-6">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-rose-800 shadow-card">
+        <div className="flex gap-4 rounded-[1.5rem] border border-rose-800 bg-blush/50 p-6">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-rose-300 shadow-card">
             <Ruler className="size-5" aria-hidden />
           </span>
           <p className="text-sm leading-relaxed text-neutral-700">
@@ -188,20 +188,20 @@ export default function SizeGuidePage() {
         <div className="space-y-3">
           <Eyebrow>Choosing your compression</Eyebrow>
           <h2 className="font-serif text-3xl tracking-tight text-neutral-950">
-            How firm feels <em className="italic text-rose-800">right for you</em>
+            How firm feels <em className="italic text-rose-300">right for you</em>
           </h2>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {COMPRESSIONS.map((level) => (
             <div
               key={level.name}
-              className="flex rounded-[1.75rem] border border-neutral-200/80 bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+              className="flex rounded-[1.75rem] border border-neutral-200/80 bg-neutral-100 p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
               <div className="flex flex-1 flex-col">
                 <h3 className="font-serif text-2xl tracking-tight text-neutral-950">
                   {level.name}
                 </h3>
-                <p className="mt-1 text-sm font-bold text-rose-800">{level.tagline}</p>
+                <p className="mt-1 text-sm font-bold text-rose-300">{level.tagline}</p>
                 <div className="mt-4 flex items-center gap-1.5" aria-label={`Firmness ${level.firmness} of 3`}>
                   {[1, 2, 3].map((dot) => (
                     <span
@@ -209,7 +209,7 @@ export default function SizeGuidePage() {
                       aria-hidden
                       className={cn(
                         "size-2.5 rounded-full",
-                        dot <= level.firmness ? "bg-rose-700" : "bg-rose-100",
+                        dot <= level.firmness ? "bg-rose-700" : "bg-rose-900",
                       )}
                     />
                   ))}
@@ -224,7 +224,7 @@ export default function SizeGuidePage() {
         </div>
       </section>
 
-      <section className="grid gap-8 rounded-[2rem] border border-rose-100 bg-gradient-to-br from-white to-blush/40 p-7 shadow-soft sm:p-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
+      <section className="grid gap-8 rounded-[2rem] border border-rose-800 bg-gradient-to-br from-neutral-100 to-blush/40 p-7 shadow-soft sm:p-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
         <div className="space-y-5">
           <div className="space-y-3">
             <Eyebrow>Wearing and care notes</Eyebrow>
@@ -244,7 +244,7 @@ export default function SizeGuidePage() {
           </ul>
           <p className="leading-relaxed text-neutral-700">
             Still deciding between two sizes?{" "}
-            <Link href={ROUTES.CONTACT} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+            <Link href={ROUTES.CONTACT} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
               Email us
             </Link>{" "}
             with your waist measurement, your usual size, and the compression you are eyeing.
@@ -276,7 +276,7 @@ export default function SizeGuidePage() {
           <Link href={ROUTES.SHOP} className={cn(buttonVariants({ size: "lg" }), "bg-gold-soft text-neutral-950 hover:bg-gold-soft/85")}>
             Shop waist trainers
           </Link>
-          <Link href={ROUTES.FIT_FINDER} className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white")}>
+          <Link href={ROUTES.FIT_FINDER} className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/30 bg-transparent text-white hover:bg-neutral-100/10 hover:text-white")}>
             Fit finder
           </Link>
         </div>

@@ -47,7 +47,7 @@ export function ReviewModerationRow({ review }: ReviewModerationRowProps) {
   };
 
   return (
-    <li className="px-5 py-4 transition-colors hover:bg-rose-50/50">
+    <li className="px-5 py-4 transition-colors hover:bg-rose-900/50">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <StarRating value={review.rating} sizeClass="size-3.5" />
         <span

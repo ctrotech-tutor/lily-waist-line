@@ -55,9 +55,9 @@ export function StockNotifyForm({ productId, variantId, variantLabel }: StockNot
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-3 rounded-xl bg-rose-50 px-4 py-3.5">
+    <form onSubmit={handleSubmit} className="mt-3 rounded-xl bg-rose-900 px-4 py-3.5">
       <p className="flex items-center gap-2 text-sm font-semibold text-neutral-950">
-        <BellRing className="size-4 text-rose-700" aria-hidden />
+        <BellRing className="size-4 text-rose-400" aria-hidden />
         Want us to tell you when {variantLabel ? "this combination" : "it"} is back?
       </p>
       <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
@@ -72,7 +72,7 @@ export function StockNotifyForm({ productId, variantId, variantLabel }: StockNot
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@example.com"
           autoComplete="email"
-          className="min-h-11 min-w-0 flex-1 rounded-full border border-neutral-300 bg-white px-4 text-sm shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="min-h-11 min-w-0 flex-1 rounded-full border border-neutral-300 bg-neutral-100 px-4 text-sm shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         />
         <Button type="submit" disabled={submitting} className="shrink-0">
           {submitting ? (
@@ -83,7 +83,7 @@ export function StockNotifyForm({ productId, variantId, variantLabel }: StockNot
           {submitting ? "Saving…" : "Notify me"}
         </Button>
       </div>
-      {error && <p className="mt-2 text-sm text-rose-700">{error}</p>}
+      {error && <p className="mt-2 text-sm text-rose-400">{error}</p>}
       <p className="mt-2 text-xs text-neutral-500">
         One email when it returns. No newsletters, no spam.
       </p>

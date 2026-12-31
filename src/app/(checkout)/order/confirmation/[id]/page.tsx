@@ -30,7 +30,7 @@ const PAYMENT_STATUS_STYLES: Record<string, string> = {
 const PROOF_STATUS_STYLES: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-900",
   VERIFIED: "bg-emerald-100 text-emerald-900",
-  REJECTED: "bg-rose-100 text-rose-900",
+  REJECTED: "bg-rose-900 text-rose-200",
 };
 
 interface ConfirmationPageProps {
@@ -62,11 +62,11 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-3 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-gold-soft/50 text-rose-800 ring-1 ring-gold-soft">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-gold-soft/50 text-rose-300 ring-1 ring-gold-soft">
           <BadgeCheck className="size-9" aria-hidden />
         </span>
         <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
-          Order placed. <em className="italic text-rose-700">Thank you!</em>
+          Order placed. <em className="italic text-rose-400">Thank you!</em>
         </h1>
         <p className="text-sm text-neutral-500">
           Order <span className="font-semibold text-neutral-900">{String(order.orderNumber)}</span>{" "}
@@ -83,7 +83,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
       </div>
 
       {paymentStatus !== "PAID" && (
-        <Card className="brand-sheen border-rose-200/80 shadow-soft">
+        <Card className="brand-sheen border-rose-700/80 shadow-soft">
           <CardHeader>
             <CardTitle>Complete your payment</CardTitle>
           </CardHeader>
@@ -101,7 +101,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
                   href={String(order.paymentUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-rose-700 underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 font-medium text-rose-400 underline-offset-4 hover:underline"
                 >
                   Open {isPaypal ? "PayPal" : "Cash App"} <ExternalLink className="size-3.5" aria-hidden />
                 </a>
@@ -240,7 +240,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
                           href={proof.signedUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-rose-700 underline-offset-4 hover:underline"
+                          className="font-medium text-rose-400 underline-offset-4 hover:underline"
                         >
                           View
                         </a>

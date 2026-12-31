@@ -30,12 +30,12 @@ export default async function JournalPage() {
     <div className="space-y-12">
       <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-4">
-          <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+          <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
             Journal
           </p>
           <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-            Notes on fit, fabric, and <em className="italic text-rose-800">how we work</em>
+            Notes on fit, fabric, and <em className="italic text-rose-300">how we work</em>
           </h1>
           <p className="max-w-lg leading-relaxed text-neutral-600">
             Short, honest guides from the team: how to measure, how compression levels really
@@ -56,8 +56,8 @@ export default async function JournalPage() {
       </section>
 
       {posts.length === 0 ? (
-        <div className="brand-sheen flex flex-col items-center gap-5 rounded-[2rem] border border-rose-100 bg-gradient-to-br from-white to-blush/50 px-6 py-16 text-center shadow-soft">
-          <span className="flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+        <div className="brand-sheen flex flex-col items-center gap-5 rounded-[2rem] border border-rose-800 bg-gradient-to-br from-neutral-100 to-blush/50 px-6 py-16 text-center shadow-soft">
+          <span className="flex size-16 items-center justify-center rounded-full bg-rose-900 text-rose-300">
             <BookOpen className="size-7" aria-hidden />
           </span>
           <div className="space-y-2">
@@ -71,7 +71,7 @@ export default async function JournalPage() {
           </div>
           <Link
             href={ROUTES.SIZE_GUIDE}
-            className="text-sm font-bold text-rose-800 underline-offset-4 hover:underline"
+            className="text-sm font-bold text-rose-300 underline-offset-4 hover:underline"
           >
             Read the size guide
           </Link>
@@ -81,7 +81,7 @@ export default async function JournalPage() {
           {featured && (
             <Link
               href={ROUTE_BUILDERS.journalPost(featured.slug)}
-              className="group grid overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift lg:grid-cols-2"
+              className="group grid overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-neutral-100 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift lg:grid-cols-2"
             >
               {featured.coverImageUrl ? (
                 <span className="block overflow-hidden">
@@ -95,21 +95,21 @@ export default async function JournalPage() {
                   />
                 </span>
               ) : (
-                <span className="brand-sheen flex aspect-[16/10] items-center justify-center bg-blush text-rose-800 lg:aspect-auto lg:min-h-72">
+                <span className="brand-sheen flex aspect-[16/10] items-center justify-center bg-blush text-rose-300 lg:aspect-auto lg:min-h-72">
                   <BookOpen className="size-12" aria-hidden />
                 </span>
               )}
               <span className="flex flex-col justify-center px-7 py-8 sm:px-10">
-                <span className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-rose-700">
+                <span className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-rose-400">
                   Latest · {formatDate(featured.publishedAt)}
                 </span>
-                <span className="mt-3 font-serif text-3xl leading-tight tracking-tight text-neutral-950 transition-colors group-hover:text-rose-900">
+                <span className="mt-3 font-serif text-3xl leading-tight tracking-tight text-neutral-950 transition-colors group-hover:text-rose-200">
                   {featured.title}
                 </span>
                 <span className="mt-3 line-clamp-3 leading-relaxed text-neutral-600">
                   {featured.excerpt}
                 </span>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-rose-800">
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-rose-300">
                   Read the entry
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
@@ -123,7 +123,7 @@ export default async function JournalPage() {
                 <Link
                   key={post.id}
                   href={ROUTE_BUILDERS.journalPost(post.slug)}
-                  className="group flex flex-col overflow-hidden rounded-[1.5rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                  className="group flex flex-col overflow-hidden rounded-[1.5rem] border border-neutral-200/80 bg-neutral-100 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
                   {post.coverImageUrl ? (
                     <span className="block overflow-hidden">
@@ -137,21 +137,21 @@ export default async function JournalPage() {
                       />
                     </span>
                   ) : (
-                    <span className="brand-sheen flex aspect-[16/9] w-full items-center justify-center bg-blush text-rose-800">
+                    <span className="brand-sheen flex aspect-[16/9] w-full items-center justify-center bg-blush text-rose-300">
                       <BookOpen className="size-9" aria-hidden />
                     </span>
                   )}
                   <span className="flex flex-1 flex-col px-6 py-5">
-                    <span className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-rose-700">
+                    <span className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-rose-400">
                       {formatDate(post.publishedAt)}
                     </span>
-                    <span className="mt-2 font-serif text-xl leading-snug tracking-tight text-neutral-950 transition-colors group-hover:text-rose-900">
+                    <span className="mt-2 font-serif text-xl leading-snug tracking-tight text-neutral-950 transition-colors group-hover:text-rose-200">
                       {post.title}
                     </span>
                     <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-neutral-600">
                       {post.excerpt}
                     </span>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-rose-800">
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-rose-300">
                       Read
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                     </span>

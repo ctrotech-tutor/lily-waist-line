@@ -39,7 +39,7 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-10">
       <div className="space-y-4">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
           Help and policies
         </p>

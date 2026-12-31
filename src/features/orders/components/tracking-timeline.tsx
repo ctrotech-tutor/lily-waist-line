@@ -85,7 +85,7 @@ export function TrackingTimeline({ order }: TrackingTimelineProps) {
               aria-hidden
               className={cn(
                 "absolute left-[17px] top-10 h-[calc(100%-40px)] w-0.5 rounded-full",
-                step.state === "done" ? "bg-rose-700" : "bg-rose-100",
+                step.state === "done" ? "bg-rose-700" : "bg-rose-900",
               )}
             />
           )}
@@ -94,8 +94,8 @@ export function TrackingTimeline({ order }: TrackingTimelineProps) {
               "relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full ring-1",
               step.state === "done" && "bg-rose-800 text-white shadow-soft ring-rose-800",
               step.state === "current" &&
-                "bg-white text-rose-800 ring-2 ring-rose-700 motion-safe:animate-pulse",
-              step.state === "upcoming" && "bg-white text-neutral-300 ring-neutral-200",
+                "bg-neutral-100 text-rose-300 ring-2 ring-rose-700 motion-safe:animate-pulse",
+              step.state === "upcoming" && "bg-neutral-100 text-neutral-500 ring-neutral-200",
             )}
           >
             {step.state === "done" ? (

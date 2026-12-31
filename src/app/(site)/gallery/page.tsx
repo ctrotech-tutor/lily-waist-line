@@ -24,12 +24,12 @@ export default async function GalleryPage() {
   return (
     <div className="space-y-12">
       <div className="max-w-2xl space-y-4">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
           Customer photos
         </p>
         <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-          Worn by <em className="italic text-rose-800">customers</em> like you
+          Worn by <em className="italic text-rose-300">customers</em> like you
         </h1>
         <p className="leading-relaxed text-neutral-600">
           Every photo here comes from a delivered order and was reviewed by our team before
@@ -54,7 +54,7 @@ export default async function GalleryPage() {
             {photos.map((photo) => (
               <figure
                 key={photo.id}
-                className="group break-inside-avoid overflow-hidden rounded-[1.5rem] border border-neutral-200/80 bg-white shadow-card transition-shadow duration-300 hover:shadow-lift"
+                className="group break-inside-avoid overflow-hidden rounded-[1.5rem] border border-neutral-200/80 bg-neutral-100 shadow-card transition-shadow duration-300 hover:shadow-lift"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden">
                   <Image
@@ -76,7 +76,7 @@ export default async function GalleryPage() {
                   {photo.productSlug && (
                     <Link
                       href={ROUTE_BUILDERS.product(photo.productId, photo.productSlug)}
-                      className="mt-2 block truncate text-sm font-semibold text-rose-800 underline-offset-4 hover:underline"
+                      className="mt-2 block truncate text-sm font-semibold text-rose-300 underline-offset-4 hover:underline"
                     >
                       {photo.productName}
                     </Link>

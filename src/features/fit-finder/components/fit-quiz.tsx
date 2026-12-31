@@ -87,8 +87,8 @@ function OptionCard({
       className={cn(
         "w-full rounded-[1.35rem] border px-5 py-4 text-left transition-all duration-200 hover:-translate-y-px",
         selected
-          ? "border-rose-700 bg-rose-50 shadow-card ring-1 ring-rose-700/25"
-          : "border-neutral-200 bg-white shadow-card hover:border-rose-300 hover:shadow-soft",
+          ? "border-rose-700 bg-rose-900 shadow-card ring-1 ring-rose-700/25"
+          : "border-neutral-200 bg-neutral-100 shadow-card hover:border-rose-300 hover:shadow-soft",
       )}
     >
       <span className="flex items-start justify-between gap-3">
@@ -102,7 +102,7 @@ function OptionCard({
             "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors",
             selected
               ? "border-rose-800 bg-rose-800 text-white"
-              : "border-neutral-300 bg-white text-transparent",
+              : "border-neutral-300 bg-neutral-100 text-transparent",
           )}
         >
           <Check className="size-3.5" />
@@ -189,18 +189,18 @@ export function FitQuiz() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-[2rem] border border-rose-100 bg-white p-6 shadow-soft sm:p-8">
+    <div className="mx-auto w-full max-w-2xl rounded-[2rem] border border-rose-800 bg-neutral-100 p-6 shadow-soft sm:p-8">
       <div className="mb-6">
-        <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-rose-800">
+        <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.16em] text-rose-300">
           <span>
             Step {step + 1} of {TOTAL_STEPS}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="size-3.5 text-rose-700" aria-hidden />
+            <Sparkles className="size-3.5 text-rose-400" aria-hidden />
             About 30 seconds
           </span>
         </div>
-        <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-rose-100">
+        <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-rose-900">
           <div
             className="h-full rounded-full bg-rose-700 transition-all duration-300"
             style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }}
@@ -242,10 +242,10 @@ export function FitQuiz() {
           ))}
 
         {step === 3 && (
-          <div className="space-y-5 rounded-[1.35rem] border border-rose-100 bg-blush/40 px-5 py-5">
+          <div className="space-y-5 rounded-[1.35rem] border border-rose-800 bg-blush/40 px-5 py-5">
             <div>
               <label htmlFor="fit-waist" className="flex items-center gap-2 text-sm font-semibold text-neutral-950">
-                <Ruler className="size-4 text-rose-700" aria-hidden />
+                <Ruler className="size-4 text-rose-400" aria-hidden />
                 Waist measurement in inches
               </label>
               <p className="mt-1 text-sm leading-relaxed text-neutral-600">
@@ -262,9 +262,9 @@ export function FitQuiz() {
                 value={waist}
                 onChange={(event) => handleWaistChange(event.target.value)}
                 placeholder="e.g. 30"
-                className="mt-3 w-full max-w-44 rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-base shadow-card outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+                className="mt-3 w-full max-w-44 rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-base shadow-card outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
               />
-              {waistError && <p className="mt-2 text-sm text-rose-700">{waistError}</p>}
+              {waistError && <p className="mt-2 text-sm text-rose-400">{waistError}</p>}
             </div>
 
             <div>
@@ -280,7 +280,7 @@ export function FitQuiz() {
                       "min-w-14 rounded-full border px-4 py-3 text-sm font-bold transition-all hover:-translate-y-px",
                       usualSize === size
                         ? "border-rose-800 bg-rose-800 text-white shadow-soft"
-                        : "border-neutral-300 bg-white text-neutral-800 hover:border-rose-400 hover:text-rose-900",
+                        : "border-neutral-300 bg-neutral-100 text-neutral-800 hover:border-rose-400 hover:text-rose-200",
                     )}
                   >
                     {size}

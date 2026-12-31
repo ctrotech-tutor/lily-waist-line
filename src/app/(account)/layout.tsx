@@ -33,7 +33,7 @@ export default async function AccountLayout({
 
   return (
     <div className="min-h-screen bg-porcelain">
-      <header className="sticky top-0 z-40 border-b border-rose-100/80 bg-white/85 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-rose-800/80 bg-neutral-100/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
           <Link href={ROUTES.HOME} aria-label="Lily Waist Line home">
             <Image
@@ -60,9 +60,9 @@ export default async function AccountLayout({
       <div className="mx-auto max-w-6xl px-5 py-8 lg:py-12">
         <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
           <aside className="space-y-4 self-start lg:sticky lg:top-24">
-            <div className="brand-sheen rounded-[1.75rem] border border-rose-100 bg-gradient-to-br from-white to-blush/50 p-5 shadow-card">
+            <div className="brand-sheen rounded-[1.75rem] border border-rose-800 bg-gradient-to-br from-neutral-100 to-blush/50 p-5 shadow-card">
               <div className="flex items-center gap-3.5">
-                <span className="relative flex size-13 shrink-0 items-center justify-center overflow-hidden rounded-full bg-rose-100 font-serif text-lg font-semibold text-rose-900 ring-2 ring-gold-soft/70">
+                <span className="relative flex size-13 shrink-0 items-center justify-center overflow-hidden rounded-full bg-rose-900 font-serif text-lg font-semibold text-rose-200 ring-2 ring-gold-soft/70">
                   {user.avatarUrl ? (
                     <Image
                       src={user.avatarUrl}
@@ -82,7 +82,7 @@ export default async function AccountLayout({
                   <span className="block truncate text-xs text-neutral-500">{user.email}</span>
                 </span>
               </div>
-              <div className="mt-4 border-t border-rose-100/80 pt-3.5">
+              <div className="mt-4 border-t border-rose-800/80 pt-3.5">
                 {user.emailVerified ? (
                   <Badge variant="gold">
                     <BadgeCheck className="size-3.5" aria-hidden /> Email verified

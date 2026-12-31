@@ -69,7 +69,7 @@ export function PhotoModerationRow({ photo }: { photo: AdminPhotoListItem }) {
   if (deleted) return null;
 
   return (
-    <li className="flex gap-4 px-5 py-4 transition-colors hover:bg-rose-50/50">
+    <li className="flex gap-4 px-5 py-4 transition-colors hover:bg-rose-900/50">
       <Image
         src={photo.imageUrl}
         alt={photo.caption ?? photo.productName}

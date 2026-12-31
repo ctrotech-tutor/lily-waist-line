@@ -19,7 +19,7 @@ export default function Error({
       <Image src="/logo-gold.png" alt="Lily Waist Line" width={900} height={455} className="w-44" />
       <div className="space-y-2.5">
         <h1 className="font-serif text-4xl tracking-tight text-neutral-950">
-          Something went <em className="italic text-rose-800">wrong</em>
+          Something went <em className="italic text-rose-300">wrong</em>
         </h1>
         <p className="leading-relaxed text-neutral-500">
           Something went wrong on our end. Please try again, and if it keeps happening, contact

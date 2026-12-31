@@ -30,11 +30,11 @@ export default async function CollectionsPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-3">
-        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-400">
           Collections
         </p>
         <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
-          Shop by <em className="italic text-rose-700">goal</em>
+          Shop by <em className="italic text-rose-400">goal</em>
         </h1>
         <p className="max-w-2xl leading-relaxed text-neutral-500">
           Start with what your body needs, not just a size chart. Pick a goal and every trainer
@@ -56,7 +56,7 @@ export default async function CollectionsPage() {
             <Link
               key={collection.slug}
               href={ROUTE_BUILDERS.collection(collection.slug)}
-              className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+              className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-neutral-100 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
               <span className="relative block aspect-[16/10] overflow-hidden bg-blush">
                 <Image
@@ -69,13 +69,13 @@ export default async function CollectionsPage() {
               </span>
               <span className="block flex-1 p-6">
                 <h2 className="font-serif text-3xl font-medium text-neutral-950">{collection.name}</h2>
-                <span className="mt-1 block text-sm font-bold text-rose-700">{collection.tagline}</span>
+                <span className="mt-1 block text-sm font-bold text-rose-400">{collection.tagline}</span>
                 <span className="mt-3 line-clamp-3 block text-sm leading-relaxed text-neutral-600">
                   {collection.description}
                 </span>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-neutral-950">
                   {count > 0 ? `Shop ${count} ${count === 1 ? "trainer" : "trainers"}` : "Explore"}
-                  <ArrowRight className="size-4 text-rose-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  <ArrowRight className="size-4 text-rose-400 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </span>
               </span>
             </Link>
@@ -85,7 +85,7 @@ export default async function CollectionsPage() {
       </Reveal>
 
       <Reveal>
-      <div className="brand-sheen grid overflow-hidden rounded-[2.5rem] bg-neutral-950 text-white shadow-lift lg:grid-cols-2">
+      <div className="brand-sheen grid overflow-hidden rounded-[2.5rem] bg-rose-950 text-white shadow-lift lg:grid-cols-2">
         <div className="relative min-h-56">
           <Image
             src="/images/brand/lifestyle-fit.jpg"
@@ -102,7 +102,7 @@ export default async function CollectionsPage() {
           <h2 className="font-serif text-4xl font-medium leading-tight">
             Not sure which goal <em className="italic text-rose-300">fits?</em>
           </h2>
-          <p className="max-w-md leading-relaxed text-neutral-300">
+          <p className="max-w-md leading-relaxed text-neutral-500">
             Answer three quick questions and we will match you with a trainer, a compression
             level, and a size. Takes about 30 seconds.
           </p>

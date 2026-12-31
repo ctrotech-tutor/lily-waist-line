@@ -33,7 +33,7 @@ export function Pagination({ filters, totalPages }: PaginationProps) {
       {current > 1 ? (
         <Link
           href={pageHref(filters, current - 1)}
-          className={cn(linkClassName, "border-neutral-300 bg-white text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900")}
+          className={cn(linkClassName, "border-neutral-300 bg-neutral-100 text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-900 hover:text-rose-200")}
         >
           Previous
         </Link>
@@ -52,7 +52,7 @@ export function Pagination({ filters, totalPages }: PaginationProps) {
             linkClassName,
             page === current
               ? "border-rose-800 bg-rose-800 text-white shadow-soft"
-              : "border-neutral-300 bg-white text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900",
+              : "border-neutral-300 bg-neutral-100 text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-900 hover:text-rose-200",
           )}
         >
           {page}
@@ -62,7 +62,7 @@ export function Pagination({ filters, totalPages }: PaginationProps) {
       {current < totalPages ? (
         <Link
           href={pageHref(filters, current + 1)}
-          className={cn(linkClassName, "border-neutral-300 bg-white text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900")}
+          className={cn(linkClassName, "border-neutral-300 bg-neutral-100 text-neutral-800 hover:-translate-y-px hover:border-rose-300 hover:bg-rose-900 hover:text-rose-200")}
         >
           Next
         </Link>

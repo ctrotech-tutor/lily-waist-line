@@ -30,7 +30,7 @@ export default async function AdminLayout({
 
   return (
     <div className="min-h-screen bg-porcelain">
-      <header className="sticky top-0 z-40 border-b border-rose-100/80 bg-white/85 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-rose-800/80 bg-neutral-100/85 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5">
           <Link href={ROUTES.ADMIN} aria-label="Lily Waist Line admin dashboard" className="flex items-center gap-3">
             <Image

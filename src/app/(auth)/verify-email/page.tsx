@@ -42,12 +42,12 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
     <div className="space-y-8">
       <div className="space-y-4 text-center">
         <div className="flex justify-center">
-          <span className="flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-800 ring-4 ring-rose-50">
+          <span className="flex size-16 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-4 ring-rose-50">
             <MailCheck className="size-7" aria-hidden />
           </span>
         </div>
         <h1 className="font-serif text-4xl tracking-tight text-neutral-950">
-          Check your <em className="italic text-rose-800">inbox</em>
+          Check your <em className="italic text-rose-300">inbox</em>
         </h1>
         <p className="text-[0.95rem] leading-relaxed text-neutral-600">
           {knownEmail ? (
@@ -65,7 +65,7 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
         </p>
       </div>
 
-      <ol className="space-y-2.5 rounded-[1.5rem] border border-rose-100 bg-white/80 p-5 shadow-card backdrop-blur">
+      <ol className="space-y-2.5 rounded-[1.5rem] border border-rose-800 bg-neutral-100/80 p-5 shadow-card backdrop-blur">
         {VERIFY_STEPS.map((item) => (
           <li key={item.step} className="flex items-center gap-3.5 text-sm text-neutral-700">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gold-soft/70 font-serif text-base font-semibold italic text-neutral-900">
@@ -84,7 +84,7 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
 
       <p className="text-center text-sm text-neutral-500">
         Finished verifying?{" "}
-        <Link href={ROUTES.LOGIN} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+        <Link href={ROUTES.LOGIN} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
           Sign in
         </Link>
       </p>

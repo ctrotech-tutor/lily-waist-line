@@ -11,12 +11,12 @@ const buttonVariants = cva(
         default:
           "bg-rose-700 text-rose-50 shadow-soft hover:-translate-y-px hover:bg-rose-800 hover:shadow-lift",
         secondary:
-          "bg-neutral-950 text-neutral-50 shadow-soft hover:-translate-y-px hover:bg-neutral-800 hover:shadow-lift",
+          "bg-rose-950 text-rose-50 shadow-soft hover:-translate-y-px hover:bg-rose-900 hover:shadow-lift",
         outline:
-          "border border-neutral-300 bg-white/80 text-neutral-900 shadow-card backdrop-blur hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900",
-        ghost: "text-neutral-700 hover:bg-rose-50 hover:text-rose-900",
+          "border border-neutral-300 bg-neutral-100/80 text-neutral-900 shadow-card backdrop-blur hover:border-rose-300 hover:bg-rose-900 hover:text-rose-200",
+        ghost: "text-neutral-700 hover:bg-rose-900 hover:text-rose-200",
         destructive: "bg-red-600 text-white shadow-sm hover:bg-red-700",
-        link: "text-rose-700 underline-offset-4 hover:underline",
+        link: "text-rose-400 underline-offset-4 hover:underline",
       },
       size: {
         default: "h-11 px-6",

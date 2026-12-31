@@ -33,14 +33,14 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "brand-sheen flex flex-col items-center gap-4 rounded-[2rem] border border-dashed border-rose-300 bg-gradient-to-br from-white to-blush/50 text-center shadow-card",
+        "brand-sheen flex flex-col items-center gap-4 rounded-[2rem] border border-dashed border-rose-300 bg-gradient-to-br from-neutral-100 to-blush/50 text-center shadow-card",
         compact ? "px-6 py-9" : "px-6 py-16",
         className,
       )}
     >
       <span
         className={cn(
-          "flex items-center justify-center rounded-full bg-rose-100 text-rose-800 shadow-card",
+          "flex items-center justify-center rounded-full bg-rose-900 text-rose-300 shadow-card",
           compact ? "size-12" : "size-14",
         )}
       >

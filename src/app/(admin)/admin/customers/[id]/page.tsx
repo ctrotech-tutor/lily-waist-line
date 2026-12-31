@@ -46,7 +46,7 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
       <div>
         <Link
           href={ROUTES.ADMIN_CUSTOMERS}
-          className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-800 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-50"
+          className="inline-flex items-center gap-1 rounded-full border border-rose-700 bg-neutral-100 px-4 py-2 text-sm font-semibold text-rose-300 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-900"
         >
           <ChevronLeft className="size-4" aria-hidden /> All customers
         </Link>
@@ -94,10 +94,10 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
-        <Card className="overflow-hidden border-rose-100/80 shadow-card">
+        <Card className="overflow-hidden border-rose-800/80 shadow-card">
           <CardHeader>
             <CardTitle className="flex items-center gap-3 tracking-tight">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                 <ShoppingBag className="size-4.5" aria-hidden />
               </span>
               Order history
@@ -112,7 +112,7 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
                   <li key={order.id}>
                     <Link
                       href={`/admin/orders/${order.id}`}
-                      className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-50/60"
+                      className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-900/60"
                     >
                       <span className="font-semibold text-neutral-950">{order.orderNumber}</span>
                       <span className="text-xs text-neutral-500">
@@ -138,10 +138,10 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
           </CardContent>
         </Card>
 
-        <Card className="border-rose-100/80 shadow-card">
+        <Card className="border-rose-800/80 shadow-card">
           <CardHeader>
             <CardTitle className="flex items-center gap-3 tracking-tight">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                 <MapPin className="size-4.5" aria-hidden />
               </span>
               Addresses
@@ -152,7 +152,7 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
               <p className="text-sm text-neutral-500">No saved addresses.</p>
             ) : (
               customer.addresses.map((address) => (
-                <div key={address.id} className="rounded-2xl border border-rose-100 bg-blush/40 px-4 py-3.5 text-sm">
+                <div key={address.id} className="rounded-2xl border border-rose-800 bg-blush/40 px-4 py-3.5 text-sm">
                   <p className="font-medium text-neutral-950">
                     {address.label ? `${address.label} · ` : ""}
                     {address.firstName} {address.lastName}
@@ -176,10 +176,10 @@ export default async function AdminCustomerDetailPage({ params }: AdminCustomerD
         </Card>
 
         <div className="space-y-6">
-          <Card className="border-rose-100/80 shadow-card">
+          <Card className="border-rose-800/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-3 tracking-tight">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                   <Sparkles className="size-4.5" aria-hidden />
                 </span>
                 Loyalty

@@ -43,14 +43,14 @@ export function AuthShell({
             className="object-cover object-[62%_center]"
           />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-rose-950/30 via-transparent to-porcelain/60" />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-rose-950/75 via-rose-950/5 to-white/10" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-rose-950/75 via-rose-950/5 to-neutral-100/10" />
 
           <div className="absolute inset-0 flex flex-col justify-between p-10 xl:p-14">
             <div className="relative z-10">
               <Link
                 href={ROUTES.HOME}
                 aria-label="Lily Waist Line home"
-                className="inline-flex rounded-full bg-white/85 px-5 py-2.5 shadow-soft backdrop-blur transition-transform duration-200 hover:-translate-y-px"
+                className="inline-flex rounded-full bg-neutral-100/85 px-5 py-2.5 shadow-soft backdrop-blur transition-transform duration-200 hover:-translate-y-px"
               >
                 <Image
                   src="/logo-gold.png"

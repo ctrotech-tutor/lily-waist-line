@@ -64,8 +64,8 @@ export function CustomerLoyaltyPanel({
 
   return (
     <div className="space-y-5">
-      <div className="brand-sheen rounded-[1.35rem] border border-rose-100 bg-rose-50/80 px-5 py-5 shadow-card">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-800">
+      <div className="brand-sheen rounded-[1.35rem] border border-rose-800 bg-rose-900/80 px-5 py-5 shadow-card">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-300">
           <Sparkles className="size-4" aria-hidden /> Current balance
         </p>
         <p className="mt-2 font-serif text-4xl tracking-tight text-neutral-950">
@@ -92,7 +92,7 @@ export function CustomerLoyaltyPanel({
         </div>
       </dl>
 
-      <form onSubmit={handleSubmit} className="space-y-4 border-t border-rose-100/80 pt-5">
+      <form onSubmit={handleSubmit} className="space-y-4 border-t border-rose-800/80 pt-5">
         <div className="space-y-1.5">
           <Label htmlFor="points-delta">Adjust points</Label>
           <Input
@@ -125,14 +125,14 @@ export function CustomerLoyaltyPanel({
         </Button>
       </form>
 
-      <div className="border-t border-rose-100/80 pt-5">
+      <div className="border-t border-rose-800/80 pt-5">
         <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-neutral-500">Recent point activity</h3>
         {loyalty.transactions.length === 0 ? (
           <p className="mt-3 rounded-2xl bg-blush/40 px-4 py-3 text-sm text-neutral-500 ring-1 ring-rose-100">No loyalty transactions yet.</p>
         ) : (
           <ul className="mt-3 space-y-2.5">
             {loyalty.transactions.slice(0, 8).map((tx) => (
-              <li key={tx.id} className="flex items-start justify-between gap-3 rounded-2xl border border-rose-100/80 bg-white px-4 py-3 text-sm shadow-sm">
+              <li key={tx.id} className="flex items-start justify-between gap-3 rounded-2xl border border-rose-800/80 bg-neutral-100 px-4 py-3 text-sm shadow-sm">
                 <span>
                   <span className="font-semibold tracking-tight text-neutral-950">{tx.type.replaceAll("_", " ")}</span>
                   <span className="mt-0.5 block text-xs leading-relaxed text-neutral-500">
@@ -140,7 +140,7 @@ export function CustomerLoyaltyPanel({
                     {tx.note ? ` · ${tx.note}` : ""}
                   </span>
                 </span>
-                <span className={`rounded-full px-3 py-1 font-serif text-base font-bold shadow-sm ring-1 ring-inset ${tx.points >= 0 ? "bg-emerald-50 text-emerald-800 ring-emerald-200" : "bg-rose-50 text-rose-800 ring-rose-200"}`}>
+                <span className={`rounded-full px-3 py-1 font-serif text-base font-bold shadow-sm ring-1 ring-inset ${tx.points >= 0 ? "bg-emerald-50 text-emerald-800 ring-emerald-200" : "bg-rose-900 text-rose-300 ring-rose-200"}`}>
                   {tx.points >= 0 ? "+" : ""}
                   {tx.points.toLocaleString()}
                 </span>

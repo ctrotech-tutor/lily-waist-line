@@ -49,7 +49,7 @@ export default async function AdminReviewsPage({ searchParams }: AdminReviewsPag
           description="Reviews appear here after a customer writes their first one."
         />
       ) : (
-        <Card className="overflow-hidden border-rose-100/80 shadow-card">
+        <Card className="overflow-hidden border-rose-800/80 shadow-card">
           <CardContent className="p-0">
             <ul className="divide-y divide-rose-100/70">
               {result.reviews.map((review) => (
@@ -62,7 +62,7 @@ export default async function AdminReviewsPage({ searchParams }: AdminReviewsPag
 
       {result.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between">
-          <span className="rounded-full border border-rose-100 bg-white px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
+          <span className="rounded-full border border-rose-800 bg-neutral-100 px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
             Page {result.page} of {result.totalPages}
           </span>
           <div className="flex gap-2">

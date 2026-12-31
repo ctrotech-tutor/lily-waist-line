@@ -17,7 +17,7 @@ export default async function NewProductPage() {
       <div>
         <Link
           href={ROUTES.ADMIN_PRODUCTS}
-          className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-800 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-50"
+          className="inline-flex items-center gap-1 rounded-full border border-rose-700 bg-neutral-100 px-4 py-2 text-sm font-semibold text-rose-300 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-900"
         >
           <ChevronLeft className="size-4" aria-hidden /> All products
         </Link>

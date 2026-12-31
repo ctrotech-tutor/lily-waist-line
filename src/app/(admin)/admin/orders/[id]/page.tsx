@@ -49,7 +49,7 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
       <div>
         <Link
           href={ROUTES.ADMIN_ORDERS}
-          className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-800 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-50"
+          className="inline-flex items-center gap-1 rounded-full border border-rose-700 bg-neutral-100 px-4 py-2 text-sm font-semibold text-rose-300 shadow-card transition-all duration-200 hover:-translate-y-px hover:bg-rose-900"
         >
           <ChevronLeft className="size-4" aria-hidden /> All orders
         </Link>
@@ -65,10 +65,10 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
 
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">
-          <Card className="border-rose-100/80 shadow-soft">
+          <Card className="border-rose-800/80 shadow-soft">
             <CardHeader>
               <CardTitle className="flex items-center gap-3 tracking-tight">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                   <CreditCard className="size-4.5" aria-hidden />
                 </span>
                 Payment proofs
@@ -88,10 +88,10 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
             </CardContent>
           </Card>
 
-          <Card className="border-rose-100/80 shadow-card">
+          <Card className="border-rose-800/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-3 tracking-tight">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                   <Package className="size-4.5" aria-hidden />
                 </span>
                 Items
@@ -103,10 +103,10 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
           </Card>
 
           {auditLogs.length > 0 && (
-            <Card className="border-rose-100/80 shadow-card">
+            <Card className="border-rose-800/80 shadow-card">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 tracking-tight">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                     <History className="size-4.5" aria-hidden />
                   </span>
                   Audit trail
@@ -130,10 +130,10 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
         </div>
 
         <div className="space-y-6">
-          <Card className="border-rose-100/80 shadow-soft">
+          <Card className="border-rose-800/80 shadow-soft">
             <CardHeader>
               <CardTitle className="flex items-center gap-3 tracking-tight">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                   <Truck className="size-4.5" aria-hidden />
                 </span>
                 Fulfillment &amp; tracking
@@ -150,10 +150,10 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
             </CardContent>
           </Card>
 
-          <Card className="border-rose-100/80 shadow-card">
+          <Card className="border-rose-800/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-3 tracking-tight">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                   <User className="size-4.5" aria-hidden />
                 </span>
                 Customer
@@ -165,14 +165,14 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
               {customer.phone && <p>Phone: {customer.phone}</p>}
               <Link
                 href={`/orders/${order.id}`}
-                className="mt-3 inline-flex rounded-full bg-rose-50 px-3.5 py-1.5 text-sm font-semibold text-rose-800 ring-1 ring-rose-200 transition-all hover:bg-rose-100"
+                className="mt-3 inline-flex rounded-full bg-rose-900 px-3.5 py-1.5 text-sm font-semibold text-rose-300 ring-1 ring-rose-200 transition-all hover:bg-rose-900"
               >
                 View as customer
               </Link>
             </CardContent>
           </Card>
 
-          <Card className="border-rose-100/80 shadow-card">
+          <Card className="border-rose-800/80 shadow-card">
             <CardHeader>
               <CardTitle className="tracking-tight">Summary</CardTitle>
             </CardHeader>
@@ -181,10 +181,10 @@ export default async function AdminOrderDetailPage({ params }: AdminOrderDetailP
             </CardContent>
           </Card>
 
-          <Card className="border-rose-100/80 shadow-card">
+          <Card className="border-rose-800/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-3 tracking-tight">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
                   <MapPin className="size-4.5" aria-hidden />
                 </span>
                 Shipping address

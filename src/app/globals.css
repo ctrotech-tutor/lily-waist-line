@@ -2,7 +2,7 @@
 
 /*
  * Lily Waist Line design system (Tier 6, gold refresh 2026-12-28)
- * Soft feminine luxury led by the gold script logo: warm porcelain
+ * Soft feminine luxury led by the gold script logo: deep black-bronze
  * surfaces, a bronze-gold brand scale, warm espresso ink, elegant
  * serif display type paired with a soft sans.
  *
@@ -29,26 +29,27 @@
   --color-rose-950: #2e2113;
 
   /*
-   * Warm espresso neutrals. Phase 5 contrast proof shifted the mid scale:
-   * neutral-500 on porcelain/cream/blush now clears WCAG AA for normal
-   * text, and neutral-400 clears 3:1 for icons and large decoration.
+   * Warm espresso neutrals, inverted for the black-and-gold theme:
+   * low steps are deep panel surfaces, high steps are light text.
+   * neutral-500 clears WCAG AA for normal text on the dark grounds,
+   * and neutral-400 clears 3:1 for icons and large decoration.
    */
-  --color-neutral-50: #fbf8f4;
-  --color-neutral-100: #f5efe7;
-  --color-neutral-200: #eae0d3;
-  --color-neutral-300: #d9c9b4;
-  --color-neutral-400: #97805f;
-  --color-neutral-500: #76634f;
-  --color-neutral-600: #66513f;
-  --color-neutral-700: #554234;
-  --color-neutral-800: #42352b;
-  --color-neutral-900: #2e231b;
-  --color-neutral-950: #201711;
+  --color-neutral-50: #171209;
+  --color-neutral-100: #211910;
+  --color-neutral-200: #3a2b1d;
+  --color-neutral-300: #54402a;
+  --color-neutral-400: #8a7156;
+  --color-neutral-500: #ab9070;
+  --color-neutral-600: #c3a87e;
+  --color-neutral-700: #d8c39e;
+  --color-neutral-800: #e9dcc0;
+  --color-neutral-900: #f4ecda;
+  --color-neutral-950: #fbf7f1;
 
   /* Brand surfaces and accents */
-  --color-porcelain: #fbf7f1;
-  --color-cream: #f6efe6;
-  --color-blush: #f6ead6;
+  --color-porcelain: #171209;
+  --color-cream: #1e1712;
+  --color-blush: #332416;
   --color-gold: #a87f4e;
   --color-gold-soft: #e3cb9f;
 
@@ -78,22 +79,23 @@
 }
 
 :root {
-  --background: #fbf7f1;
-  --foreground: #2e231b;
-  --muted: #f5efe7;
-  --muted-foreground: #76634f;
+  color-scheme: dark;
+  --background: #171209;
+  --foreground: #f4ecda;
+  --muted: #211910;
+  --muted-foreground: #ab9070;
   --primary: #6e4f27;
-  --border: #eae0d3;
+  --border: #3a2b1d;
   --radius: 1rem;
 }
 
 .dark {
-  --background: #201711;
+  --background: #171209;
   --foreground: #faf6f0;
   --muted: #2e231b;
   --muted-foreground: #b49f88;
   --primary: #e9d9bc;
-  --border: #42352b;
+  --border: #3a2b1d;
 }
 
 @layer base {
@@ -125,7 +127,7 @@
    * keep those because utilities layer above base.
    */
   :focus-visible {
-    outline: 3px solid rgb(125 90 44 / 0.55);
+    outline: 3px solid rgb(222 196 147 / 0.65);
     outline-offset: 3px;
   }
 

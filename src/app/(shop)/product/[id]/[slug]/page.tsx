@@ -86,11 +86,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <div className="space-y-14">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] font-medium text-neutral-500">
-        <Link href={ROUTES.HOME} className="hover:text-rose-800">Home</Link>
+        <Link href={ROUTES.HOME} className="hover:text-rose-300">Home</Link>
         <ChevronRight className="size-3.5" aria-hidden />
-        <Link href={ROUTES.SHOP} className="hover:text-rose-800">Shop</Link>
+        <Link href={ROUTES.SHOP} className="hover:text-rose-300">Shop</Link>
         <ChevronRight className="size-3.5" aria-hidden />
-        <span aria-current="page" className="font-semibold text-rose-800">{product.name}</span>
+        <span aria-current="page" className="font-semibold text-rose-300">{product.name}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -107,7 +107,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {summary.count > 0 && (
               <a
                 href="#reviews"
-                className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-rose-800"
+                className="inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-rose-300"
               >
                 <StarRating value={summary.average} />
                 <span className="font-semibold text-neutral-950">
@@ -139,9 +139,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <BundlePanel bundles={bundlesForProduct} />
 
       {(product.description || sizes.length > 0) && (
-        <section className="brand-sheen grid gap-10 rounded-[2rem] border border-neutral-200/80 bg-white p-7 shadow-card sm:p-10 lg:grid-cols-[2fr_1fr]">
+        <section className="brand-sheen grid gap-10 rounded-[2rem] border border-neutral-200/80 bg-neutral-100 p-7 shadow-card sm:p-10 lg:grid-cols-[2fr_1fr]">
           <div className="space-y-3">
-            <h2 className="font-serif text-3xl font-medium text-neutral-950">About this <em className="italic text-rose-700">trainer</em></h2>
+            <h2 className="font-serif text-3xl font-medium text-neutral-950">About this <em className="italic text-rose-400">trainer</em></h2>
             <p className="whitespace-pre-line leading-relaxed text-neutral-600">
               {product.description}
             </p>
@@ -149,19 +149,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <div className="space-y-4 text-sm">
             {sizes.length > 0 && (
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-rose-700">Sizes</h3>
+                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-rose-400">Sizes</h3>
                 <p className="mt-1 text-neutral-600">{sizes.join(", ")}</p>
               </div>
             )}
             {compressions.length > 0 && (
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-rose-700">Compression levels</h3>
+                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-rose-400">Compression levels</h3>
                 <p className="mt-1 text-neutral-600">{compressions.join(", ")}</p>
               </div>
             )}
             {colors.length > 0 && (
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-rose-700">Colors</h3>
+                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-rose-400">Colors</h3>
                 <p className="mt-1 text-neutral-600">{colors.join(", ")}</p>
               </div>
             )}
@@ -184,10 +184,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
       {related.length > 0 && (
         <section className="space-y-5">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="font-serif text-3xl font-medium tracking-tight text-neutral-950 sm:text-4xl">You may also <em className="italic text-rose-700">like</em></h2>
+            <h2 className="font-serif text-3xl font-medium tracking-tight text-neutral-950 sm:text-4xl">You may also <em className="italic text-rose-400">like</em></h2>
             <Link
               href={ROUTES.SHOP}
-              className="text-sm font-bold text-rose-800 underline-offset-4 hover:underline"
+              className="text-sm font-bold text-rose-300 underline-offset-4 hover:underline"
             >
               Shop all
             </Link>

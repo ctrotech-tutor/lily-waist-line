@@ -140,10 +140,10 @@ export default async function AdminDashboardPage() {
         ))}
       </div>
 
-      <Card className="border-rose-100/80 shadow-soft">
+      <Card className="border-rose-800/80 shadow-soft">
         <CardHeader>
           <CardTitle className="flex items-center gap-3 tracking-tight">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <ShoppingBag className="size-4.5" aria-hidden />
             </span>
             Recent orders
@@ -158,7 +158,7 @@ export default async function AdminDashboardPage() {
                 <li key={order.id}>
                   <Link
                     href={`/admin/orders/${order.id}`}
-                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3.5 transition-colors hover:bg-rose-50/60"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3.5 transition-colors hover:bg-rose-900/60"
                   >
                     <span className="font-semibold text-neutral-950">{order.orderNumber}</span>
                     <span className="min-w-0 flex-1">

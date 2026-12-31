@@ -26,7 +26,7 @@ export default async function CartPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">Your <em className="italic text-rose-700">cart</em></h1>
+        <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">Your <em className="italic text-rose-400">cart</em></h1>
         <p className="text-sm text-neutral-500">
           {cart.itemCount > 0
             ? `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"}. Quantities update as soon as you change them.`
@@ -60,7 +60,7 @@ export default async function CartPage() {
                         className="object-cover"
                       />
                     ) : (
-                      <span className="flex size-full items-center justify-center text-neutral-300">
+                      <span className="flex size-full items-center justify-center text-neutral-500">
                         <Package className="size-8" aria-hidden />
                       </span>
                     )}
@@ -71,7 +71,7 @@ export default async function CartPage() {
                       <div className="min-w-0">
                         <Link
                           href={`/product/${item.product.id}/${item.product.slug}`}
-                          className="font-medium leading-snug text-neutral-950 hover:text-rose-800"
+                          className="font-medium leading-snug text-neutral-950 hover:text-rose-300"
                         >
                           <span className="line-clamp-2">{item.product.name}</span>
                         </Link>
@@ -144,7 +144,7 @@ export default async function CartPage() {
                 </p>
                 <Link
                   href={ROUTES.SHOP}
-                  className="block text-center text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
+                  className="block text-center text-sm font-medium text-rose-400 underline-offset-4 hover:underline"
                 >
                   Continue shopping
                 </Link>

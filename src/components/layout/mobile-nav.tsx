@@ -103,7 +103,7 @@ export function MobileNav({
         aria-controls={panelId}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-11 items-center justify-center rounded-full bg-white/70 text-neutral-800 shadow-sm backdrop-blur transition-all hover:bg-rose-50 hover:text-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+        className="flex size-11 items-center justify-center rounded-full bg-neutral-100/70 text-neutral-800 shadow-sm backdrop-blur transition-all hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
       >
         {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
       </button>
@@ -146,7 +146,7 @@ export function MobileNav({
                     close();
                     buttonRef.current?.focus();
                   }}
-                  className="flex size-11 items-center justify-center rounded-full bg-white/80 text-neutral-800 shadow-sm transition-colors hover:bg-rose-50 hover:text-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+                  className="flex size-11 items-center justify-center rounded-full bg-neutral-100/80 text-neutral-800 shadow-sm transition-colors hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
                 >
                   <X className="size-5" aria-hidden />
                 </button>
@@ -165,8 +165,8 @@ export function MobileNav({
                           className={cn(
                             "flex min-h-12 items-center justify-between rounded-2xl px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
                             active
-                              ? "bg-rose-100 text-rose-950"
-                              : "text-neutral-900 hover:bg-rose-50 hover:text-rose-950",
+                              ? "bg-rose-900 text-rose-950"
+                              : "text-neutral-900 hover:bg-rose-900 hover:text-rose-950",
                           )}
                         >
                           <span className="font-serif text-[1.35rem] font-medium leading-tight">
@@ -176,7 +176,7 @@ export function MobileNav({
                             aria-hidden
                             className={cn(
                               "text-[11px] font-bold tracking-[0.2em]",
-                              active ? "text-rose-700" : "text-gold",
+                              active ? "text-rose-400" : "text-gold",
                             )}
                           >
                             {String(index + 1).padStart(2, "0")}
@@ -204,7 +204,7 @@ export function MobileNav({
                   <Link
                     href={ROUTES.FIT_FINDER}
                     onClick={close}
-                    className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-rose-900 transition-colors hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-neutral-100 px-4 py-2 text-sm font-bold text-rose-200 transition-colors hover:bg-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
                   >
                     Take the fit quiz
                     <ArrowRight className="size-4" aria-hidden />
@@ -215,7 +215,7 @@ export function MobileNav({
                   <Link
                     href={ROUTES.ACCOUNT}
                     onClick={close}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-neutral-900 shadow-soft transition-colors hover:bg-rose-50 hover:text-rose-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-neutral-100 px-4 py-2.5 text-sm font-bold text-neutral-900 shadow-soft transition-colors hover:bg-rose-900 hover:text-rose-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
                   >
                     <User className="size-4" aria-hidden />
                     Your account

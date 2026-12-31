@@ -28,7 +28,7 @@ export function AdminPageHeader({ eyebrow, title, description, actions }: AdminP
     >
       <div className="space-y-2.5">
         {eyebrow && (
-          <p className="flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+          <p className="flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
             {eyebrow}
           </p>
@@ -52,8 +52,8 @@ interface AdminEmptyStateProps {
 
 export function AdminEmptyState({ icon: Icon, title, description, children }: AdminEmptyStateProps) {
   return (
-    <div className="brand-sheen flex flex-col items-center gap-4 rounded-[1.75rem] border border-dashed border-rose-200 bg-gradient-to-br from-white to-blush/40 px-6 py-14 text-center shadow-card">
-      <span className="flex size-15 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+    <div className="brand-sheen flex flex-col items-center gap-4 rounded-[1.75rem] border border-dashed border-rose-700 bg-gradient-to-br from-neutral-100 to-blush/40 px-6 py-14 text-center shadow-card">
+      <span className="flex size-15 items-center justify-center rounded-full bg-rose-900 text-rose-300">
         <Icon className="size-6" aria-hidden />
       </span>
       <div className="space-y-1.5">
@@ -77,9 +77,9 @@ interface AdminStatCardProps {
 
 export function AdminStatCard({ label, value, icon: Icon, href, hint }: AdminStatCardProps) {
   const card = (
-    <Card className="h-full border-rose-100/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+    <Card className="h-full border-rose-800/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
       <CardContent className="flex items-start gap-3.5 p-5">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800 ring-1 ring-rose-200/70">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-1 ring-rose-200/70">
           <Icon className="size-5" aria-hidden />
         </span>
         <span className="min-w-0">

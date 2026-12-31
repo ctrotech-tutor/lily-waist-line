@@ -57,8 +57,8 @@ export function PaymentSettingsForm({ initial }: PaymentSettingsFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <fieldset className="space-y-4 rounded-[1.35rem] border border-rose-100 bg-blush/30 p-5">
-        <legend className="px-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-900">Cash App (US customers)</legend>
+      <fieldset className="space-y-4 rounded-[1.35rem] border border-rose-800 bg-blush/30 p-5">
+        <legend className="px-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-200">Cash App (US customers)</legend>
         <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-neutral-900">
           <input
             type="checkbox"
@@ -81,8 +81,8 @@ export function PaymentSettingsForm({ initial }: PaymentSettingsFormProps) {
         </div>
       </fieldset>
 
-      <fieldset className="space-y-4 rounded-[1.35rem] border border-rose-100 bg-blush/30 p-5">
-        <legend className="px-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-900">PayPal (international customers)</legend>
+      <fieldset className="space-y-4 rounded-[1.35rem] border border-rose-800 bg-blush/30 p-5">
+        <legend className="px-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-200">PayPal (international customers)</legend>
         <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-neutral-900">
           <input
             type="checkbox"

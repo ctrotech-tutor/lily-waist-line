@@ -30,12 +30,12 @@ export default function ContactPage() {
   return (
     <div className="space-y-12">
       <div className="max-w-2xl space-y-4">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
           We are listening
         </p>
         <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-          Contact <em className="italic text-rose-800">us</em>
+          Contact <em className="italic text-rose-300">us</em>
         </h1>
         <p className="leading-relaxed text-neutral-600">
           Real humans, helpful answers, and replies within one business day. Choose how we can
@@ -43,7 +43,7 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div className="brand-sheen flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-rose-100 bg-gradient-to-br from-rose-50 via-white to-blush/50 px-7 py-9 shadow-soft sm:flex-row sm:items-center sm:px-10">
+      <div className="brand-sheen flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-rose-800 bg-gradient-to-br from-rose-900 via-neutral-100 to-blush/50 px-7 py-9 shadow-soft sm:flex-row sm:items-center sm:px-10">
         <div className="space-y-3">
           <Badge variant="gold" className="px-3 py-1.5">
             <Clock3 className="size-3.5" aria-hidden /> Replies within one business day
@@ -70,9 +70,9 @@ export default function ContactPage() {
         {TOPICS.map((topic) => (
           <div
             key={topic.title}
-            className="rounded-[1.75rem] border border-neutral-200/80 bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+            className="rounded-[1.75rem] border border-neutral-200/80 bg-neutral-100 p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
           >
-            <span className="flex size-12 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-12 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <topic.icon className="size-5" aria-hidden />
             </span>
             <h2 className="mt-4 font-serif text-xl tracking-tight text-neutral-950">

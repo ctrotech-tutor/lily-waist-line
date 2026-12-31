@@ -32,10 +32,10 @@ export default async function AdminBundlesPage() {
         description="Create a set and take a percentage off whenever a customer has every piece in their cart. The discount shows automatically on product pages, in the cart, and at checkout."
       />
 
-      <Card className="border-rose-100/80 shadow-soft">
+      <Card className="border-rose-800/80 shadow-soft">
         <CardHeader>
           <CardTitle className="flex items-center gap-3 tracking-tight">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <Gift className="size-4.5" aria-hidden />
             </span>
             New bundle
@@ -54,7 +54,7 @@ export default async function AdminBundlesPage() {
         />
       ) : (
         bundles.map((bundle) => (
-          <Card key={bundle.id} className="border-rose-100/80 shadow-card">
+          <Card key={bundle.id} className="border-rose-800/80 shadow-card">
             <CardHeader>
               <CardTitle className="flex flex-wrap items-center gap-2.5">
                 {bundle.name}

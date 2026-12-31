@@ -78,7 +78,7 @@ export function AddressManager({ addresses }: AddressManagerProps) {
       </div>
 
       {creating && (
-        <Card className="border-rose-100 shadow-soft">
+        <Card className="border-rose-800 shadow-soft">
           <CardContent className="p-6 sm:p-7">
             <AddressForm onDone={() => setCreating(false)} onCancel={() => setCreating(false)} />
           </CardContent>
@@ -86,9 +86,9 @@ export function AddressManager({ addresses }: AddressManagerProps) {
       )}
 
       {addresses.length === 0 && !creating ? (
-        <Card className="brand-sheen border-dashed border-rose-200 bg-gradient-to-br from-white to-blush/50 shadow-card">
+        <Card className="brand-sheen border-dashed border-rose-700 bg-gradient-to-br from-neutral-100 to-blush/50 shadow-card">
           <CardContent className="flex flex-col items-center gap-4 px-6 py-12 text-center">
-            <span className="flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex size-16 items-center justify-center rounded-full bg-rose-900 text-rose-300">
               <MapPin className="size-7" aria-hidden />
             </span>
             <div className="space-y-1.5">
@@ -107,7 +107,7 @@ export function AddressManager({ addresses }: AddressManagerProps) {
 
             if (isEditing) {
               return (
-                <Card key={address.id} className="border-rose-100 shadow-soft md:col-span-2">
+                <Card key={address.id} className="border-rose-800 shadow-soft md:col-span-2">
                   <CardContent className="p-6 sm:p-7">
                     <AddressForm
                       initial={address}
@@ -120,7 +120,7 @@ export function AddressManager({ addresses }: AddressManagerProps) {
             }
 
             return (
-              <Card key={address.id} className={cn("shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift", address.isDefault && "brand-sheen border-rose-300 bg-gradient-to-br from-white to-rose-50/80 shadow-soft ring-1 ring-rose-200")}>
+              <Card key={address.id} className={cn("shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift", address.isDefault && "brand-sheen border-rose-300 bg-gradient-to-br from-neutral-100 to-rose-900/80 shadow-soft ring-1 ring-rose-200")}>
                 <CardContent className="flex h-full flex-col gap-4 pt-6">
                   <div className="flex flex-wrap items-center gap-2">
                     {address.label && (
@@ -148,7 +148,7 @@ export function AddressManager({ addresses }: AddressManagerProps) {
                     ))}
                   </address>
 
-                  <div className="flex flex-wrap items-center gap-1.5 border-t border-rose-100/80 pt-3.5">
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-rose-800/80 pt-3.5">
                     <Button
                       type="button"
                       variant="ghost"
@@ -207,7 +207,7 @@ export function AddressManager({ addresses }: AddressManagerProps) {
                         size="sm"
                         disabled={pending}
                         onClick={() => setConfirmDeleteId(address.id)}
-                        className="text-rose-700 hover:bg-rose-50 hover:text-rose-800"
+                        className="text-rose-400 hover:bg-rose-900 hover:text-rose-300"
                       >
                         <Trash2 aria-hidden /> Delete
                       </Button>

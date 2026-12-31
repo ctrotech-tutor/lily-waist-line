@@ -26,12 +26,12 @@ export default async function ResetPasswordPage() {
       <div className="space-y-8">
         <div className="space-y-2 text-center">
           <div className="flex justify-center">
-            <span className="flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-800 ring-4 ring-rose-50">
+            <span className="flex size-16 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-4 ring-rose-50">
               <MailWarning className="size-7" aria-hidden />
             </span>
           </div>
           <h1 className="font-serif text-4xl tracking-tight text-neutral-950">
-            Link <em className="italic text-rose-800">expired</em>
+            Link <em className="italic text-rose-300">expired</em>
           </h1>
           <p className="text-[0.95rem] leading-relaxed text-neutral-600">
             This password reset link is invalid or has already been used. Request a new one and
@@ -45,7 +45,7 @@ export default async function ResetPasswordPage() {
           Request a new reset link
         </Link>
         <p className="text-center text-sm text-neutral-500">
-          <Link href={ROUTES.LOGIN} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+          <Link href={ROUTES.LOGIN} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
             Back to sign in
           </Link>
         </p>

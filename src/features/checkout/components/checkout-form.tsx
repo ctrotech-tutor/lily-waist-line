@@ -217,7 +217,7 @@ export function CheckoutForm({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <MapPin className="size-5 text-rose-700" aria-hidden />
+              <MapPin className="size-5 text-rose-400" aria-hidden />
               Add a shipping address to continue
             </CardTitle>
           </CardHeader>
@@ -244,7 +244,7 @@ export function CheckoutForm({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <MapPin className="size-5 text-rose-700" aria-hidden />
+              <MapPin className="size-5 text-rose-400" aria-hidden />
               Shipping address
             </CardTitle>
           </CardHeader>
@@ -257,8 +257,8 @@ export function CheckoutForm({
                   className={cn(
                     "flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors",
                     selected
-                      ? "border-rose-600 bg-rose-50/60 ring-1 ring-rose-600"
-                      : "border-neutral-200 bg-white hover:border-neutral-400",
+                      ? "border-rose-600 bg-rose-900/60 ring-1 ring-rose-600"
+                      : "border-neutral-200 bg-neutral-100 hover:border-neutral-400",
                   )}
                 >
                   <input
@@ -300,7 +300,7 @@ export function CheckoutForm({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Lock className="size-5 text-rose-700" aria-hidden />
+              <Lock className="size-5 text-rose-400" aria-hidden />
               Payment method
             </CardTitle>
           </CardHeader>
@@ -331,8 +331,8 @@ export function CheckoutForm({
                     reason
                       ? "cursor-not-allowed border-neutral-200 bg-neutral-50 opacity-60"
                       : "cursor-pointer transition-colors",
-                    selected && !reason && "border-rose-600 bg-rose-50/60 ring-1 ring-rose-600",
-                    !selected && !reason && "border-neutral-200 bg-white hover:border-neutral-400",
+                    selected && !reason && "border-rose-600 bg-rose-900/60 ring-1 ring-rose-600",
+                    !selected && !reason && "border-neutral-200 bg-neutral-100 hover:border-neutral-400",
                   )}
                 >
                   <input
@@ -372,7 +372,7 @@ export function CheckoutForm({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <BadgePercent className="size-5 text-rose-700" aria-hidden />
+              <BadgePercent className="size-5 text-rose-400" aria-hidden />
               Coupon code
             </CardTitle>
           </CardHeader>
@@ -411,7 +411,7 @@ export function CheckoutForm({
                   </Button>
                 </div>
                 {couponError && (
-                  <p className="text-sm text-rose-600" role="alert">{couponError}</p>
+                  <p className="text-sm text-rose-400" role="alert">{couponError}</p>
                 )}
               </>
             )}
@@ -421,7 +421,7 @@ export function CheckoutForm({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Sparkles className="size-5 text-rose-700" aria-hidden />
+              <Sparkles className="size-5 text-rose-400" aria-hidden />
               Loyalty points
             </CardTitle>
           </CardHeader>
@@ -532,7 +532,7 @@ function OrderSummaryCard({
                 {item.product.imageUrl ? (
                   <Image src={item.product.imageUrl} alt="" fill sizes="48px" className="object-cover" />
                 ) : (
-                  <span className="flex size-full items-center justify-center text-neutral-300">
+                  <span className="flex size-full items-center justify-center text-neutral-500">
                     <Package className="size-5" aria-hidden />
                   </span>
                 )}

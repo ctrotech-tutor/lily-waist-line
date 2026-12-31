@@ -35,7 +35,7 @@ export default async function AdminPhotosPage() {
           description="After an order is delivered, customers can share a fit photo from their order page."
         />
       ) : (
-        <Card className="overflow-hidden border-rose-100/80 shadow-card">
+        <Card className="overflow-hidden border-rose-800/80 shadow-card">
           <CardContent className="p-0">
             <ul className="divide-y divide-rose-100/70">
               {photos.map((photo) => (

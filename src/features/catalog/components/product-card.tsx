@@ -30,7 +30,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
   const hasPriceRange = product.maxPrice > product.minPrice;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-neutral-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-neutral-200/80 bg-neutral-100 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative aspect-[4/5] overflow-hidden bg-blush">
         <Link href={href} aria-label={product.name} className="block size-full">
           {product.defaultImageUrl ? (
@@ -42,7 +42,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <span className="flex size-full items-center justify-center text-neutral-300">
+            <span className="flex size-full items-center justify-center text-neutral-500">
               <Package className="size-12" aria-hidden />
             </span>
           )}
@@ -55,7 +55,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
             </span>
           )}
           {product.totalStock === 0 && (
-            <span className="rounded-full bg-neutral-900/80 px-2.5 py-1 text-xs font-semibold text-white">
+            <span className="rounded-full bg-rose-900/80 px-2.5 py-1 text-xs font-semibold text-white">
               Sold out
             </span>
           )}
@@ -69,7 +69,7 @@ export function ProductCard({ product, isWishlisted = false }: ProductCardProps)
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-5">
-        <Link href={href} className="font-serif text-xl font-semibold leading-snug text-neutral-950 transition-colors hover:text-rose-800">
+        <Link href={href} className="font-serif text-xl font-semibold leading-snug text-neutral-950 transition-colors hover:text-rose-300">
           <span className="line-clamp-2">{product.name}</span>
         </Link>
         {product.shortDescription && (

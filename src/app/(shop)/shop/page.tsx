@@ -56,11 +56,11 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <div className="space-y-8">
       <div className="space-y-3">
-        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-700">
+        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-rose-400">
           The collection
         </p>
         <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
-          Shop waist <em className="italic text-rose-700">trainers</em>
+          Shop waist <em className="italic text-rose-400">trainers</em>
         </h1>
         <p className="max-w-2xl leading-relaxed text-neutral-500">
           Waist trainers with Light, Medium, or High compression. Filter by size, compression, or availability.{" "}

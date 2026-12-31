@@ -9,7 +9,7 @@ import { ROUTES } from "@/lib/config/routes";
  */
 export function FitPanel() {
   return (
-    <div className="brand-sheen rounded-[1.75rem] border border-rose-200/70 bg-gradient-to-br from-rose-50 to-cream p-6 shadow-card">
+    <div className="brand-sheen rounded-[1.75rem] border border-rose-700/70 bg-gradient-to-br from-rose-900 to-cream p-6 shadow-card">
       <h2 className="flex items-center gap-3 font-serif text-2xl font-semibold text-neutral-950">
         <span className="flex size-9 items-center justify-center rounded-full bg-rose-700 text-rose-50 shadow-soft">
           <Ruler className="size-4" aria-hidden />
@@ -18,21 +18,21 @@ export function FitPanel() {
       </h2>
       <ul className="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
         <li>
-          <span className="font-bold text-rose-800">Light</span> is gentle everyday
+          <span className="font-bold text-rose-300">Light</span> is gentle everyday
           shaping for comfort and light structure.
         </li>
         <li>
-          <span className="font-bold text-rose-800">Medium</span> is the all-rounder for
+          <span className="font-bold text-rose-300">Medium</span> is the all-rounder for
           training days and a firmer feel.
         </li>
         <li>
-          <span className="font-bold text-rose-800">High</span> gives the firmest sculpt.
+          <span className="font-bold text-rose-300">High</span> gives the firmest sculpt.
           If you are between sizes, size up in High.
         </li>
       </ul>
       <Link
         href={ROUTES.SIZE_GUIDE}
-        className="mt-4 inline-block text-sm font-bold text-rose-800 underline-offset-4 hover:underline"
+        className="mt-4 inline-block text-sm font-bold text-rose-300 underline-offset-4 hover:underline"
       >
         Read the size guide and how to measure
       </Link>
@@ -69,7 +69,7 @@ export function ProductTrustRow() {
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {TRUST_ITEMS.map((item) => (
         <li key={item.title} className="flex gap-3">
-          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300">
             <item.icon className="size-4" aria-hidden />
           </span>
           <span>

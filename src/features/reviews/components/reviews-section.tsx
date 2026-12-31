@@ -58,7 +58,7 @@ export function ReviewsSection({
       </div>
 
       {summary.count > 0 ? (
-        <div className="grid gap-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:grid-cols-[auto_1fr] sm:gap-10 sm:p-8">
+        <div className="grid gap-6 rounded-2xl border border-neutral-200 bg-neutral-100 p-6 shadow-sm sm:grid-cols-[auto_1fr] sm:gap-10 sm:p-8">
           <div className="flex flex-col items-start gap-1">
             <span className="font-serif text-5xl leading-none text-neutral-950">
               {summary.average?.toFixed(1)}
@@ -96,7 +96,7 @@ export function ReviewsSection({
       )}
 
       {reviews.length > 0 && (
-        <ul className="divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white px-6 shadow-sm sm:px-8">
+        <ul className="divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-neutral-100 px-6 shadow-sm sm:px-8">
           {reviews.map((review) => (
             <li key={review.id} className="py-6">
               <div className="flex flex-wrap items-center gap-2">
@@ -144,7 +144,7 @@ export function ReviewsSection({
           Bought this trainer before?{" "}
           <Link
             href={`${ROUTES.LOGIN}?redirectTo=${encodeURIComponent(productPath)}`}
-            className="font-medium text-rose-700 underline-offset-4 hover:underline"
+            className="font-medium text-rose-400 underline-offset-4 hover:underline"
           >
             Sign in
           </Link>{" "}

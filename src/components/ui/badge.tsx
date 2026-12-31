@@ -9,11 +9,11 @@ const badgeVariants = cva(
     variants: {
       variant: {
         brand: "bg-rose-700 text-rose-50 shadow-sm",
-        soft: "bg-rose-100 text-rose-900",
-        ink: "bg-neutral-950 text-neutral-50 shadow-sm",
+        soft: "bg-rose-900 text-rose-200",
+        ink: "bg-rose-950 text-rose-50 shadow-sm",
         cream: "bg-cream text-neutral-800 border border-neutral-200",
         gold: "bg-gold-soft/60 text-neutral-900",
-        outline: "border border-neutral-300 bg-white/70 text-neutral-800",
+        outline: "border border-neutral-300 bg-neutral-100/70 text-neutral-800",
       },
     },
     defaultVariants: { variant: "brand" },

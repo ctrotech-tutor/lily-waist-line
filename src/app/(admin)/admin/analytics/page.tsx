@@ -49,9 +49,9 @@ interface Stat {
 
 function StatCard({ stat }: { stat: Stat }) {
   return (
-    <Card className="border-rose-100/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+    <Card className="border-rose-800/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
       <CardContent className="flex items-start gap-3.5 px-5 py-4">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800 ring-1 ring-rose-200/70">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-1 ring-rose-200/70">
           <stat.icon className="size-5" aria-hidden />
         </span>
         <span className="min-w-0">
@@ -320,7 +320,7 @@ export default async function AdminAnalyticsPage() {
                 <p className="max-w-2xl text-sm leading-relaxed text-amber-950">{item.text}</p>
                 <Link
                   href={item.href}
-                  className="shrink-0 rounded-full bg-white/70 px-3.5 py-1.5 text-sm font-bold text-amber-950 shadow-sm ring-1 ring-amber-300/70 transition-all hover:-translate-y-px hover:bg-white"
+                  className="shrink-0 rounded-full bg-neutral-100/70 px-3.5 py-1.5 text-sm font-bold text-amber-950 shadow-sm ring-1 ring-amber-300/70 transition-all hover:-translate-y-px hover:bg-neutral-100"
                 >
                   {item.linkLabel}
                 </Link>
@@ -349,13 +349,13 @@ export default async function AdminAnalyticsPage() {
           ))}
         </div>
         <div className="mt-3 flex flex-wrap gap-4 text-sm">
-          <Link href={ROUTES.ADMIN_BUNDLES} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+          <Link href={ROUTES.ADMIN_BUNDLES} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
             Manage bundles
           </Link>
-          <Link href={ROUTES.ADMIN_PHOTOS} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+          <Link href={ROUTES.ADMIN_PHOTOS} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
             Moderate photos
           </Link>
-          <Link href={ROUTES.ADMIN_POSTS} className="font-semibold text-rose-800 underline-offset-4 hover:underline">
+          <Link href={ROUTES.ADMIN_POSTS} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
             Manage journal posts
           </Link>
         </div>
@@ -380,7 +380,7 @@ export default async function AdminAnalyticsPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Activity className="size-5 text-rose-700" aria-hidden />
+                <Activity className="size-5 text-rose-400" aria-hidden />
                 Latest automation runs
               </CardTitle>
             </CardHeader>
@@ -424,7 +424,7 @@ export default async function AdminAnalyticsPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <AlertTriangle className="size-5 text-rose-700" aria-hidden />
+                <AlertTriangle className="size-5 text-rose-400" aria-hidden />
                 Email health
               </CardTitle>
             </CardHeader>
@@ -474,7 +474,7 @@ export default async function AdminAnalyticsPage() {
                 </p>
               )}
               {observability.topProductViews.length > 0 && (
-                <div className="mt-4 border-t border-rose-100/80 pt-3.5">
+                <div className="mt-4 border-t border-rose-800/80 pt-3.5">
                   <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
                     Most viewed products
                   </p>
@@ -490,10 +490,10 @@ export default async function AdminAnalyticsPage() {
         </div>
       </div>
 
-      <Card className="overflow-hidden border-rose-100/80 shadow-card">
+      <Card className="overflow-hidden border-rose-800/80 shadow-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2.5 tracking-tight">
-            <CreditCard className="size-5 text-rose-700" aria-hidden />
+            <CreditCard className="size-5 text-rose-400" aria-hidden />
             Best sellers (paid orders)
           </CardTitle>
         </CardHeader>
@@ -502,7 +502,7 @@ export default async function AdminAnalyticsPage() {
             <ol className="divide-y divide-rose-100/70">
               {analytics.topProducts.map((product, index) => (
                 <li key={product.id} className="flex items-center gap-3 py-3 text-sm">
-                  <span className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${index === 0 ? "bg-rose-800 text-white shadow-soft" : "bg-rose-100 text-rose-900"}`}>
+                  <span className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${index === 0 ? "bg-rose-800 text-white shadow-soft" : "bg-rose-900 text-rose-200"}`}>
                     {index + 1}
                   </span>
                   {product.slug ? (

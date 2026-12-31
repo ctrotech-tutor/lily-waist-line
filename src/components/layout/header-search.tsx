@@ -101,7 +101,7 @@ export function HeaderSearch({ className }: { className?: string }) {
           }}
           placeholder="Search trainers"
           autoComplete="off"
-          className="h-11 w-full rounded-full border border-white/70 bg-white/90 pl-10 pr-4 text-sm text-neutral-900 shadow-soft backdrop-blur outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="h-11 w-full rounded-full border border-white/70 bg-neutral-100/90 pl-10 pr-4 text-sm text-neutral-900 shadow-soft backdrop-blur outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
         />
       </form>
 
@@ -116,7 +116,7 @@ export function HeaderSearch({ className }: { className?: string }) {
               inputRef.current?.focus();
             }
           }}
-          className="animate-fade-up absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-rose-100 bg-white shadow-lift"
+          className="animate-fade-up absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-rose-800 bg-neutral-100 shadow-lift"
         >
           {suggestions.length > 0 ? (
             <>
@@ -126,7 +126,7 @@ export function HeaderSearch({ className }: { className?: string }) {
                     <Link
                       href={ROUTE_BUILDERS.product(suggestion.id, suggestion.slug)}
                       onClick={() => setOpen(false)}
-                      className="flex min-h-14 items-center gap-3 rounded-xl px-4 py-2.5 transition-colors hover:bg-rose-50 focus-visible:bg-rose-50"
+                      className="flex min-h-14 items-center gap-3 rounded-xl px-4 py-2.5 transition-colors hover:bg-rose-900 focus-visible:bg-rose-900"
                     >
                       {suggestion.imageUrl ? (
                         <Image
@@ -149,7 +149,7 @@ export function HeaderSearch({ className }: { className?: string }) {
                           from {suggestion.priceLabel}
                         </span>
                       </span>
-                      <ArrowRight className="size-4 shrink-0 text-neutral-300" aria-hidden />
+                      <ArrowRight className="size-4 shrink-0 text-neutral-500" aria-hidden />
                     </Link>
                   </li>
                 ))}
@@ -157,7 +157,7 @@ export function HeaderSearch({ className }: { className?: string }) {
               <Link
                 href={`${ROUTES.SHOP}?q=${encodeURIComponent(query.trim())}`}
                 onClick={() => setOpen(false)}
-                className="block bg-rose-50/70 px-4 py-3 text-center text-sm font-semibold text-rose-700 transition-colors hover:bg-rose-50"
+                className="block bg-rose-900/70 px-4 py-3 text-center text-sm font-semibold text-rose-400 transition-colors hover:bg-rose-900"
               >
                 See all results for “{query.trim()}”
               </Link>
@@ -170,7 +170,7 @@ export function HeaderSearch({ className }: { className?: string }) {
                 <Link
                   href={ROUTES.SHOP}
                   onClick={() => setOpen(false)}
-                  className="font-semibold text-rose-700 underline-offset-4 hover:underline"
+                  className="font-semibold text-rose-400 underline-offset-4 hover:underline"
                 >
                   full shop
                 </Link>

@@ -26,12 +26,12 @@ export default async function WishlistPage() {
   return (
     <div className="space-y-10">
       <div className="max-w-2xl space-y-4">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-700">
+        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
 
           Saved for later
         </p>
         <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-          Your <em className="italic text-rose-800">wishlist</em>
+          Your <em className="italic text-rose-300">wishlist</em>
         </h1>
         <p className="text-neutral-500">
           {products.length > 0
