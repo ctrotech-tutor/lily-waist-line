@@ -24,7 +24,7 @@ function Block({ className }: { className?: string }) {
 function PageHeaderSkeleton() {
   return (
     <div className="space-y-3">
-      <Bar className="h-3 w-28 bg-rose-200/80" />
+      <Bar className="h-3 w-28 bg-rose-800/80" />
       <Bar className="h-11 w-64 max-w-full rounded-xl" />
       <Bar className="h-4 w-96 max-w-full bg-rose-900/70" />
     </div>
@@ -62,9 +62,9 @@ export function DetailSkeleton() {
           <Bar className="h-4 w-full bg-rose-900/70" />
           <Bar className="h-4 w-5/6 bg-rose-900/70" />
           <div className="flex flex-wrap gap-2 pt-2">
-            <Bar className="h-10 w-20 rounded-full bg-rose-200/70" />
-            <Bar className="h-10 w-20 rounded-full bg-rose-200/70" />
-            <Bar className="h-10 w-20 rounded-full bg-rose-200/70" />
+            <Bar className="h-10 w-20 rounded-full bg-rose-800/70" />
+            <Bar className="h-10 w-20 rounded-full bg-rose-800/70" />
+            <Bar className="h-10 w-20 rounded-full bg-rose-800/70" />
           </div>
           <Block className="mt-4 h-13 w-full rounded-full" />
         </div>

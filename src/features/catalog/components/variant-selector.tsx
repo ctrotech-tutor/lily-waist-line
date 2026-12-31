@@ -267,7 +267,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
               tabIndex={size === option || (!size && index === 0) ? 0 : -1}
               onClick={() => pickSize(option)}
               className={cn(
-                "min-h-11 min-w-12 rounded-full border px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
+                "min-h-11 min-w-12 rounded-full border px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400",
                 size === option
                   ? "border-rose-800 bg-rose-800 text-rose-50 shadow-soft"
                   : "border-neutral-300 bg-neutral-100/80 text-neutral-800 shadow-card hover:border-rose-400 hover:text-rose-200",
@@ -308,7 +308,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
                 }
                 onClick={() => pickCompression(option)}
                 className={cn(
-                  "min-h-11 rounded-full border px-4 py-3 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:cursor-not-allowed disabled:opacity-35",
+                  "min-h-11 rounded-full border px-4 py-3 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:cursor-not-allowed disabled:opacity-35",
                   compression === option
                     ? "border-rose-800 bg-rose-800 text-rose-50 shadow-soft"
                     : "border-neutral-300 bg-neutral-100/80 text-neutral-800 shadow-card hover:border-rose-400 hover:text-rose-200",
@@ -348,7 +348,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
                   }
                   onClick={() => pickColor(option)}
                   className={cn(
-                    "min-h-11 rounded-full border px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:cursor-not-allowed disabled:opacity-35",
+                    "min-h-11 rounded-full border px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:cursor-not-allowed disabled:opacity-35",
                     color === option
                       ? "border-rose-800 bg-rose-800 text-rose-50 shadow-soft"
                       : "border-neutral-300 bg-neutral-100/80 text-neutral-800 shadow-card hover:border-rose-400 hover:text-rose-200",
@@ -391,13 +391,13 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
 
       {/* Quantity + actions */}
       <div ref={buyBoxRef} className="flex flex-wrap items-stretch gap-3">
-        <div className="flex items-center rounded-full border border-neutral-300 bg-neutral-100 shadow-card transition-all focus-within:border-rose-700 focus-within:ring-4 focus-within:ring-rose-600/20">
+        <div className="flex items-center rounded-full border border-neutral-300 bg-neutral-100 shadow-card transition-all focus-within:border-rose-700 focus-within:ring-4 focus-within:ring-rose-400/30">
           <button
             type="button"
             aria-label="Decrease quantity"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             disabled={quantity <= 1}
-            className="flex h-12 w-11 items-center justify-center rounded-full text-lg text-neutral-700 transition-colors hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:opacity-30"
+            className="flex h-12 w-11 items-center justify-center rounded-full text-lg text-neutral-700 transition-colors hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:opacity-30"
           >
             −
           </button>
@@ -420,7 +420,7 @@ export function VariantSelector({ product, isWishlisted = false }: VariantSelect
             aria-label="Increase quantity"
             onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
             disabled={quantity >= maxQuantity}
-            className="flex h-12 w-11 items-center justify-center rounded-full text-lg text-neutral-700 transition-colors hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:opacity-30"
+            className="flex h-12 w-11 items-center justify-center rounded-full text-lg text-neutral-700 transition-colors hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:opacity-30"
           >
             +
           </button>

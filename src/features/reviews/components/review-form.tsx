@@ -22,7 +22,7 @@ interface ReviewFormProps {
 }
 
 const FIELD_CLASS =
-  "w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-sm text-neutral-900 shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20";
+  "w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-sm text-neutral-900 shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30";
 
 /** Verified-buyer review form with interactive star picker. */
 export function ReviewForm({ productId, productName, verifiedSize, initialReview }: ReviewFormProps) {
@@ -137,7 +137,7 @@ export function ReviewForm({ productId, productName, verifiedSize, initialReview
               onMouseEnter={() => setHovered(value)}
               onFocus={() => setHovered(value)}
               onBlur={() => setHovered(0)}
-              className="flex size-11 items-center justify-center rounded-full p-1 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/40"
+              className="flex size-11 items-center justify-center rounded-full p-1 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/40"
             >
               <Star
                 aria-hidden

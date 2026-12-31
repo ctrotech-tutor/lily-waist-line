@@ -87,7 +87,7 @@ function OptionCard({
       className={cn(
         "w-full rounded-[1.35rem] border px-5 py-4 text-left transition-all duration-200 hover:-translate-y-px",
         selected
-          ? "border-rose-700 bg-rose-900 shadow-card ring-1 ring-rose-700/25"
+          ? "border-rose-700 bg-rose-900 shadow-card ring-1 ring-rose-400/30"
           : "border-neutral-200 bg-neutral-100 shadow-card hover:border-rose-300 hover:shadow-soft",
       )}
     >
@@ -262,7 +262,7 @@ export function FitQuiz() {
                 value={waist}
                 onChange={(event) => handleWaistChange(event.target.value)}
                 placeholder="e.g. 30"
-                className="mt-3 w-full max-w-44 rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-base shadow-card outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+                className="mt-3 w-full max-w-44 rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-base shadow-card outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
               />
               {waistError && <p className="mt-2 text-sm text-rose-400">{waistError}</p>}
             </div>

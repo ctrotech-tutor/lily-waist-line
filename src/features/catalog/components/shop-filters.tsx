@@ -22,7 +22,7 @@ interface ShopFiltersProps {
 }
 
 const selectClassName =
-  "h-11 rounded-full border border-neutral-300 bg-neutral-100 px-4 text-sm font-medium text-neutral-900 shadow-sm transition-all hover:border-rose-300 focus-visible:outline-none focus-visible:border-rose-700 focus-visible:ring-4 focus-visible:ring-rose-600/20";
+  "h-11 rounded-full border border-neutral-300 bg-neutral-100 px-4 text-sm font-medium text-neutral-900 shadow-sm transition-all hover:border-rose-300 focus-visible:outline-none focus-visible:border-rose-400 focus-visible:ring-4 focus-visible:ring-rose-400/30";
 
 const labelClassName = "text-xs font-medium uppercase tracking-wide text-neutral-500";
 
@@ -63,7 +63,7 @@ export function ShopFilters({ filters, facets }: ShopFiltersProps) {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search waist trainers…"
             aria-label="Search products"
-            className="h-11 w-full rounded-full border border-neutral-300 bg-porcelain pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+            className="h-11 w-full rounded-full border border-neutral-300 bg-porcelain pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
           />
         </div>
         <Button type="submit" variant="secondary">Search</Button>

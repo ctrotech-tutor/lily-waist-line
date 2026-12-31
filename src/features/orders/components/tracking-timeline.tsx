@@ -94,7 +94,7 @@ export function TrackingTimeline({ order }: TrackingTimelineProps) {
               "relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full ring-1",
               step.state === "done" && "bg-rose-800 text-white shadow-soft ring-rose-800",
               step.state === "current" &&
-                "bg-neutral-100 text-rose-300 ring-2 ring-rose-700 motion-safe:animate-pulse",
+                "bg-neutral-100 text-rose-300 ring-2 ring-rose-400 motion-safe:animate-pulse",
               step.state === "upcoming" && "bg-neutral-100 text-neutral-500 ring-neutral-200",
             )}
           >

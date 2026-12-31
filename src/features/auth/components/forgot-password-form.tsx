@@ -60,7 +60,7 @@ export function ForgotPasswordForm() {
         <div className="space-y-4">
           <FormAlert tone="success" message={notice} />
           <div className="flex flex-col items-center gap-3 text-center">
-            <span className="flex size-14 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-4 ring-rose-50">
+            <span className="flex size-14 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-4 ring-rose-300/40">
               <MailCheck className="size-6" aria-hidden />
             </span>
             <p className="text-sm text-neutral-500">
