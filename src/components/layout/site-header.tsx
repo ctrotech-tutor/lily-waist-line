@@ -89,7 +89,7 @@ export async function SiteHeader({ glassTop = false }: { glassTop?: boolean } = 
                   </ul>
                   <Link
                     href={ROUTES.COLLECTIONS}
-                    className="mt-1.5 flex items-center justify-center gap-2 rounded-2xl bg-rose-900 px-4 py-3 text-sm font-bold text-rose-300 transition-colors hover:bg-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+                    className="mt-1.5 flex items-center justify-center gap-2 rounded-2xl bg-rose-900 px-4 py-3 text-sm font-bold text-rose-300 transition-colors hover:bg-rose-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                   >
                     Shop all collections
                     <ArrowRight aria-hidden className="size-4" />
@@ -113,14 +113,14 @@ export async function SiteHeader({ glassTop = false }: { glassTop?: boolean } = 
             <Link
               href={ROUTES.WISHLIST}
               aria-label="Wishlist"
-              className="hidden size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-900 focus-visible:text-rose-300 sm:flex"
+              className="hidden size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:bg-rose-900 focus-visible:text-rose-300 sm:flex"
             >
               <Heart className="size-5" aria-hidden />
             </Link>
             <Link
               href={ROUTES.CART}
               aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"}
-              className="relative flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-900 focus-visible:text-rose-300"
+              className="relative flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:bg-rose-900 focus-visible:text-rose-300"
             >
               <ShoppingBag className="size-5" aria-hidden />
               {cartCount > 0 && (
@@ -133,7 +133,7 @@ export async function SiteHeader({ glassTop = false }: { glassTop?: boolean } = 
               <Link
                 href={ROUTES.ACCOUNT}
                 aria-label={`Your account (${user.email})`}
-                className="flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:bg-rose-900 focus-visible:text-rose-300"
+                className="flex size-11 items-center justify-center rounded-full text-neutral-700 transition-colors hover:bg-rose-900 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:bg-rose-900 focus-visible:text-rose-300"
               >
                 <User className="size-5" aria-hidden />
               </Link>

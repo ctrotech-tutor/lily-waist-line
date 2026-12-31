@@ -257,7 +257,7 @@ export function CheckoutForm({
                   className={cn(
                     "flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors",
                     selected
-                      ? "border-rose-600 bg-rose-900/60 ring-1 ring-rose-600"
+                      ? "border-rose-400 bg-rose-900/60 ring-1 ring-rose-400"
                       : "border-neutral-200 bg-neutral-100 hover:border-neutral-400",
                   )}
                 >
@@ -331,7 +331,7 @@ export function CheckoutForm({
                     reason
                       ? "cursor-not-allowed border-neutral-200 bg-neutral-50 opacity-60"
                       : "cursor-pointer transition-colors",
-                    selected && !reason && "border-rose-600 bg-rose-900/60 ring-1 ring-rose-600",
+                    selected && !reason && "border-rose-400 bg-rose-900/60 ring-1 ring-rose-400",
                     !selected && !reason && "border-neutral-200 bg-neutral-100 hover:border-neutral-400",
                   )}
                 >

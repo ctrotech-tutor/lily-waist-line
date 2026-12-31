@@ -103,7 +103,7 @@ export function MobileNav({
         aria-controls={panelId}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-11 items-center justify-center rounded-full bg-neutral-100/70 text-neutral-800 shadow-sm backdrop-blur transition-all hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+        className="flex size-11 items-center justify-center rounded-full bg-neutral-100/70 text-neutral-800 shadow-sm backdrop-blur transition-all hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
       >
         {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
       </button>
@@ -146,7 +146,7 @@ export function MobileNav({
                     close();
                     buttonRef.current?.focus();
                   }}
-                  className="flex size-11 items-center justify-center rounded-full bg-neutral-100/80 text-neutral-800 shadow-sm transition-colors hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+                  className="flex size-11 items-center justify-center rounded-full bg-neutral-100/80 text-neutral-800 shadow-sm transition-colors hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                 >
                   <X className="size-5" aria-hidden />
                 </button>
@@ -163,7 +163,7 @@ export function MobileNav({
                           onClick={close}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex min-h-12 items-center justify-between rounded-2xl px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
+                            "flex min-h-12 items-center justify-between rounded-2xl px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400",
                             active
                               ? "bg-rose-900 text-rose-950"
                               : "text-neutral-900 hover:bg-rose-900 hover:text-rose-950",
@@ -215,7 +215,7 @@ export function MobileNav({
                   <Link
                     href={ROUTES.ACCOUNT}
                     onClick={close}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-neutral-100 px-4 py-2.5 text-sm font-bold text-neutral-900 shadow-soft transition-colors hover:bg-rose-900 hover:text-rose-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-neutral-100 px-4 py-2.5 text-sm font-bold text-neutral-900 shadow-soft transition-colors hover:bg-rose-900 hover:text-rose-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                   >
                     <User className="size-4" aria-hidden />
                     Your account
@@ -224,7 +224,7 @@ export function MobileNav({
                   <Link
                     href={ROUTES.LOGIN}
                     onClick={close}
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-rose-800 px-4 py-2.5 text-sm font-bold text-white shadow-soft transition-colors hover:bg-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-rose-800 px-4 py-2.5 text-sm font-bold text-white shadow-soft transition-colors hover:bg-rose-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
                   >
                     <User className="size-4" aria-hidden />
                     Sign in

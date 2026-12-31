@@ -80,7 +80,7 @@ export function PhotoUploadForm({ orderId, items }: PhotoUploadFormProps) {
             id="photo-product"
             value={productId}
             onChange={(event) => setProductId(event.target.value)}
-            className="mt-1.5 h-11 w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 text-sm shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+            className="mt-1.5 h-11 w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 text-sm shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
           >
             {items.map((item) => (
               <option key={item.productId} value={item.productId}>
@@ -114,7 +114,7 @@ export function PhotoUploadForm({ orderId, items }: PhotoUploadFormProps) {
           type="text"
           maxLength={200}
           placeholder="e.g. Size M, Medium compression, day 3"
-          className="mt-1.5 flex h-11 w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="mt-1.5 flex h-11 w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm shadow-sm outline-none transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
         />
       </div>
       {error && <p className="text-sm font-medium leading-relaxed text-rose-400" role="alert">{error}</p>}

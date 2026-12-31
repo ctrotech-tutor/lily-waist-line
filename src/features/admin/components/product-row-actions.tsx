@@ -76,7 +76,7 @@ export function ProductRowActions({
         value={currentStatus}
         disabled={pending}
         onChange={(event) => void handleStatus(event.target.value)}
-        className="h-9 rounded-full border border-neutral-300 bg-neutral-100 px-3 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+        className="h-9 rounded-full border border-neutral-300 bg-neutral-100 px-3 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
       >
         {PRODUCT_STATUSES.map((option) => (
           <option key={option} value={option}>

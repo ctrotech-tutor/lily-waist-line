@@ -78,7 +78,7 @@ export function WishlistButton({
         aria-pressed={wishlisted}
         aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
         className={cn(
-          "inline-flex h-12 items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:opacity-60",
+          "inline-flex h-12 items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:opacity-60",
           wishlisted
             ? "border-rose-300 bg-rose-900 text-rose-300 hover:bg-rose-900"
             : "border-neutral-300 bg-neutral-100 text-neutral-800 hover:bg-neutral-50",
@@ -103,7 +103,7 @@ export function WishlistButton({
       aria-pressed={wishlisted}
       aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
       className={cn(
-        "flex size-9 items-center justify-center rounded-full bg-neutral-100/95 shadow-md ring-1 ring-black/5 transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 disabled:opacity-60",
+        "flex size-9 items-center justify-center rounded-full bg-neutral-100/95 shadow-md ring-1 ring-black/5 transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:opacity-60",
         className,
       )}
     >

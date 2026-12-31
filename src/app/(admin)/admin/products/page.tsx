@@ -91,7 +91,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
           name="status"
           defaultValue={filter.status}
           aria-label="Status"
-          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
         >
           {STATUS_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>
@@ -103,7 +103,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
           name="stockFilter"
           defaultValue={filter.stockFilter}
           aria-label="Stock"
-          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
         >
           {STOCK_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>

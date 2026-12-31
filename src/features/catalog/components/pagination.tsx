@@ -16,7 +16,7 @@ function pageHref(filters: CatalogFilters, page: number): string {
 }
 
 const linkClassName =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3.5 text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3.5 text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 focus-visible:ring-offset-porcelain";
 
 /** Prev/numbers/next pagination for the shop grid. */
 export function Pagination({ filters, totalPages }: PaginationProps) {

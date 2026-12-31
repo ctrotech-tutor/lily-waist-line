@@ -88,7 +88,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
           name="paymentStatus"
           defaultValue={filter.paymentStatus}
           aria-label="Payment status"
-          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
         >
           {PAYMENT_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>
@@ -100,7 +100,7 @@ export default async function AdminOrdersPage({ searchParams }: AdminOrdersPageP
           name="fulfillmentStatus"
           defaultValue={filter.fulfillmentStatus}
           aria-label="Fulfillment status"
-          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-600/20"
+          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
         >
           {FULFILLMENT_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>

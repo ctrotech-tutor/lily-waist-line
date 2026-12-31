@@ -64,7 +64,7 @@ export function HeaderSearchToggle() {
         aria-label={open ? "Close search" : "Search"}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "flex size-11 items-center justify-center rounded-full text-neutral-800 transition-colors hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
+          "flex size-11 items-center justify-center rounded-full text-neutral-800 transition-colors hover:bg-rose-900 hover:text-rose-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400",
           open && "bg-rose-900 text-rose-200",
         )}
       >

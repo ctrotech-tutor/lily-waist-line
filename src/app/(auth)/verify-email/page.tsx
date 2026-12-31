@@ -42,7 +42,7 @@ export default async function VerifyEmailPage({ searchParams }: VerifyEmailPageP
     <div className="space-y-8">
       <div className="space-y-4 text-center">
         <div className="flex justify-center">
-          <span className="flex size-16 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-4 ring-rose-50">
+          <span className="flex size-16 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-4 ring-rose-300/40">
             <MailCheck className="size-7" aria-hidden />
           </span>
         </div>

@@ -283,5 +283,8 @@ and checkout all join the theme without per-page rewrites. The
 homepage keeps its photo hero, now washed from the left in the dark
 ground and faded at the bottom into the page, with a dark-glass
 navbar state (`glassTop`) while unscrolled so the light nav stays
-readable on the photo. Guardrail tests now assert the dark-surface
+readable on the photo. A follow-up pass raised dim bronze focus
+rings and selected-state rings to the light gold step so keyboard
+focus and selection stay visible on black. Guardrail tests now
+assert the dark-surface
 contrast pairs.

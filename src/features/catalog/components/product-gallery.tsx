@@ -96,9 +96,9 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
               onClick={() => selectImage(index)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
               className={cn(
-                "relative size-20 overflow-hidden rounded-2xl bg-blush shadow-card transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600",
+                "relative size-20 overflow-hidden rounded-2xl bg-blush shadow-card transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400",
                 index === selectedIndex
-                  ? "ring-2 ring-rose-700 ring-offset-2 ring-offset-porcelain"
+                  ? "ring-2 ring-rose-400 ring-offset-2 ring-offset-porcelain"
                   : "ring-1 ring-neutral-200 hover:-translate-y-0.5 hover:ring-rose-300",
               )}
             >

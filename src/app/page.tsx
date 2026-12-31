@@ -127,7 +127,7 @@ export default async function HomePage() {
                   action={ROUTES.SHOP}
                   method="get"
                   role="search"
-                  className="flex max-w-lg items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 py-1.5 pl-6 shadow-soft transition-shadow focus-within:ring-2 focus-within:ring-rose-500/60"
+                  className="flex max-w-lg items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 py-1.5 pl-6 shadow-soft transition-shadow focus-within:ring-2 focus-within:ring-rose-400/60"
                 >
                   <label htmlFor="hero-search" className="sr-only">
                     Search trainers
