@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { distributeTotalStock } from "../../src/features/inventory/stock-allocation.ts";
+import { distributeTotalStock } from "../../lib/services/stock-allocation";
 
 describe("distributeTotalStock", () => {
   it("distributes an uneven total without losing units", () => {

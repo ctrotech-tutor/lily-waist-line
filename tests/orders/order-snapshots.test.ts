@@ -3,7 +3,7 @@ import { describe, it } from 'node:test'
 import {
   createOrderItemSnapshot,
   createShippingAddressSnapshot,
-} from '../../src/features/orders/snapshots'
+} from '../../lib/services/order-snapshots'
 
 describe('order display snapshots', () => {
   it('copies every shipping field into the order snapshot without changing its value', () => {
