@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 
-import { sendPaymentProofReceivedEmail } from "@/features/notifications/triggers";
 import { getCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/db/prisma";
 import { getRequestMeta, writeAuditLog } from "@/lib/security";
@@ -13,10 +12,10 @@ import {
 } from "@/lib/storage/service";
 
 /**
- * Payment-proof upload (dedicated FormData action - files can't use the
+ * Payment-proof upload (dedicated FormData action — files can't use the
  * JSON wrapper). Proofs go to the PRIVATE payment-proofs bucket; only the
  * storagePath is persisted and reads mint signed URLs (queries.ts).
- * Server-action body limit is 6MB (next.config) - cap files at 5MB.
+ * Server-action body limit is 6MB (next.config) — cap files at 5MB.
  */
 
 const MAX_PROOF_BYTES = 5 * 1024 * 1024;
@@ -58,13 +57,8 @@ export async function uploadPaymentProofAction(
 
     const order = (await prisma.order.findUnique({
       where: { id: orderId },
-      select: { id: true, orderNumber: true, userId: true, paymentStatus: true },
-    })) as unknown as {
-      id: string;
-      orderNumber: string;
-      userId: string;
-      paymentStatus: string;
-    } | null;
+      select: { id: true, userId: true, paymentStatus: true },
+    })) as unknown as { id: string; userId: string; paymentStatus: string } | null;
 
     if (!order) return { success: false, error: "Order not found." };
     if (order.userId !== user.id && user.role !== "ADMIN") {
@@ -90,30 +84,6 @@ export async function uploadPaymentProofAction(
       },
       select: { id: true },
     })) as unknown as { id: string };
-
-    // Acknowledge receipt right away. Email is best-effort and must not
-    // fail the upload; the proof is marked only after a successful send.
-    try {
-      const customer = (await prisma.user.findUnique({
-        where: { id: order.userId },
-        select: { fullName: true, email: true },
-      })) as { fullName: string; email: string } | null;
-      if (customer) {
-        const delivered = await sendPaymentProofReceivedEmail(
-          { id: order.id, orderNumber: order.orderNumber },
-          customer,
-          file.name,
-        );
-        if (delivered.success) {
-          await prisma.paymentProof.update({
-            where: { id: proof.id },
-            data: { receiptEmailSentAt: new Date() },
-          });
-        }
-      }
-    } catch (emailError) {
-      console.error("[payments] proof received email failed:", emailError);
-    }
 
     const meta = await getRequestMeta();
     await writeAuditLog({

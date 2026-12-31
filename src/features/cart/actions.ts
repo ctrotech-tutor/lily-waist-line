@@ -13,7 +13,7 @@ import {
 } from "@/lib/security";
 
 /**
- * Minimal cart add - Phase 4 ships the product-page wiring; the full cart
+ * Minimal cart add — Phase 4 ships the product-page wiring; the full cart
  * page, quantity edits and the reservation engine land in Phase 5.
  * Quantity is capped at current stock (reservations guard checkout later).
  */

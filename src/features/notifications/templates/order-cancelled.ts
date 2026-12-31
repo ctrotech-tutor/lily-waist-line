@@ -29,7 +29,7 @@ export const getOrderCancelledTemplate = (data: OrderCancelledData) => {
             <p class="text">We look forward to serving you in the future.</p>
             <p class="text" style="color:#d4af37;font-weight:600">With care, Lily Waist Line</p>
           </div>
-          <div class="footer"><p>Lily Waist Line · Luxury Sculptwear</p></div>
+          <div class="footer"><p>Lily Waist Line — Luxury Sculptwear</p></div>
         </div>
       </body>
       </html>`,

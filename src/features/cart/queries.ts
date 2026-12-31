@@ -2,10 +2,6 @@ import "server-only";
 
 import prisma from "@/lib/db/prisma";
 import { moneyToNumber } from "@/features/catalog/pricing";
-import {
-  computeBundleDiscounts,
-  type BundleDiscountResult,
-} from "@/features/bundles/pricing";
 
 /** Total units in the user's cart (header badge). 0 when signed out. */
 export async function getCartCount(userId: string | null | undefined): Promise<number> {
@@ -42,8 +38,6 @@ export interface CartDetails {
   items: CartItemSummary[];
   subtotal: number;
   itemCount: number;
-  /** Set-completion savings when every bundle piece is in the cart. */
-  bundleDiscount: BundleDiscountResult;
 }
 
 type Row = Record<string, unknown>;
@@ -109,41 +103,9 @@ export async function getCartDetails(userId: string): Promise<CartDetails> {
   })) as unknown as Row[];
 
   const items = rows.map(mapCartItem);
-
-  // Bundle savings are computed from the same live prices; any failure
-  // (e.g. pre-migration database) degrades to no discount, never an error.
-  let bundleDiscount: BundleDiscountResult = { totalDiscount: 0, applied: [] };
-  try {
-    const bundleRows = (await prisma.bundle.findMany({
-      where: { isActive: true },
-      include: { products: { select: { productId: true } } },
-    })) as unknown as Array<{
-      id: string;
-      name: string;
-      discountPercent: number;
-      products: Array<{ productId: string }>;
-    }>;
-    bundleDiscount = computeBundleDiscounts(
-      items.map((item) => ({
-        productId: item.product.id,
-        unitPrice: item.unitPrice,
-        quantity: item.quantity,
-      })),
-      bundleRows.map((bundle) => ({
-        id: bundle.id,
-        name: bundle.name,
-        discountPercent: bundle.discountPercent,
-        productIds: bundle.products.map((link) => link.productId),
-      })),
-    );
-  } catch {
-    bundleDiscount = { totalDiscount: 0, applied: [] };
-  }
-
   return {
     items,
     subtotal: Math.round(items.reduce((sum, item) => sum + item.lineTotal, 0) * 100) / 100,
     itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
-    bundleDiscount,
   };
 }

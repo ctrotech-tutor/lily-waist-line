@@ -35,21 +35,10 @@ and (
 );
 
 insert into public."ProductImage" (id, "productId", url, "storagePath", "altText", "imageType", "isDefault", "sortOrder", "createdAt", "updatedAt")
-select gen_random_uuid()::text, p.id, img.url, img.url, p.name, 'gallery', true, 0, now(), now()
+select gen_random_uuid()::text, p.id, img.url, img.url, p.name, 'gallery', img.sort_order = 0, img.sort_order, now(), now()
 from public."Product" p
-join (values
-  ('sculpting-classic-waist-trainer', '/images/brand/product-sculpt.jpg'),
-  ('everyday-comfort-waist-trainer', '/images/brand/product-everyday.jpg'),
-  ('postpartum-recovery-trainer', '/images/brand/product-postpartum.jpg')
-) as img(slug, url) on img.slug = p.slug
+cross join (values ('/img-p-1.png',0),('/img-p-2.png',1),('/img-1.png',2),('/img-p-3.png',3)) as img(url, sort_order)
 where not exists (select 1 from public."ProductImage" pi where pi."productId" = p.id);
-
-insert into public."ProductImage" (id, "productId", url, "storagePath", "altText", "imageType", "isDefault", "sortOrder", "createdAt", "updatedAt")
-select gen_random_uuid()::text, p.id, '/images/brand/detail-fabric.jpg', '/images/brand/detail-fabric.jpg',
-  'Close-up of breathable mesh compression fabric and panel stitching', 'gallery', false, 1, now(), now()
-from public."Product" p
-where exists (select 1 from public."ProductImage" pi where pi."productId" = p.id and pi."isDefault" = true)
-and not exists (select 1 from public."ProductImage" pi where pi."productId" = p.id and pi."sortOrder" = 1);
 
 -- Demo payment recipients + welcome coupon (dev/preview only).
 update public."PaymentConfiguration" set "cashAppHandle" = '$LilyWaistLineDemo', enabled = true, "updatedAt" = now() where "paymentMethod" = 'CASH_APP';
@@ -57,32 +46,3 @@ update public."PaymentConfiguration" set "paypalHandle" = 'lilywaistline-demo', 
 insert into public."Coupon" (id, code, type, value, "minSubtotal", "maxDiscount", "usageLimit", "usedCount", active, "createdAt", "updatedAt")
 values (gen_random_uuid()::text, 'WELCOME10', 'PERCENT'::"CouponType", 10, 0, 25, null, 0, true, now(), now())
 on conflict (code) do nothing;
-
--- First bundle activation (idempotent by slug). Discount applies in cart,
--- checkout, and order placement automatically.
-insert into public."Bundle" (id, name, slug, description, "discountPercent", "isActive", "sortOrder", "createdAt", "updatedAt")
-values (
-  gen_random_uuid()::text,
-  'Complete the set',
-  'complete-the-set',
-  'One of each trainer, so you can match compression and comfort to the day. The discount applies automatically when all three styles are in your cart.',
-  10,
-  true,
-  0,
-  now(),
-  now()
-)
-on conflict (slug) do update set
-  name = excluded.name,
-  description = excluded.description,
-  "discountPercent" = excluded."discountPercent",
-  "isActive" = excluded."isActive",
-  "sortOrder" = excluded."sortOrder",
-  "updatedAt" = now();
-
-insert into public."BundleProduct" ("bundleId", "productId")
-select b.id, p.id
-from public."Bundle" b
-join public."Product" p on p.slug in ('postpartum-recovery-trainer','everyday-comfort-waist-trainer','sculpting-classic-waist-trainer')
-where b.slug = 'complete-the-set'
-on conflict ("bundleId", "productId") do nothing;

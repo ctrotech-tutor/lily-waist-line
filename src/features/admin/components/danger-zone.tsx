@@ -93,18 +93,18 @@ export function DangerZone() {
   };
 
   return (
-    <div className="brand-sheen space-y-4 rounded-[1.5rem] border border-rose-300/80 bg-rose-900/70 p-6 shadow-soft">
-      <h2 className="flex items-center gap-3 font-serif text-2xl tracking-tight text-rose-950">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-rose-800 text-white shadow-soft"><AlertTriangle className="size-4.5" aria-hidden /></span> Danger zone
+    <div className="space-y-4 rounded-2xl border border-rose-300 bg-rose-50/50 p-5">
+      <h2 className="flex items-center gap-2 font-semibold text-rose-800">
+        <AlertTriangle className="size-5" aria-hidden /> Danger zone
       </h2>
-      <p className="text-sm leading-relaxed text-rose-950/75">
+      <p className="text-sm text-rose-900/70">
         These actions are powerful and audited. Export a backup before clearing data.
       </p>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-800 bg-neutral-100 px-5 py-4 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3">
         <span>
-          <span className="block font-semibold tracking-tight text-neutral-950">Export store data (JSON)</span>
-          <span className="mt-0.5 block text-sm leading-relaxed text-neutral-500">
+          <span className="block font-medium text-neutral-950">Export store data (JSON)</span>
+          <span className="block text-sm text-neutral-500">
             Customers, orders, products and payment configs in one file.
           </span>
         </span>
@@ -114,10 +114,10 @@ export function DangerZone() {
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-800 bg-neutral-100 px-5 py-4 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3">
         <span>
-          <span className="block font-semibold tracking-tight text-neutral-950">Reset payment settings</span>
-          <span className="mt-0.5 block text-sm leading-relaxed text-neutral-500">
+          <span className="block font-medium text-neutral-950">Reset payment settings</span>
+          <span className="block text-sm text-neutral-500">
             Disables Cash App and PayPal and clears destinations.
           </span>
         </span>
@@ -137,21 +137,21 @@ export function DangerZone() {
             variant="outline"
             disabled={pending}
             onClick={() => setConfirming("reset")}
-            className="border-rose-300 text-rose-300 hover:bg-rose-900"
+            className="border-rose-300 text-rose-700 hover:bg-rose-50"
           >
             <RotateCcw aria-hidden /> Reset
           </Button>
         )}
       </div>
 
-      <div className="rounded-2xl border border-rose-800 bg-neutral-100 px-5 py-4 shadow-card">
+      <div className="rounded-xl border border-neutral-200 bg-white px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span>
-            <span className="block font-semibold tracking-tight text-neutral-950">Clear all store data</span>
-            <span className="mt-0.5 block text-sm leading-relaxed text-neutral-500">
-              Deletes customers (including login accounts), orders, payment proofs, products,
-              carts, wishlists, and addresses, along with their stored files. Admins, payment
-              settings, coupons, and the audit trail remain.
+            <span className="block font-medium text-neutral-950">Clear all store data</span>
+            <span className="block text-sm text-neutral-500">
+              Deletes customers (incl. login accounts), orders, proofs, products, carts,
+              wishlists and addresses — plus their stored files. Admins, payment settings,
+              coupons and the audit trail remain.
             </span>
           </span>
           {confirming !== "clear" && (
@@ -160,7 +160,7 @@ export function DangerZone() {
               variant="outline"
               disabled={pending}
               onClick={() => setConfirming("clear")}
-              className="border-rose-300 text-rose-300 hover:bg-rose-900"
+              className="border-rose-300 text-rose-700 hover:bg-rose-50"
             >
               <Trash2 aria-hidden /> Clear data
             </Button>
@@ -168,7 +168,7 @@ export function DangerZone() {
         </div>
         {confirming === "clear" && (
           <form
-            className="mt-4 space-y-4 border-t border-rose-800 pt-5"
+            className="mt-4 space-y-3 border-t border-rose-100 pt-4"
             onSubmit={(event) => {
               event.preventDefault();
               void handleClear();
@@ -176,7 +176,7 @@ export function DangerZone() {
           >
             <div className="space-y-1.5">
               <Label htmlFor="clear-phrase">
-                Type <span className="rounded-lg bg-rose-950 px-2 py-0.5 font-mono text-xs font-bold text-white">{CLEAR_DATA_CONFIRM_PHRASE}</span> to confirm
+                Type <span className="font-mono font-semibold">{CLEAR_DATA_CONFIRM_PHRASE}</span> to confirm
               </Label>
               <Input
                 id="clear-phrase"

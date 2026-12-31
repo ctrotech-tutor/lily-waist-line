@@ -31,11 +31,11 @@ export const getOrderProcessingTemplate = (data: OrderProcessingData) => {
             <div class="badge">In Progress</div>
             <p class="text">Dear ${firstName},</p>
             <p class="text">Great news! Your order <strong>${orderNumber}</strong> is now being processed. Our team is carefully preparing your items for shipment.</p>
-            <p class="text">You'll receive another email as soon as your order ships, along with tracking information so you can follow it all the way to your doorstep.</p>
+            <p class="text">You'll receive another email as soon as your order ships, along with tracking information so you can follow its journey to your doorstep.</p>
             <table class="table"><thead><tr><th>Item</th><th style="text-align:center">Qty</th></tr></thead><tbody>${itemsHtml}</tbody></table>
-            <p class="text" style="color:#d4af37;font-weight:600">Thanks for your patience. We're getting your order ready.</p>
+            <p class="text" style="color:#d4af37;font-weight:600">Thank you for your patience — we're crafting excellence for you.</p>
           </div>
-          <div class="footer"><p>Lily Waist Line · Luxury Sculptwear</p></div>
+          <div class="footer"><p>Lily Waist Line — Luxury Sculptwear</p></div>
         </div>
       </body>
       </html>`,

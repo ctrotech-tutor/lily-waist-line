@@ -45,11 +45,9 @@ export function ForgotPasswordForm() {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-3 text-center">
-        <h1 className="font-serif text-4xl tracking-tight text-neutral-950">
-          Reset your <em className="italic text-rose-300">password</em>
-        </h1>
-        <p className="text-[0.95rem] leading-relaxed text-neutral-600">
+      <div className="space-y-2 text-center">
+        <h1 className="font-serif text-3xl tracking-tight text-neutral-950">Reset your password</h1>
+        <p className="text-sm text-neutral-500">
           Enter the email tied to your account and we&apos;ll send you a secure reset link.
         </p>
       </div>
@@ -59,12 +57,10 @@ export function ForgotPasswordForm() {
       {notice ? (
         <div className="space-y-4">
           <FormAlert tone="success" message={notice} />
-          <div className="flex flex-col items-center gap-3 text-center">
-            <span className="flex size-14 items-center justify-center rounded-full bg-rose-900 text-rose-300 ring-4 ring-rose-300/40">
-              <MailCheck className="size-6" aria-hidden />
-            </span>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <MailCheck className="size-8 text-neutral-300" aria-hidden />
             <p className="text-sm text-neutral-500">
-              The link expires soon. Open it on this device to choose a new password.
+              The link expires soon — open it on this device to choose a new password.
             </p>
           </div>
         </div>
@@ -89,7 +85,7 @@ export function ForgotPasswordForm() {
 
       <p className="text-center text-sm text-neutral-500">
         Remembered it?{" "}
-        <Link href={ROUTES.LOGIN} className="font-semibold text-rose-300 underline-offset-4 hover:underline">
+        <Link href={ROUTES.LOGIN} className="font-medium text-rose-700 underline-offset-4 hover:underline">
           Back to sign in
         </Link>
       </p>

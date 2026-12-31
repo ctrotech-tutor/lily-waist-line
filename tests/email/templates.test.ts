@@ -10,13 +10,7 @@ import {
   getPasswordResetEmailTemplate,
   getPasswordResetSuccessEmailTemplate,
   getPaymentInstructionsTemplate,
-  getPaymentReminderTemplate,
-  getBackInStockTemplate,
-  getCartReminderTemplate,
   getPaymentReceivedTemplate,
-  getPaymentProofReceivedTemplate,
-  getPostDeliveryPromptTemplate,
-  getLoyaltyReminderTemplate,
   getPaymentRejectedTemplate,
   getShippingUpdateTemplate,
   getVerificationEmailTemplate,
@@ -134,56 +128,6 @@ describe('order email templates', () => {
     )
   })
 
-  it('payment received renders loyalty earnings when supplied', () => {
-    assertRendered(
-      'payment received loyalty',
-      getPaymentReceivedTemplate({
-        ...base,
-        orderNumber: 'LWL-2026-ABC123',
-        paymentMethod: 'Cash App',
-        amount: '$69.99',
-        pointsEarned: 69,
-        pointsBalance: 119,
-        loyaltyUrl: 'https://www.lilywaistline.com/account/loyalty',
-        items,
-      }),
-      ['69', '/account/loyalty'],
-    )
-  })
-
-  it('payment proof received renders order tracking link', () => {
-    const rendered = getPaymentProofReceivedTemplate({
-      ...base,
-      orderNumber: 'LWL-2026-ABC123',
-      orderId: 'order-1',
-      fileName: 'cashapp-proof.png',
-    })
-    assertRendered('payment proof received', rendered, ['LWL-2026-ABC123', '/orders/order-1', 'cashapp-proof.png'])
-    assert.ok(rendered.subject.includes('received your payment proof'))
-  })
-
-  it('post-delivery prompt renders review, photo, and referral actions', () => {
-    const rendered = getPostDeliveryPromptTemplate({
-      ...base,
-      orderNumber: 'LWL-2026-ABC123',
-      orderId: 'order-1',
-      productName: 'Sculpting Classic Waist Trainer',
-      reviewUrl: 'https://www.lilywaistline.com/product/p1/sculpting#reviews',
-      referralCode: 'ABCD2345',
-    })
-    assertRendered('post delivery prompt', rendered, ['Sculpting Classic Waist Trainer', '#reviews', '/orders/order-1', 'ABCD2345'])
-  })
-
-  it('loyalty reminder renders balance and referral code', () => {
-    const rendered = getLoyaltyReminderTemplate({
-      ...base,
-      pointsBalance: 250,
-      pointsValueLabel: '$2.50',
-      referralCode: 'ABCD2345',
-    })
-    assertRendered('loyalty reminder', rendered, ['$2.50', '/account/loyalty', 'ABCD2345'])
-  })
-
   it('payment rejected renders the reason', () => {
     assertRendered(
       'payment rejected',
@@ -245,68 +189,5 @@ describe('order email templates', () => {
       }),
       ['USPS', '9400111899560334421234'],
     )
-  })
-})
-
-describe('payment reminder email template', () => {
-  const reminderBase = {
-    ...base,
-    orderNumber: 'LWL-2026-TEST01',
-    orderId: 'order-1',
-    deadlineLabel: 'Jan 2, 2026, 9:00 AM',
-    paymentMethodLabel: 'Cash App',
-  }
-
-  it('early reminder renders deadline and order link', () => {
-    const rendered = getPaymentReminderTemplate({ ...reminderBase, stage: 'EARLY' })
-    assertRendered('payment reminder early', rendered, ['LWL-2026-TEST01', '/orders/order-1'])
-    assert.ok(rendered.subject.includes('Payment reminder'))
-  })
-
-  it('final reminder renders an urgent subject', () => {
-    const rendered = getPaymentReminderTemplate({ ...reminderBase, stage: 'FINAL' })
-    assertRendered('payment reminder final', rendered, ['LWL-2026-TEST01'])
-    assert.ok(rendered.subject.includes('Final reminder'))
-  })
-})
-
-describe('back in stock email template', () => {
-  it('renders product, variant, and shop link', () => {
-    const rendered = getBackInStockTemplate({
-      ...base,
-      productName: 'Sculpting Classic Waist Trainer',
-      productUrl: 'https://lilywaistline.com/product/p1/sculpting-classic',
-      variantLabel: 'M · HIGH',
-    })
-    assertRendered('back in stock', rendered, ['Sculpting Classic Waist Trainer', 'M · HIGH', '/product/p1/'])
-    assert.ok(rendered.subject.includes('back in stock'))
-  })
-
-  it('renders without a variant label', () => {
-    const rendered = getBackInStockTemplate({
-      ...base,
-      productName: 'Everyday Comfort Waist Trainer',
-      productUrl: 'https://lilywaistline.com/product/p2/everyday-comfort',
-      variantLabel: null,
-    })
-    assertRendered('back in stock product-wide', rendered, ['Everyday Comfort Waist Trainer'])
-  })
-})
-
-describe('cart reminder email template', () => {
-  const cartBase = {
-    ...base,
-    cartUrl: 'https://lilywaistline.com/cart',
-    items: [
-      { name: 'Everyday Comfort Waist Trainer', variantLabel: 'M · MEDIUM', quantity: 1, lineLabel: '$44.99' },
-      { name: 'Postpartum Recovery Trainer', variantLabel: 'L · LIGHT', quantity: 2, lineLabel: '$139.98' },
-    ],
-    subtotalLabel: '$184.97',
-  }
-
-  it('renders items, subtotal, and cart link', () => {
-    const rendered = getCartReminderTemplate(cartBase)
-    assertRendered('cart reminder', rendered, ['Everyday Comfort Waist Trainer', 'L · LIGHT', '$184.97', '/cart'])
-    assert.ok(rendered.subject.includes('left something'))
   })
 })

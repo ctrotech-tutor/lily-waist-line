@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
 
-export const metadata: Metadata = { title: "Reset password" };
+export const metadata: Metadata = { title: "Reset password — Lily Waist Line" };
 
 export default function ForgotPasswordPage() {
   return <ForgotPasswordForm />;

@@ -12,7 +12,7 @@ import type { AuthUser, Role } from "./types";
 /**
  * Server-side auth guards. The session is ALWAYS revalidated with
  * supabase.auth.getUser() (never getSession()), and the profile is read
- * from Postgres - the DB is the source of truth for role/status.
+ * from Postgres — the DB is the source of truth for role/status.
  *
  * getCurrentUser is wrapped in React `cache()` so multiple calls within a
  * single request (layout + page + actions) collapse to one auth + DB hit.

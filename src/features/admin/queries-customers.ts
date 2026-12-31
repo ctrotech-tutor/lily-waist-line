@@ -18,7 +18,6 @@ export interface AdminCustomerListItem {
   emailVerified: boolean;
   orderCount: number;
   totalSpent: number;
-  loyaltyPoints: number;
   createdAt: string;
 }
 
@@ -73,7 +72,6 @@ export async function getAdminCustomers(
       totalSpent: orders
         .filter((order) => order.paymentStatus === "PAID")
         .reduce((sum, order) => sum + moneyToNumber(order.total), 0),
-      loyaltyPoints: Math.max(0, Math.floor(Number(row.loyaltyPoints ?? 0))),
       createdAt: iso(row.createdAt) ?? "",
     };
   });
@@ -95,15 +93,6 @@ export interface AdminCustomerOrder {
   fulfillmentStatus: string;
   total: number;
   itemCount: number;
-}
-
-export interface AdminCustomerLoyaltyTransaction {
-  id: string;
-  type: string;
-  points: number;
-  balanceAfter: number;
-  note: string | null;
-  createdAt: string;
 }
 
 export interface AdminCustomerDetail {
@@ -135,15 +124,6 @@ export interface AdminCustomerDetail {
     phone: string | null;
     isDefault: boolean;
   }>;
-  loyalty: {
-    points: number;
-    pointsValue: number;
-    referralCode: string | null;
-    referredById: string | null;
-    lastLoyaltyReminderAt: string | null;
-    lastReferralInviteAt: string | null;
-    transactions: AdminCustomerLoyaltyTransaction[];
-  };
   orders: AdminCustomerOrder[];
 }
 
@@ -155,11 +135,6 @@ export async function getAdminCustomerById(
     where: { id: customerId },
     include: {
       addresses: { where: { deletedAt: null }, orderBy: { createdAt: "asc" } },
-      loyaltyTransactions: {
-        select: { id: true, type: true, points: true, balanceAfter: true, note: true, createdAt: true },
-        orderBy: { createdAt: "desc" },
-        take: 20,
-      },
       orders: {
         include: { orderItems: { select: { quantity: true } } },
         orderBy: { createdAt: "desc" },
@@ -215,24 +190,6 @@ export async function getAdminCustomerById(
       phone: (address.phone as string | null) ?? null,
       isDefault: Boolean(address.isDefault),
     })),
-    loyalty: {
-      points: Math.max(0, Math.floor(Number(row.loyaltyPoints ?? 0))),
-      pointsValue: Math.max(0, Math.floor(Number(row.loyaltyPoints ?? 0))) / 100,
-      referralCode: (row.referralCode as string | null) ?? null,
-      referredById: (row.referredById as string | null) ?? null,
-      lastLoyaltyReminderAt: iso(row.lastLoyaltyReminderAt),
-      lastReferralInviteAt: iso(row.lastReferralInviteAt),
-      transactions: (((row.loyaltyTransactions as Row[] | undefined) ?? []) as Row[]).map(
-        (tx) => ({
-          id: String(tx.id),
-          type: String(tx.type ?? ""),
-          points: Number(tx.points ?? 0),
-          balanceAfter: Number(tx.balanceAfter ?? 0),
-          note: (tx.note as string | null) ?? null,
-          createdAt: iso(tx.createdAt) ?? "",
-        }),
-      ),
-    },
     orders,
   };
 }

@@ -20,7 +20,7 @@ import {
  * Email changes go through Supabase Auth first (`auth.updateUser({email})`
  * sends a confirmation to the NEW address). The Prisma email is only
  * updated when the confirmation lands and syncAuthUserProfile runs via
- * /auth/callback or the auth webhook - never optimistically.
+ * /auth/callback or the auth webhook — never optimistically.
  */
 export async function updateProfileAction(input: UpdateProfileInput) {
   return withUserAction(

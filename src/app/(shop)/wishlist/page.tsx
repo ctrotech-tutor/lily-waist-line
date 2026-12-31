@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/empty-state";
 import { ProductGrid } from "@/features/catalog/components/product-grid";
 import { getWishlistProducts } from "@/features/catalog/queries";
 import { requireUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
-import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Wishlist" };
+export const metadata: Metadata = { title: "Wishlist — Lily Waist Line" };
 
 /**
  * Signed-in user's wishlist. Middleware already gates /wishlist to
@@ -24,18 +22,14 @@ export default async function WishlistPage() {
   });
 
   return (
-    <div className="space-y-10">
-      <div className="max-w-2xl space-y-4">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
-
-          Saved for later
-        </p>
-        <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-          Your <em className="italic text-rose-300">wishlist</em>
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
+          Your wishlist
         </h1>
-        <p className="text-neutral-500">
+        <p className="text-sm text-neutral-500">
           {products.length > 0
-            ? `${products.length} saved ${products.length === 1 ? "item" : "items"}. Tap the heart on any product to remove it.`
+            ? `${products.length} saved ${products.length === 1 ? "item" : "items"} — tap the heart on any product to remove it.`
             : "Products you save will appear here."}
         </p>
       </div>
@@ -43,20 +37,20 @@ export default async function WishlistPage() {
       {products.length > 0 ? (
         <ProductGrid products={products} wishlistIds={products.map((p) => p.id)} />
       ) : (
-        <EmptyState
-          icon={Heart}
-          title="Nothing saved yet"
-          description="Tap the heart on any product to save it here for later."
-        >
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href={ROUTES.SHOP} className={cn(buttonVariants({ size: "lg" }))}>
-              Start shopping <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link href={ROUTES.COLLECTIONS} className={buttonVariants({ size: "lg", variant: "outline" })}>
-              Browse collections
-            </Link>
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-16 text-center">
+          <span className="flex size-14 items-center justify-center rounded-full bg-rose-50 text-rose-700">
+            <Heart className="size-7" aria-hidden />
+          </span>
+          <div className="space-y-1.5">
+            <h2 className="font-serif text-2xl text-neutral-950">Nothing saved yet</h2>
+            <p className="mx-auto max-w-sm text-sm text-neutral-500">
+              Tap the heart on any product to save it here for later.
+            </p>
           </div>
-        </EmptyState>
+          <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
+            Start shopping
+          </Link>
+        </div>
       )}
     </div>
   );

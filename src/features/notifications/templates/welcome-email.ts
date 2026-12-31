@@ -96,19 +96,19 @@ export const getWelcomeEmailTemplate = (data: WelcomeEmailData) => {
           <div class="content">
             <h1 class="title">Welcome, ${firstName}!</h1>
             <p class="subtitle">
-              Thank you for creating your account. We're glad you're here.
+              Thank you for joining Lily Waist Line. Your journey to confidence and transformation begins today.
             </p>
 
             <p>
-              Our waist trainers are made to support and shape, so you can feel comfortable and confident
-              all day.
+              We're thrilled to have you as part of our exclusive community. Our premium waist trainers are designed
+              to sculpt your silhouette and boost your confidence with every wear.
             </p>
 
             <p>
               <strong>What's next?</strong><br>
-              • Browse the collection and pick your size and compression<br>
-              • Use our sizing guidance if you're between sizes<br>
-              • Track your order from confirmation to delivery
+              • Explore our curated collection of premium waist trainers<br>
+              • Discover your perfect size and compression level<br>
+              • Join thousands of satisfied customers worldwide
             </p>
 
             <div style="text-align: center; margin: 30px 0;">
@@ -125,7 +125,7 @@ export const getWelcomeEmailTemplate = (data: WelcomeEmailData) => {
 
           <div class="footer">
             <div class="gold-accent">© 2026 Lily Waist Line</div>
-            <div>Waist Trainers & Sculptwear</div>
+            <div>Luxury • Confidence • Transformation</div>
           </div>
         </div>
       </body>
@@ -136,21 +136,21 @@ Welcome to Lily Waist Line
 
 Dear ${firstName},
 
-Thank you for creating your account. We're glad you're here.
+Thank you for joining Lily Waist Line. Your journey to confidence and transformation begins today.
 
-Our waist trainers are made to support and shape, so you can feel comfortable and confident all day.
+We're thrilled to have you as part of our exclusive community. Our premium waist trainers are designed to sculpt your silhouette and boost your confidence with every wear.
 
 What's next?
-• Browse the collection and pick your size and compression
-• Use our sizing guidance if you're between sizes
-• Track your order from confirmation to delivery
+• Explore our curated collection of premium waist trainers
+• Discover your perfect size and compression level
+• Join thousands of satisfied customers worldwide
 
 Shop Now: ${appUrl}/shop
 
 This email was sent to ${email}. If you didn't create an account, please contact our support team.
 
 © 2026 Lily Waist Line
-Waist Trainers & Sculptwear
+Luxury • Confidence • Transformation
     `,
   };
 };

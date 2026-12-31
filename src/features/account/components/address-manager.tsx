@@ -65,35 +65,33 @@ export function AddressManager({ addresses }: AddressManagerProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-neutral-600">
+        <p className="text-sm text-neutral-500">
           {addresses.length === 0
             ? "No saved addresses yet."
             : `${addresses.length} saved ${addresses.length === 1 ? "address" : "addresses"}`}
         </p>
         {!creating && (
-          <Button type="button" onClick={() => { setCreating(true); setEditingId(null); }}>
+          <Button type="button" size="sm" onClick={() => { setCreating(true); setEditingId(null); }}>
             <Plus aria-hidden /> Add new address
           </Button>
         )}
       </div>
 
       {creating && (
-        <Card className="border-rose-800 shadow-soft">
-          <CardContent className="p-6 sm:p-7">
+        <Card>
+          <CardContent className="pt-6">
             <AddressForm onDone={() => setCreating(false)} onCancel={() => setCreating(false)} />
           </CardContent>
         </Card>
       )}
 
       {addresses.length === 0 && !creating ? (
-        <Card className="brand-sheen border-dashed border-rose-700 bg-gradient-to-br from-neutral-100 to-blush/50 shadow-card">
-          <CardContent className="flex flex-col items-center gap-4 px-6 py-12 text-center">
-            <span className="flex size-16 items-center justify-center rounded-full bg-rose-900 text-rose-300">
-              <MapPin className="size-7" aria-hidden />
-            </span>
-            <div className="space-y-1.5">
-              <p className="font-serif text-2xl tracking-tight text-neutral-950">No addresses saved</p>
-              <p className="text-sm leading-relaxed text-neutral-500">
+        <Card>
+          <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+            <MapPin className="size-10 text-neutral-300" aria-hidden />
+            <div>
+              <p className="font-medium text-neutral-900">No addresses saved</p>
+              <p className="text-sm text-neutral-500">
                 Add a shipping address to check out faster next time.
               </p>
             </div>
@@ -107,8 +105,8 @@ export function AddressManager({ addresses }: AddressManagerProps) {
 
             if (isEditing) {
               return (
-                <Card key={address.id} className="border-rose-800 shadow-soft md:col-span-2">
-                  <CardContent className="p-6 sm:p-7">
+                <Card key={address.id} className="md:col-span-2">
+                  <CardContent className="pt-6">
                     <AddressForm
                       initial={address}
                       onDone={() => setEditingId(null)}
@@ -120,21 +118,21 @@ export function AddressManager({ addresses }: AddressManagerProps) {
             }
 
             return (
-              <Card key={address.id} className={cn("shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift", address.isDefault && "brand-sheen border-rose-300 bg-gradient-to-br from-neutral-100 to-rose-900/80 shadow-soft ring-1 ring-rose-200")}>
+              <Card key={address.id} className={cn(address.isDefault && "border-rose-300 ring-1 ring-rose-200")}>
                 <CardContent className="flex h-full flex-col gap-4 pt-6">
                   <div className="flex flex-wrap items-center gap-2">
                     {address.label && (
-                      <span className="rounded-full border border-neutral-200 bg-cream px-3 py-1 text-xs font-semibold text-neutral-800">
+                      <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-700">
                         {address.label}
                       </span>
                     )}
                     {address.isDefault && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-rose-800 px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-rose-700 px-2.5 py-0.5 text-xs font-medium text-white">
                         <Star className="size-3 fill-current" aria-hidden /> Default
                       </span>
                     )}
                     {address.isBilling && (
-                      <span className="rounded-full border border-gold-soft bg-gold-soft/50 px-3 py-1 text-xs font-semibold text-neutral-900">
+                      <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-900">
                         Billing
                       </span>
                     )}
@@ -142,13 +140,13 @@ export function AddressManager({ addresses }: AddressManagerProps) {
 
                   <address className="flex-1 text-sm not-italic leading-relaxed text-neutral-700">
                     {formatAddress(address).map((line, index) => (
-                      <span key={`${address.id}-${index}`} className={cn("block", index === 0 && "font-serif text-lg font-semibold tracking-tight text-neutral-950")}>
+                      <span key={`${address.id}-${index}`} className={cn("block", index === 0 && "font-semibold text-neutral-950")}>
                         {line}
                       </span>
                     ))}
                   </address>
 
-                  <div className="flex flex-wrap items-center gap-1.5 border-t border-rose-800/80 pt-3.5">
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-neutral-100 pt-3">
                     <Button
                       type="button"
                       variant="ghost"
@@ -207,7 +205,7 @@ export function AddressManager({ addresses }: AddressManagerProps) {
                         size="sm"
                         disabled={pending}
                         onClick={() => setConfirmDeleteId(address.id)}
-                        className="text-rose-400 hover:bg-rose-900 hover:text-rose-300"
+                        className="text-rose-700 hover:bg-rose-50 hover:text-rose-800"
                       >
                         <Trash2 aria-hidden /> Delete
                       </Button>

@@ -29,7 +29,7 @@ interface PendingImage {
 }
 
 const selectClassName =
-  "h-11 w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30";
+  "h-10 rounded-xl border border-neutral-300 bg-white px-3 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25";
 
 function unique(values: string[]): string[] {
   return [...new Set(values)];
@@ -255,8 +255,8 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      <section className="space-y-5 rounded-[1.5rem] border border-rose-800/80 bg-neutral-100 p-6 shadow-soft">
-        <h2 className="font-serif text-2xl tracking-tight text-neutral-950">Basics</h2>
+      <section className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-5">
+        <h2 className="font-medium text-neutral-950">Basics</h2>
         <div className="space-y-1.5">
           <Label htmlFor="product-name">Name</Label>
           <Input id="product-name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={200} />
@@ -273,7 +273,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
             onChange={(e) => setDescription(e.target.value)}
             rows={5}
             maxLength={10000}
-            className="w-full rounded-2xl border border-neutral-300 bg-neutral-100 px-4 py-3 text-sm leading-relaxed shadow-sm transition-all placeholder:text-neutral-500 hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
+            className="w-full rounded-xl border border-neutral-300 px-3.5 py-2 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -298,14 +298,14 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
         </div>
       </section>
 
-      <section className="space-y-5 rounded-[1.5rem] border border-rose-800/80 bg-neutral-100 p-6 shadow-soft">
-        <h2 className="font-serif text-2xl tracking-tight text-neutral-950">Variants &amp; inventory</h2>
+      <section className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-5">
+        <h2 className="font-medium text-neutral-950">Variants &amp; inventory</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <fieldset>
-            <legend className="text-sm font-semibold text-neutral-900">Sizes</legend>
+            <legend className="text-sm font-medium text-neutral-800">Sizes</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {PRODUCT_SIZES.map((size) => (
-                <label key={size} className="flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 bg-neutral-100 px-3.5 py-2 text-sm font-medium shadow-sm transition-all hover:border-rose-300 hover:bg-rose-900/70 has-checked:border-rose-700 has-checked:bg-rose-900 has-checked:text-rose-950">
+                <label key={size} className="flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1.5 text-sm">
                   <input
                     type="checkbox"
                     checked={sizes.includes(size)}
@@ -318,10 +318,10 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
             </div>
           </fieldset>
           <fieldset>
-            <legend className="text-sm font-semibold text-neutral-900">Compression levels</legend>
+            <legend className="text-sm font-medium text-neutral-800">Compression levels</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {PRODUCT_COMPRESSIONS.map((level) => (
-                <label key={level} className="flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 bg-neutral-100 px-3.5 py-2 text-sm font-medium shadow-sm transition-all hover:border-rose-300 hover:bg-rose-900/70 has-checked:border-rose-700 has-checked:bg-rose-900 has-checked:text-rose-950">
+                <label key={level} className="flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 px-3 py-1.5 text-sm">
                   <input
                     type="checkbox"
                     checked={compressions.includes(level)}
@@ -339,7 +339,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
           <div className="space-y-1.5">
             <Label htmlFor="product-stock">Total stock across all variants</Label>
             <Input id="product-stock" inputMode="numeric" value={stockTotal} onChange={(e) => setStockTotal(e.target.value)} required />
-            <p className="text-xs leading-relaxed text-neutral-500">
+            <p className="text-xs text-neutral-400">
               Split evenly across the {sizes.length * compressions.length} selected
               variant{sizes.length * compressions.length === 1 ? "" : "s"}.
               {isEdit ? " Changing stock is blocked while shoppers are checking out." : ""}
@@ -368,7 +368,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
         </div>
 
         <div className="space-y-2 border-t border-neutral-100 pt-4">
-          <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-neutral-500">Per-size variant images (optional)</h3>
+          <h3 className="text-sm font-medium text-neutral-900">Per-size variant images (optional)</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             {sizes.map((size) => {
               const upload = variantUploads[size];
@@ -376,21 +376,21 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
                 ? existingVariantImageBySize[size]
                 : undefined;
               return (
-                <div key={size} className="flex items-center gap-3 rounded-2xl border border-rose-800 bg-blush/40 px-3 py-2.5">
+                <div key={size} className="flex items-center gap-3 rounded-xl bg-neutral-50 px-3 py-2">
                   {(upload || existing) && (
                     <Image
                       src={upload?.url ?? existing?.url ?? ""}
                       alt=""
                       width={40}
                       height={40}
-                      className="size-10 rounded-xl object-cover ring-1 ring-rose-100"
+                      className="size-10 rounded-lg object-cover"
                     />
                   )}
                   <span className="min-w-0 flex-1 text-sm text-neutral-600">
                     Size {size}
                     {existing && !upload ? " · current image" : ""}
                   </span>
-                  <label className="cursor-pointer rounded-full bg-neutral-100 px-3.5 py-1.5 text-sm font-semibold text-rose-300 shadow-sm ring-1 ring-rose-200 transition-all hover:bg-rose-900">
+                  <label className="cursor-pointer text-sm font-medium text-rose-700 hover:underline">
                     {uploadingSlot === `variant-${size}` ? (
                       <Loader2 className="animate-spin" aria-hidden />
                     ) : (
@@ -413,7 +413,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
                     <button
                       type="button"
                       aria-label={`Remove variant image for size ${size}`}
-                      className="text-neutral-500 transition-colors hover:text-rose-300"
+                      className="text-neutral-400 hover:text-rose-700"
                       onClick={() => {
                         setVariantUploads((prev) =>
                           Object.fromEntries(
@@ -437,8 +437,8 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
         </div>
       </section>
 
-      <section className="space-y-5 rounded-[1.5rem] border border-rose-800/80 bg-neutral-100 p-6 shadow-soft">
-        <h2 className="font-serif text-2xl tracking-tight text-neutral-950">Images</h2>
+      <section className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-5">
+        <h2 className="font-medium text-neutral-950">Images</h2>
         <div className="flex flex-wrap items-start gap-4">
           <div className="space-y-2">
             <Label>Main image</Label>
@@ -449,10 +449,10 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
                   alt="Main product"
                   width={96}
                   height={96}
-                  className="size-24 rounded-2xl object-cover shadow-card ring-1 ring-rose-100"
+                  className="size-24 rounded-xl object-cover"
                 />
               )}
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-300 bg-neutral-100 px-4 py-2.5 text-sm font-semibold shadow-sm transition-all hover:-translate-y-px hover:border-rose-300 hover:bg-rose-900">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-neutral-300 px-3 py-2 text-sm font-medium shadow-sm hover:bg-neutral-50">
                 {uploadingSlot === "main" ? (
                   <Loader2 className="animate-spin" aria-hidden />
                 ) : (
@@ -475,7 +475,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
               {(mainImage || (existingMain && !removedMain)) && (
                 <button
                   type="button"
-                  className="text-sm font-semibold text-rose-300 underline-offset-4 hover:underline"
+                  className="text-sm text-rose-700 hover:underline"
                   onClick={() => {
                     setMainImage(null);
                     if (existingMain) setRemovedMain(true);
@@ -495,11 +495,11 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
               .filter((image) => !removedImageIds.includes(image.id))
               .map((image) => (
                 <span key={image.id} className="relative">
-                  <Image src={image.url} alt="" width={80} height={80} className="size-20 rounded-2xl object-cover shadow-card ring-1 ring-rose-100" />
+                  <Image src={image.url} alt="" width={80} height={80} className="size-20 rounded-xl object-cover" />
                   <button
                     type="button"
                     aria-label="Remove gallery image"
-                    className="absolute -right-1.5 -top-1.5 flex size-6 items-center justify-center rounded-full bg-rose-950 p-1 text-white shadow-soft transition-colors hover:bg-rose-800"
+                    className="absolute -right-1.5 -top-1.5 rounded-full bg-neutral-950 p-0.5 text-white"
                     onClick={() =>
                       setRemovedImageIds((prev) => [...prev, image.id])
                     }
@@ -510,11 +510,11 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
               ))}
             {newGallery.map((image, index) => (
               <span key={`${image.storagePath}-${index}`} className="relative">
-                <Image src={image.url} alt="" width={80} height={80} className="size-20 rounded-2xl object-cover shadow-card ring-1 ring-rose-100" />
+                <Image src={image.url} alt="" width={80} height={80} className="size-20 rounded-xl object-cover" />
                 <button
                   type="button"
                   aria-label="Remove gallery image"
-                  className="absolute -right-1.5 -top-1.5 flex size-6 items-center justify-center rounded-full bg-rose-950 p-1 text-white shadow-soft transition-colors hover:bg-rose-800"
+                  className="absolute -right-1.5 -top-1.5 rounded-full bg-neutral-950 p-0.5 text-white"
                   onClick={() =>
                     setNewGallery((prev) => prev.filter((_, i) => i !== index))
                   }
@@ -523,7 +523,7 @@ export function ProductForm({ mode, initial }: ProductFormProps) {
                 </button>
               </span>
             ))}
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-dashed border-rose-300 bg-blush/40 px-4 py-3 text-sm font-semibold text-rose-200 transition-all hover:border-rose-500 hover:bg-rose-900">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-dashed border-neutral-300 px-4 py-3 text-sm font-medium text-neutral-600 hover:bg-neutral-50">
               {uploadingSlot === "gallery" ? (
                 <Loader2 className="animate-spin" aria-hidden />
               ) : (

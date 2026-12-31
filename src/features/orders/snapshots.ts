@@ -1,6 +1,6 @@
 /**
  * Order snapshot builders (pure).
- * Ported verbatim from legacy lib/services/order-snapshots.ts - order and
+ * Ported verbatim from legacy lib/services/order-snapshots.ts — order and
  * item rows copy display fields at purchase time so later address/product
  * edits never rewrite history.
  */

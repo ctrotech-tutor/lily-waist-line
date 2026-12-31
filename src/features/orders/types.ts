@@ -48,9 +48,6 @@ export interface OrderDetail extends OrderSummary {
   shippingFee: number;
   taxAmount: number;
   discountAmount: number;
-  bundleDiscountAmount: number;
-  loyaltyDiscountAmount: number;
-  loyaltyPointsRedeemed: number;
   couponCode: string | null;
   paymentRecipient: string | null;
   paymentUrl: string | null;

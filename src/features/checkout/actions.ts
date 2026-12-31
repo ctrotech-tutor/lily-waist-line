@@ -17,10 +17,6 @@ import {
   type PaymentMethodConfiguration,
 } from "@/features/payments/policy";
 import { sendOrderPlacedEmails } from "@/features/notifications/triggers";
-import { recordStorefrontEvent } from "@/features/observability/service";
-import { computeBundleDiscounts } from "@/features/bundles/pricing";
-import { computeLoyaltyRedemption } from "@/features/loyalty/policy";
-import { redeemPoints } from "@/features/loyalty/service";
 import { getOrderDetailForViewer } from "@/features/orders/queries";
 import prisma from "@/lib/db/prisma";
 import {
@@ -175,7 +171,7 @@ export async function validateCouponAction(input: ValidateCouponInput) {
 }
 
 /**
- * Place an order - one transaction:
+ * Place an order — one transaction:
  * idempotency short-circuit → fresh DB prices → address/payment/coupon
  * validation → server totals vs expected-total check → availability vs
  * stock + other shoppers' holds → conditional stock decrements →
@@ -319,56 +315,9 @@ export async function placeOrderAction(input: PlaceOrderInput) {
           }
         }
 
-        const bundleRows = (await client.bundle.findMany({
-          where: { isActive: true },
-          include: { products: { select: { productId: true } } },
-        })) as Array<{
-          id: string;
-          name: string;
-          discountPercent: number;
-          products: Array<{ productId: string }>;
-        }>;
-        const bundleResult = computeBundleDiscounts(
-          lines.map((line) => ({
-            productId: line.productId,
-            unitPrice: line.unitPrice,
-            quantity: line.quantity,
-          })),
-          bundleRows.map((bundle) => ({
-            id: bundle.id,
-            name: bundle.name,
-            discountPercent: bundle.discountPercent,
-            productIds: bundle.products.map((link) => link.productId),
-          })),
-        );
-
-        let loyalty = { pointsUsed: 0, discountAmount: 0 };
-        const requestedPoints = data.pointsToRedeem ?? 0;
-        if (requestedPoints > 0) {
-          const userRow = (await client.user.findUnique({
-            where: { id: user.id },
-            select: { loyaltyPoints: true },
-          })) as { loyaltyPoints: number } | null;
-          const couponDiscountAmount = coupon
-            ? computeCouponDiscount(subtotal, coupon).discountAmount
-            : 0;
-          loyalty = computeLoyaltyRedemption({
-            balance: Number(userRow?.loyaltyPoints ?? 0),
-            requestedPoints,
-            merchandiseAmount: Math.max(
-              0,
-              subtotal - bundleResult.totalDiscount - couponDiscountAmount,
-            ),
-          });
-        }
-
         const totals = computeOrderTotals(
           lines.map((line) => ({ unitPrice: line.unitPrice, quantity: line.quantity })),
           coupon,
-          {
-            bundleDiscountAmount: bundleResult.totalDiscount,
-            loyaltyDiscountAmount: loyalty.discountAmount,
-          },
         );
 
         if (toCents(totals.total) !== toCents(data.expectedTotalCents / 100)) {
@@ -463,9 +412,6 @@ export async function placeOrderAction(input: PlaceOrderInput) {
             shippingFee: totals.shippingFee,
             taxAmount: totals.taxAmount,
             discountAmount: totals.discountAmount,
-            bundleDiscountAmount: totals.bundleDiscountAmount,
-            loyaltyDiscountAmount: totals.loyaltyDiscountAmount,
-            loyaltyPointsRedeemed: loyalty.pointsUsed,
             couponCode: coupon?.code ?? null,
             total: totals.total,
             currency: "USD",
@@ -541,22 +487,9 @@ export async function placeOrderAction(input: PlaceOrderInput) {
           });
         }
 
-        if (loyalty.pointsUsed > 0) {
-          await redeemPoints(client, {
-            userId: user.id,
-            points: loyalty.pointsUsed,
-            orderId: String(order.id),
-            orderNumber: String(order.orderNumber),
-          });
-        }
-
         await client.cartItem.deleteMany({ where: { userId: user.id } });
 
-        return {
-          orderId: String(order.id),
-          orderNumber: String(order.orderNumber),
-          totalCents: toCents(totals.total),
-        };
+        return { orderId: String(order.id), orderNumber: String(order.orderNumber) };
       });
 
       const meta = await getRequestMeta();
@@ -573,21 +506,6 @@ export async function placeOrderAction(input: PlaceOrderInput) {
         },
         ...meta,
       });
-
-      // Authoritative funnel event (server-side, fail-soft, never throws).
-      await recordStorefrontEvent(
-        {
-          eventType: "order_placed",
-          path: ROUTES.CHECKOUT,
-          metadata: {
-            source: "checkout",
-            orderId: result.orderId,
-            paymentMethod: data.paymentMethod,
-            totalCents: result.totalCents,
-          },
-        },
-        user.id,
-      );
 
       // Order confirmation + payment instructions (never throws).
       const placedOrder = await getOrderDetailForViewer(result.orderId, {

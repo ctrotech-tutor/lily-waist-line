@@ -10,7 +10,7 @@ import { serverEnv } from "@/lib/env/server";
  *
  * Production: Upstash Redis (atomic, serverless-safe) when
  * UPSTASH_REDIS_REST_URL/TOKEN are configured.
- * Development: in-memory fallback with identical semantics - limits still
+ * Development: in-memory fallback with identical semantics — limits still
  * enforced per-process so behavior is testable without cloud credentials.
  *
  * The legacy implementation was in-memory-only, which silently fails open
@@ -31,8 +31,6 @@ export const RATE_LIMIT_CONFIGS = {
   fileUpload: { maxAttempts: 10, windowMs: 60 * 60 * 1000, blockDurationMs: 30 * 60 * 1000 },
   passwordReset: { maxAttempts: 3, windowMs: 60 * 60 * 1000, blockDurationMs: 60 * 60 * 1000 },
   emailResend: { maxAttempts: 3, windowMs: 60 * 60 * 1000, blockDurationMs: 60 * 60 * 1000 },
-  stockNotify: { maxAttempts: 5, windowMs: 60 * 60 * 1000, blockDurationMs: 60 * 60 * 1000 },
-  storefrontEvent: { maxAttempts: 60, windowMs: 60 * 1000, blockDurationMs: 10 * 60 * 1000 },
 } as const satisfies Record<string, RateLimitConfig>;
 
 export type RateLimitAction = keyof typeof RATE_LIMIT_CONFIGS;
@@ -134,7 +132,7 @@ export async function checkRateLimit(
         resetTime: result.reset,
       };
     } catch (error) {
-      // Store unreachable - fail over to memory rather than failing open.
+      // Store unreachable — fail over to memory rather than failing open.
       console.error("[rate-limit] Upstash error, falling back to memory:", error);
     }
   }
@@ -164,6 +162,3 @@ export const checkUploadRateLimit = (userId: string) => checkRateLimit(userId, "
 export const checkPasswordResetRateLimit = (email: string) =>
   checkRateLimit(email, "passwordReset");
 export const checkEmailResendRateLimit = (email: string) => checkRateLimit(email, "emailResend");
-export const checkStockNotifyRateLimit = (email: string) => checkRateLimit(email, "stockNotify");
-export const checkStorefrontEventRateLimit = (identifier: string) =>
-  checkRateLimit(identifier, "storefrontEvent");

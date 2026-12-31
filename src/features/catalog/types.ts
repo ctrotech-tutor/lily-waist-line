@@ -1,6 +1,6 @@
 /**
  * Catalog domain types shared by queries (server), components (client)
- * and pages. Plain serializable shapes - Decimals become numbers and
+ * and pages. Plain serializable shapes — Decimals become numbers and
  * Dates become ISO strings at the query boundary.
  */
 export interface ProductImageSummary {
@@ -41,9 +41,6 @@ export interface ProductSummary {
   maxPrice: number;
   totalStock: number;
   defaultImageUrl: string | null;
-  /** Published review average (1-5, one decimal) or null when none. */
-  ratingAverage: number | null;
-  ratingCount: number;
 }
 
 export interface ProductDetail extends ProductSummary {

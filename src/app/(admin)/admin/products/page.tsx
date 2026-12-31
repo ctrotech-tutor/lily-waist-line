@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Boxes, ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { AdminEmptyState, AdminPageHeader } from "@/features/admin/components/admin-kit";
 import { requireAdminPage } from "@/features/admin/guards";
-import { ProductRowActions } from "@/features/admin/components/product-row-actions";
-import { productStatusClassName } from "@/features/admin/product-status";
+import { ProductRowActions, productStatusClassName } from "@/features/admin/components/product-row-actions";
 import {
   getAdminProducts,
   type AdminStockFilter,
@@ -18,7 +16,7 @@ import { formatPrice } from "@/features/catalog/pricing";
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Admin products" };
+export const metadata: Metadata = { title: "Admin products — Lily Waist Line" };
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 20;
@@ -71,27 +69,28 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
 
   return (
     <div className="space-y-6">
-      <AdminPageHeader
-        eyebrow="Catalog"
-        title="Products"
-        description={`${result.total} ${result.total === 1 ? "product" : "products"}`}
-        actions={
-          <Link href={`${ROUTES.ADMIN_PRODUCTS}/new`} className={buttonVariants()}>
-            <Plus aria-hidden /> New product
-          </Link>
-        }
-      />
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-serif text-3xl text-neutral-950">Products</h1>
+          <p className="mt-1 text-sm text-neutral-500">
+            {result.total} {result.total === 1 ? "product" : "products"}
+          </p>
+        </div>
+        <Link href={`${ROUTES.ADMIN_PRODUCTS}/new`} className={buttonVariants()}>
+          <Plus aria-hidden /> New product
+        </Link>
+      </div>
 
-      <form method="get" action={ROUTES.ADMIN_PRODUCTS} className="flex flex-wrap items-center gap-3 rounded-[1.35rem] border border-rose-800/80 bg-neutral-100 p-3 shadow-card">
+      <form method="get" action={ROUTES.ADMIN_PRODUCTS} className="flex flex-wrap gap-3">
         <div className="relative min-w-56 flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" aria-hidden />
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-400" aria-hidden />
           <Input name="q" defaultValue={filter.q} placeholder="Search name or slug…" className="pl-9" />
         </div>
         <select
           name="status"
           defaultValue={filter.status}
           aria-label="Status"
-          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
+          className="h-10 rounded-xl border border-neutral-300 bg-white px-3 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
         >
           {STATUS_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>
@@ -103,7 +102,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
           name="stockFilter"
           defaultValue={filter.stockFilter}
           aria-label="Stock"
-          className="h-11 rounded-2xl border border-neutral-300 bg-neutral-100 px-3.5 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
+          className="h-10 rounded-xl border border-neutral-300 bg-white px-3 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
         >
           {STOCK_OPTIONS.map((option) => (
             <option key={option || "all"} value={option}>
@@ -119,23 +118,18 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
       </form>
 
       {result.products.length === 0 ? (
-        <AdminEmptyState
-          icon={Boxes}
-          title="No products found"
-          description="Try another search, or create a product."
-        >
-          <Link href={`${ROUTES.ADMIN_PRODUCTS}/new`} className={buttonVariants()}>
-            <Plus aria-hidden /> New product
-          </Link>
-        </AdminEmptyState>
+        <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
+          <p className="font-medium text-neutral-900">No products found</p>
+          <p className="mt-1 text-sm text-neutral-500">Try another search, or create a product.</p>
+        </div>
       ) : (
-        <Card className="overflow-hidden border-rose-800/80 shadow-card">
+        <Card>
           <CardContent className="p-0">
-            <ul className="divide-y divide-rose-100/70">
+            <ul className="divide-y divide-neutral-100">
               {result.products.map((product) => (
                 <li
                   key={product.id}
-                  className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 transition-colors hover:bg-rose-900/60"
+                  className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5"
                 >
                   {product.mainImageUrl ? (
                     <Image
@@ -143,28 +137,28 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
                       alt=""
                       width={48}
                       height={48}
-                      className="size-12 rounded-xl object-cover ring-1 ring-rose-100"
+                      className="size-12 rounded-lg object-cover"
                     />
                   ) : (
-                    <span className="size-12 rounded-xl bg-blush ring-1 ring-rose-100" aria-hidden />
+                    <span className="size-12 rounded-lg bg-neutral-100" aria-hidden />
                   )}
                   <span className="min-w-44 flex-1">
                     <Link
                       href={`${ROUTES.ADMIN_PRODUCTS}/${product.id}/edit`}
-                      className="font-semibold tracking-tight text-neutral-950 underline-offset-4 hover:text-rose-200 hover:underline"
+                      className="font-semibold text-neutral-950 hover:underline"
                     >
                       {product.name}
                     </Link>
-                    <span className="block truncate font-mono text-xs text-neutral-500">/{product.slug}</span>
+                    <span className="block truncate text-xs text-neutral-500">/{product.slug}</span>
                   </span>
                   <span className={productStatusClassName(product.status)}>{product.status}</span>
                   <span className="text-sm text-neutral-500">
                     {product.variantCount} variants · {product.totalStock} in stock
                   </span>
-                  <span className="font-serif text-lg font-semibold tracking-tight text-rose-950">
+                  <span className="font-semibold text-neutral-950">
                     {formatPrice(product.basePrice)}
                     {product.compareAtPrice != null && (
-                      <span className="ml-1.5 text-sm font-normal text-neutral-500 line-through">
+                      <span className="ml-1.5 text-sm font-normal text-neutral-400 line-through">
                         {formatPrice(product.compareAtPrice)}
                       </span>
                     )}
@@ -183,7 +177,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
 
       {result.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between">
-          <span className="rounded-full border border-rose-800 bg-neutral-100 px-3.5 py-1.5 text-sm font-semibold text-neutral-700 shadow-sm">
+          <span className="text-sm text-neutral-500">
             Page {result.page} of {result.totalPages}
           </span>
           <div className="flex gap-2">

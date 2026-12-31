@@ -1,14 +1,7 @@
 import "server-only";
 
-import { cookies } from "next/headers";
 import type { User as SupabaseAuthUser } from "@supabase/supabase-js";
 
-import {
-  ensureUserReferralCode,
-  generateUniqueReferralCode,
-  resolveReferrerUserId,
-} from "@/features/loyalty/service";
-import { REFERRAL_COOKIE_NAME } from "@/features/loyalty/policy";
 import prisma from "@/lib/db/prisma";
 
 import { deriveFullName, isAuthEmailVerified } from "./policy";
@@ -48,7 +41,7 @@ type DbAuthUser = {
  * Why upsert on every resolution: email confirmation and OAuth sign-in both
  * land here, and treating this as the single sync point guarantees no
  * orphaned Auth users (auth row without profile) and no stale profiles.
- * Role is NEVER overwritten by sync - only an admin action changes it,
+ * Role is NEVER overwritten by sync — only an admin action changes it,
  * and that action also calls syncUserRoleToAuth().
  *
  * Returns null for soft-deleted profiles.
@@ -60,27 +53,6 @@ export async function ensureUserProfile(
   if (!email) return null;
 
   const emailVerified = isAuthEmailVerified(authUser);
-
-  const existingReferral = (await prisma.user.findUnique({
-    where: { id: authUser.id },
-    select: { referralCode: true, referredByUserId: true },
-  })) as { referralCode: string | null; referredByUserId: string | null } | null;
-  const isNewProfile = !existingReferral;
-
-  let pendingReferralCode: string | null = null;
-  if (isNewProfile) {
-    try {
-      pendingReferralCode = (await cookies()).get(REFERRAL_COOKIE_NAME)?.value ?? null;
-    } catch {
-      pendingReferralCode = null;
-    }
-  }
-  const referredByUserId = isNewProfile
-    ? await resolveReferrerUserId(pendingReferralCode, authUser.id).catch(() => null)
-    : (existingReferral?.referredByUserId ?? null);
-  const referralCode =
-    existingReferral?.referralCode ??
-    (await generateUniqueReferralCode().catch(() => null));
 
   const profile = (await prisma.user.upsert({
     where: { id: authUser.id },
@@ -97,43 +69,17 @@ export async function ensureUserProfile(
       fullName: deriveFullName(authUser),
       role: "CUSTOMER",
       emailVerified,
-      referralCode,
-      referredByUserId,
     },
-    select: {
-      ...AUTH_USER_SELECT,
-      deletedAt: true,
-      referralCode: true,
-      referredByUserId: true,
-    },
-  })) as DbAuthUser & {
-    deletedAt: Date | null;
-    referralCode: string | null;
-    referredByUserId: string | null;
-  };
+    select: { ...AUTH_USER_SELECT, deletedAt: true },
+  })) as DbAuthUser & { deletedAt: Date | null };
 
   if (profile.deletedAt) return null;
-
-  // Accounts created before Tier 3 get a code on their next sign-in.
-  if (!profile.referralCode) {
-    await ensureUserReferralCode(profile.id, profile.referralCode).catch((error) => {
-      console.error("[auth] referral code backfill failed:", error);
-      return null;
-    });
-  }
 
   // Keep the storage-RLS role claim aligned with the DB on each sync.
   await syncUserRoleToAuth(profile.id, profile.role).catch(() => undefined);
 
-  const {
-    deletedAt: _deletedAt,
-    referralCode: _referralCode,
-    referredByUserId: _referredByUserId,
-    ...safeProfile
-  } = profile;
+  const { deletedAt: _deletedAt, ...safeProfile } = profile;
   void _deletedAt;
-  void _referralCode;
-  void _referredByUserId;
   return safeProfile;
 }
 

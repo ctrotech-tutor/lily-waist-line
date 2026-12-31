@@ -9,13 +9,12 @@ import { formatPrice, moneyToNumber } from "@/features/catalog/pricing";
 import { getOrderPaymentProofs } from "@/features/payments/queries";
 import { ProofUploadForm } from "@/features/payments/components/proof-upload-form";
 import { ORDER_PAYMENT_PROOF_WINDOW_MS } from "@/features/inventory/policy";
-import { WhatHappensNext } from "@/features/orders/components/what-happens-next";
 import { requireUser } from "@/lib/auth";
 import prisma from "@/lib/db/prisma";
 import { ROUTES } from "@/lib/config/routes";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Order confirmation" };
+export const metadata: Metadata = { title: "Order confirmation — Lily Waist Line" };
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +29,7 @@ const PAYMENT_STATUS_STYLES: Record<string, string> = {
 const PROOF_STATUS_STYLES: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-900",
   VERIFIED: "bg-emerald-100 text-emerald-900",
-  REJECTED: "bg-rose-900 text-rose-200",
+  REJECTED: "bg-rose-100 text-rose-900",
 };
 
 interface ConfirmationPageProps {
@@ -62,11 +61,11 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-3 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-gold-soft/50 text-rose-300 ring-1 ring-gold-soft">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <BadgeCheck className="size-9" aria-hidden />
         </span>
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">
-          Order placed. <em className="italic text-rose-400">Thank you!</em>
+        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">
+          Order placed — thank you!
         </h1>
         <p className="text-sm text-neutral-500">
           Order <span className="font-semibold text-neutral-900">{String(order.orderNumber)}</span>{" "}
@@ -83,7 +82,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
       </div>
 
       {paymentStatus !== "PAID" && (
-        <Card className="brand-sheen border-rose-700/80 shadow-soft">
+        <Card className="border-rose-200">
           <CardHeader>
             <CardTitle>Complete your payment</CardTitle>
           </CardHeader>
@@ -92,16 +91,16 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
               Send <span className="font-semibold text-neutral-950">{formatPrice(total)}</span>{" "}
               via {isPaypal ? "PayPal" : "Cash App"} to:
             </p>
-            <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-cream px-4 py-3 ring-1 ring-neutral-200/80">
+            <div className="flex flex-wrap items-center gap-3 rounded-xl bg-neutral-50 px-4 py-3">
               <span className="text-base font-semibold text-neutral-950">
-                {String(order.paymentRecipient ?? "Not provided")}
+                {String(order.paymentRecipient ?? "—")}
               </span>
               {order.paymentUrl ? (
                 <a
                   href={String(order.paymentUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-rose-400 underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 font-medium text-rose-700 underline-offset-4 hover:underline"
                 >
                   Open {isPaypal ? "PayPal" : "Cash App"} <ExternalLink className="size-3.5" aria-hidden />
                 </a>
@@ -126,8 +125,6 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
           </CardContent>
         </Card>
       )}
-
-      <WhatHappensNext isPaid={paymentStatus === "PAID"} proofUploaded={proofs.length > 0} />
 
       <Card>
         <CardHeader>
@@ -164,23 +161,6 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
                 <dd>−{formatPrice(moneyToNumber(order.discountAmount))}</dd>
               </div>
             )}
-            {moneyToNumber(order.bundleDiscountAmount) > 0 && (
-              <div className="flex justify-between text-emerald-700">
-                <dt>Bundle savings</dt>
-                <dd>−{formatPrice(moneyToNumber(order.bundleDiscountAmount))}</dd>
-              </div>
-            )}
-            {moneyToNumber(order.loyaltyDiscountAmount) > 0 && (
-              <div className="flex justify-between text-emerald-700">
-                <dt>
-                  Loyalty points
-                  {Number(order.loyaltyPointsRedeemed ?? 0) > 0
-                    ? ` (${Number(order.loyaltyPointsRedeemed).toLocaleString()} pts)`
-                    : ""}
-                </dt>
-                <dd>−{formatPrice(moneyToNumber(order.loyaltyDiscountAmount))}</dd>
-              </div>
-            )}
             <div className="flex justify-between">
               <dt className="text-neutral-500">Shipping</dt>
               <dd>{formatPrice(moneyToNumber(order.shippingFee))}</dd>
@@ -190,7 +170,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
               <dd className="font-semibold text-neutral-950">{formatPrice(total)}</dd>
             </div>
           </dl>
-          <p className="text-xs leading-relaxed text-neutral-500">
+          <p className="text-xs leading-relaxed text-neutral-400">
             Shipping to {String(order.shippingFirstName)} {String(order.shippingLastName)},{" "}
             {String(order.shippingAddressLine1)}, {String(order.shippingCity)},{" "}
             {String(order.shippingState)} {String(order.shippingPostalCode)},{" "}
@@ -216,7 +196,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
                       key={proof.id}
                       className="flex flex-wrap items-center gap-3 rounded-xl border border-neutral-200 px-4 py-3 text-sm"
                     >
-                      <ImageIcon className="size-4 shrink-0 text-neutral-500" aria-hidden />
+                      <ImageIcon className="size-4 shrink-0 text-neutral-400" aria-hidden />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium text-neutral-900">
                           {proof.fileName}
@@ -240,7 +220,7 @@ export default async function OrderConfirmationPage({ params }: ConfirmationPage
                           href={proof.signedUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-rose-400 underline-offset-4 hover:underline"
+                          className="font-medium text-rose-700 underline-offset-4 hover:underline"
                         >
                           View
                         </a>

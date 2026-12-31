@@ -6,6 +6,7 @@ import { Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 import { deleteProductAction, setProductStatusAction } from "../actions-products";
 import { PRODUCT_STATUSES } from "../schemas";
@@ -76,7 +77,7 @@ export function ProductRowActions({
         value={currentStatus}
         disabled={pending}
         onChange={(event) => void handleStatus(event.target.value)}
-        className="h-9 rounded-full border border-neutral-300 bg-neutral-100 px-3 text-sm font-medium shadow-sm transition-all hover:border-rose-300 focus-visible:border-rose-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/30"
+        className="h-9 rounded-lg border border-neutral-300 bg-white px-2 text-sm shadow-sm focus-visible:border-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600/25"
       >
         {PRODUCT_STATUSES.map((option) => (
           <option key={option} value={option}>
@@ -85,7 +86,7 @@ export function ProductRowActions({
         ))}
       </select>
       {hasOrderHistory ? (
-        <span className="rounded-full border border-neutral-200 bg-cream px-2.5 py-1 text-xs font-medium text-neutral-500" title="Has order history. Archive instead of deleting">
+        <span className="text-xs text-neutral-400" title="Has order history — archive instead of deleting">
           Has orders
         </span>
       ) : confirmingDelete ? (
@@ -111,7 +112,7 @@ export function ProductRowActions({
           size="sm"
           disabled={pending}
           onClick={() => setConfirmingDelete(true)}
-          className="text-rose-300 hover:bg-rose-900 hover:text-rose-950"
+          className="text-rose-700 hover:bg-rose-50"
           aria-label="Delete product"
         >
           <Trash2 aria-hidden />
@@ -121,3 +122,11 @@ export function ProductRowActions({
   );
 }
 
+export function productStatusClassName(status: string): string {
+  return cn(
+    "inline-flex rounded-full px-2.5 py-1 text-xs font-semibold",
+    status === "ACTIVE" && "bg-emerald-100 text-emerald-900",
+    status === "DRAFT" && "bg-amber-100 text-amber-900",
+    status === "ARCHIVED" && "bg-neutral-200 text-neutral-600",
+  );
+}

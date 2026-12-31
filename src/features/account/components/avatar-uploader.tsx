@@ -80,8 +80,8 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
   };
 
   return (
-    <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-      <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-blush shadow-card ring-2 ring-gold-soft/80">
+    <div className="flex items-center gap-5">
+      <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-rose-100 ring-1 ring-rose-200">
         {avatarUrl ? (
           <Image
             src={avatarUrl}
@@ -91,7 +91,7 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
             className="object-cover"
           />
         ) : (
-          <span className="flex size-full items-center justify-center font-serif text-3xl font-semibold text-rose-200">
+          <span className="flex size-full items-center justify-center font-serif text-2xl text-rose-800">
             {initials(fullName) || "?"}
           </span>
         )}
@@ -144,14 +144,14 @@ export function AvatarUploader({ fullName, avatarUrl }: AvatarUploaderProps) {
                 size="sm"
                 disabled={pending !== null}
                 onClick={() => setConfirmDelete(true)}
-                className="text-rose-400 hover:bg-rose-900 hover:text-rose-300"
+                className="text-rose-700 hover:bg-rose-50 hover:text-rose-800"
               >
                 <Trash2 aria-hidden />
                 Remove
               </Button>
             ))}
         </div>
-        <p className="text-xs leading-relaxed text-neutral-500">JPEG, PNG, WebP, or GIF, up to 2 MB.</p>
+        <p className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF — up to 2 MB.</p>
       </div>
 
       <input

@@ -1,6 +1,6 @@
 /**
  * Central route table + access policy, consumed by middleware and guards.
- * Keep this the single source of truth - never hard-code paths elsewhere.
+ * Keep this the single source of truth — never hard-code paths elsewhere.
  */
 export const ROUTES = {
   HOME: "/",
@@ -13,19 +13,12 @@ export const ROUTES = {
   ORDER: "/order",
   ACCOUNT: "/account",
   ADDRESSES: "/account/addresses",
-  LOYALTY: "/account/loyalty",
-  /** Legacy path - redirects to ADDRESSES. */
+  /** Legacy path — redirects to ADDRESSES. */
   ADDRESS: "/address",
   ABOUT: "/about",
   CONTACT: "/contact",
   SHIPPING: "/shipping",
   RETURNS: "/returns",
-  SIZE_GUIDE: "/size-guide",
-  FAQ: "/faq",
-  COLLECTIONS: "/collections",
-  FIT_FINDER: "/fit-finder",
-  JOURNAL: "/journal",
-  GALLERY: "/gallery",
   PRIVACY: "/privacy",
   TERMS: "/terms",
   LOGIN: "/login",
@@ -40,11 +33,6 @@ export const ROUTES = {
   ADMIN_CUSTOMERS: "/admin/customers",
   ADMIN_SETTINGS: "/admin/settings",
   ADMIN_AUDIT_LOGS: "/admin/audit-logs",
-  ADMIN_REVIEWS: "/admin/reviews",
-  ADMIN_ANALYTICS: "/admin/analytics",
-  ADMIN_BUNDLES: "/admin/bundles",
-  ADMIN_POSTS: "/admin/posts",
-  ADMIN_PHOTOS: "/admin/photos",
   ACCESS_DENIED: "/access-denied",
   API_WEBHOOKS: "/api/webhooks",
 } as const;
@@ -53,8 +41,6 @@ export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 
 export const ROUTE_BUILDERS = {
   product: (id: string, slug: string) => `/product/${id}/${slug}`,
-  collection: (slug: string) => `/collections/${slug}`,
-  journalPost: (slug: string) => `/journal/${slug}`,
   adminOrder: (orderId: string) => `/admin/orders/${orderId}`,
   adminCustomer: (customerId: string) => `/admin/customers/${customerId}`,
   orderConfirmation: (orderId: string) => `/order/confirmation/${orderId}`,
@@ -79,12 +65,6 @@ export const ROUTE_ACCESS = {
     ROUTES.CONTACT,
     ROUTES.SHIPPING,
     ROUTES.RETURNS,
-    ROUTES.SIZE_GUIDE,
-    ROUTES.FAQ,
-    ROUTES.COLLECTIONS,
-    ROUTES.FIT_FINDER,
-    ROUTES.JOURNAL,
-    ROUTES.GALLERY,
     ROUTES.PRIVACY,
     ROUTES.TERMS,
     ROUTES.VERIFY_EMAIL,
