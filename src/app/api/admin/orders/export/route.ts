@@ -4,7 +4,7 @@ import prisma from "@/lib/db/prisma";
 export const dynamic = "force-dynamic";
 
 /**
- * GET /api/admin/orders/export - CSV download of all orders (newest
+ * GET /api/admin/orders/export — CSV download of all orders (newest
  * first, capped at 2,000 rows). Admin-only; guarded via the standard
  * session + role check.
  */

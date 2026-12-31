@@ -10,7 +10,7 @@ import { serverEnv } from "@/lib/env/server";
  * Provider resolution (first configured wins):
  * 1. Resend HTTP API (RESEND_API_KEY)
  * 2. SMTP via nodemailer (SMTP_HOST/PORT/USER/PASSWORD)
- * 3. Dev no-op - logs and reports `skipped: true` so callers can surface
+ * 3. Dev no-op — logs and reports `skipped: true` so callers can surface
  *    "email not configured" in admin/dev contexts without throwing.
  *
  * Templates/triggers live in features/notifications (Phase 8); this module
@@ -112,7 +112,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
 
   // No provider configured (local dev before email setup).
   console.warn(
-    `[email] skipped (no provider configured): to=${input.to} subject="${input.subject}"`,
+    `[email] skipped (no provider configured) — to=${input.to} subject="${input.subject}"`,
   );
   return { success: false, skipped: true, error: "Email provider not configured" };
 }

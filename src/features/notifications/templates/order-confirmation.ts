@@ -223,7 +223,7 @@ export const getOrderConfirmationTemplate = (data: OrderConfirmationData) => {
           
           <div class="footer">
             <div class="gold-accent">© 2026 Lily Waist Line</div>
-            <div>Waist Trainers & Sculptwear</div>
+            <div>Luxury • Confidence • Transformation</div>
           </div>
         </div>
       </body>
@@ -274,7 +274,7 @@ What's Next?
 This email was sent to ${email}. If you have any questions about your order, please contact our support team.
 
 © 2026 Lily Waist Line
-Waist Trainers & Sculptwear
+Luxury • Confidence • Transformation
     `,
   };
 };

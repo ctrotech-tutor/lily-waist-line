@@ -57,9 +57,9 @@ export function PaymentSettingsForm({ initial }: PaymentSettingsFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <fieldset className="space-y-4 rounded-[1.35rem] border border-rose-800 bg-blush/30 p-5">
-        <legend className="px-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-200">Cash App (US customers)</legend>
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-neutral-900">
+      <fieldset className="space-y-3 rounded-xl border border-neutral-200 p-4">
+        <legend className="px-1 text-sm font-semibold text-neutral-950">Cash App (US customers)</legend>
+        <label className="flex items-center gap-2 text-sm">
           <input
             type="checkbox"
             checked={cashAppEnabled}
@@ -77,13 +77,13 @@ export function PaymentSettingsForm({ initial }: PaymentSettingsFormProps) {
             placeholder="$LilyWaistLine"
             disabled={!cashAppEnabled}
           />
-          <p className="text-xs leading-relaxed text-neutral-500">Customers see this handle (and a cash.app link) after ordering.</p>
+          <p className="text-xs text-neutral-400">Customers see this handle (and a cash.app link) after ordering.</p>
         </div>
       </fieldset>
 
-      <fieldset className="space-y-4 rounded-[1.35rem] border border-rose-800 bg-blush/30 p-5">
-        <legend className="px-2 text-xs font-bold uppercase tracking-[0.14em] text-rose-200">PayPal (international customers)</legend>
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-neutral-900">
+      <fieldset className="space-y-3 rounded-xl border border-neutral-200 p-4">
+        <legend className="px-1 text-sm font-semibold text-neutral-950">PayPal (international customers)</legend>
+        <label className="flex items-center gap-2 text-sm">
           <input
             type="checkbox"
             checked={paypalEnabled}
@@ -115,8 +115,8 @@ export function PaymentSettingsForm({ initial }: PaymentSettingsFormProps) {
             />
           </div>
         </div>
-        <p className="text-xs leading-relaxed text-neutral-500">
-          Provide an email and/or a PayPal.Me handle. A handle gives customers a one-click payment link with the amount already filled in.
+        <p className="text-xs text-neutral-400">
+          Provide an email and/or a PayPal.Me handle — a handle produces a one-click payment link with the amount prefilled.
         </p>
       </fieldset>
 

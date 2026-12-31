@@ -13,12 +13,6 @@ import {
   sendPaymentRejectedEmail,
   sendShippingUpdateEmail,
 } from "@/features/notifications/triggers";
-import { moneyToNumber } from "@/features/catalog/pricing";
-import {
-  creditOrderEarnings,
-  refundOrderRedemption,
-  reverseOrderEarnings,
-} from "@/features/loyalty/service";
 import { getOrderDetailForViewer } from "@/features/orders/queries";
 import { canTransitionFulfillment, type FulfillmentStatus } from "@/features/orders/policy";
 import type { OrderDetail } from "@/features/orders/types";
@@ -88,9 +82,6 @@ export async function verifyPaymentAction(input: VerifyPaymentInput) {
           select: {
             id: true,
             orderNumber: true,
-            userId: true,
-            total: true,
-            loyaltyPointsRedeemed: true,
             paymentStatus: true,
             fulfillmentStatus: true,
           },
@@ -156,12 +147,6 @@ export async function verifyPaymentAction(input: VerifyPaymentInput) {
               "The order changed while it was being reviewed. Refresh and try again.",
             );
           }
-          await creditOrderEarnings(client, {
-            orderId: order.id,
-            orderNumber: String(order.orderNumber),
-            userId: order.userId,
-            totalDollars: moneyToNumber(order.total),
-          });
         } else {
           const updated = await client.order.updateMany({
             where: { id: order.id, paymentStatus: "PENDING" },
@@ -174,7 +159,6 @@ export async function verifyPaymentAction(input: VerifyPaymentInput) {
             );
           }
           await restockOrderInTransaction(client, order.id, now);
-          await refundOrderRedemption(client, order);
         }
 
         return {
@@ -255,9 +239,6 @@ export async function updateFulfillmentAction(
           select: {
             id: true,
             orderNumber: true,
-            userId: true,
-            total: true,
-            loyaltyPointsRedeemed: true,
             paymentStatus: true,
             fulfillmentStatus: true,
           },
@@ -295,10 +276,6 @@ export async function updateFulfillmentAction(
 
         if (newStatus === "CANCELLED") {
           await restockOrderInTransaction(client, order.id, now);
-          await refundOrderRedemption(client, order);
-          if (order.paymentStatus === "PAID") {
-            await reverseOrderEarnings(client, order);
-          }
           await client.paymentProof.updateMany({
             where: { orderId: order.id, status: "PENDING" },
             data: {
@@ -367,7 +344,7 @@ export async function updateFulfillmentAction(
           await sendOrderCancelledEmail(
             fulfillmentEmail.order,
             fulfillmentEmail.customer,
-            "Your order was cancelled by our team. If you already paid, a refund will be arranged. Please contact support.",
+            "Your order was cancelled by our team. If you already paid, a refund will be arranged — please contact support.",
           );
         }
       }
@@ -417,9 +394,6 @@ export async function addTrackingAction(input: z.infer<typeof addTrackingSchema>
           select: {
             id: true,
             orderNumber: true,
-            userId: true,
-            total: true,
-            loyaltyPointsRedeemed: true,
             paymentStatus: true,
             fulfillmentStatus: true,
           },

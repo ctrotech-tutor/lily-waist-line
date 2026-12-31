@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowRight, Clock3, Mail, PackageSearch, Ruler } from "lucide-react";
-
-import { Badge } from "@/components/ui/badge";
+import { Mail, PackageSearch, Ruler } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact — Lily Waist Line",
   description: "Get in touch with the Lily Waist Line support team about orders, sizing, and returns.",
 };
 
@@ -28,57 +26,31 @@ const TOPICS = [
 
 export default function ContactPage() {
   return (
-    <div className="space-y-12">
-      <div className="max-w-2xl space-y-4">
-        <p className="flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-rose-400">
-
-          We are listening
-        </p>
-        <h1 className="font-serif text-4xl leading-[1.08] tracking-tight text-neutral-950 sm:text-5xl">
-          Contact <em className="italic text-rose-300">us</em>
-        </h1>
-        <p className="leading-relaxed text-neutral-600">
-          Real humans, helpful answers, and replies within one business day. Choose how we can
-          help below, then write to us any time.
-        </p>
-      </div>
-
-      <div className="brand-sheen flex flex-col items-start justify-between gap-6 rounded-[2rem] border border-rose-800 bg-gradient-to-br from-rose-900 via-neutral-100 to-blush/50 px-7 py-9 shadow-soft sm:flex-row sm:items-center sm:px-10">
-        <div className="space-y-3">
-          <Badge variant="gold" className="px-3 py-1.5">
-            <Clock3 className="size-3.5" aria-hidden /> Replies within one business day
-          </Badge>
-          <div>
-            <h2 className="font-serif text-2xl tracking-tight text-neutral-950">
-              Write to our team
-            </h2>
-            <p className="mt-1 text-sm text-neutral-600">
-              support@lilywaistline.com
-            </p>
-          </div>
-        </div>
-        <a
-          href="mailto:support@lilywaistline.com"
-          className="inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-full bg-rose-700 px-8 text-base font-semibold text-rose-50 shadow-soft transition-all hover:-translate-y-px hover:bg-rose-800 hover:shadow-lift"
-        >
-          <Mail className="size-4" aria-hidden /> Email support
-          <ArrowRight className="size-4" aria-hidden />
-        </a>
-      </div>
-
-      <div className="grid gap-5 md:grid-cols-3">
-        {TOPICS.map((topic) => (
-          <div
-            key={topic.title}
-            className="rounded-[1.75rem] border border-neutral-200/80 bg-neutral-100 p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+    <div className="space-y-8">
+      <div>
+        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">Contact us</h1>
+        <p className="mt-3 leading-relaxed text-neutral-700">
+          Email us at{" "}
+          <a
+            href="mailto:support@lilywaistline.com"
+            className="font-medium text-rose-700 underline-offset-4 hover:underline"
           >
-            <span className="flex size-12 items-center justify-center rounded-full bg-rose-900 text-rose-300">
+            support@lilywaistline.com
+          </a>{" "}
+          and we&apos;ll reply within one business day.
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        {TOPICS.map((topic) => (
+          <div key={topic.title} className="flex gap-4 rounded-2xl border border-neutral-200 bg-white p-5">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-700">
               <topic.icon className="size-5" aria-hidden />
             </span>
-            <h2 className="mt-4 font-serif text-xl tracking-tight text-neutral-950">
-              {topic.title}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-600">{topic.text}</p>
+            <span>
+              <h2 className="font-medium text-neutral-950">{topic.title}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-600">{topic.text}</p>
+            </span>
           </div>
         ))}
       </div>

@@ -1,11 +1,9 @@
 import "server-only";
 
-import { recordEmailDelivery } from "@/features/observability/service";
 import { formatPrice } from "@/features/catalog/pricing";
 import type { OrderDetail } from "@/features/orders/types";
 import { sendEmail, type SendEmailResult } from "@/lib/email/service";
 import { getAppUrl } from "@/lib/config/site";
-import prisma from "@/lib/db/prisma";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 import { escapeHtml, firstNameOf } from "./escape";
@@ -19,15 +17,7 @@ import {
   getPasswordResetEmailTemplate,
   getPasswordResetSuccessEmailTemplate,
   getPaymentInstructionsTemplate,
-  getPaymentReminderTemplate,
-  type PaymentReminderStage,
-  getBackInStockTemplate,
-  getCartReminderTemplate,
-  type CartReminderItem,
-  getLoyaltyReminderTemplate,
-  getPaymentProofReceivedTemplate,
   getPaymentReceivedTemplate,
-  getPostDeliveryPromptTemplate,
   getPaymentRejectedTemplate,
   getShippingUpdateTemplate,
   getVerificationEmailTemplate,
@@ -42,7 +32,7 @@ export interface EmailCustomer {
 type RenderedTemplate = { subject: string; html: string; text: string };
 
 /**
- * Deliver a rendered template. NEVER throws - email failures must not
+ * Deliver a rendered template. NEVER throws — email failures must not
  * break checkout, auth, or admin actions (legacy trigger semantics).
  * With no provider configured the underlying service logs a skip.
  */
@@ -58,22 +48,11 @@ async function deliver(
       html: template.html,
       text: template.text,
     });
-    await recordEmailDelivery({
-      triggerName: label,
-      provider: result.success ? result.provider : null,
-      status: result.success ? "SENT" : result.skipped ? "SKIPPED" : "FAILED",
-      errorMessage: result.success ? null : result.error,
-    });
     if (!result.success && !result.skipped) {
       console.error(`[email] ${label} delivery failed:`, result.error);
     }
     return result;
   } catch (error) {
-    await recordEmailDelivery({
-      triggerName: label,
-      status: "FAILED",
-      errorMessage: error instanceof Error ? error.message : "Email delivery failed",
-    });
     console.error(`[email] ${label} failed:`, error);
     return {
       success: false,
@@ -171,7 +150,7 @@ export async function sendCustomPasswordResetEmail(firstName: string, email: str
 export async function sendCustomVerificationEmail(firstName: string, email: string) {
   try {
     const appUrl = getAppUrl();
-    // Resend case: user already exists with a password - the SDK type
+    // Resend case: user already exists with a password — the SDK type
     // requires `password` for signup links, so cast (legacy did the same).
     const { data, error } = await getSupabaseAdmin().auth.admin.generateLink({
       type: "signup",
@@ -253,100 +232,16 @@ export async function sendOrderPlacedEmails(order: OrderDetail, customer: EmailC
 }
 
 export async function sendPaymentReceivedEmail(order: OrderDetail, customer: EmailCustomer) {
-  const appUrl = getAppUrl();
-  let pointsEarned: number | undefined;
-  let pointsBalance: number | undefined;
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const db = prisma as any;
-    const [userRow, earnings] = await Promise.all([
-      db.user.findUnique({
-        where: { id: order.userId },
-        select: { loyaltyPoints: true },
-      }) as Promise<{ loyaltyPoints?: unknown } | null>,
-      db.loyaltyTransaction.findMany({
-        where: { orderId: order.id, userId: order.userId, type: { in: ["EARN", "WELCOME_BONUS"] } },
-        select: { points: true },
-      }) as Promise<Array<{ points?: unknown }>>,
-    ]);
-    const earned = earnings.reduce((sum, row) => sum + Number(row.points ?? 0), 0);
-    if (earned > 0) pointsEarned = earned;
-    if (userRow) pointsBalance = Math.max(0, Math.floor(Number(userRow.loyaltyPoints ?? 0)));
-  } catch {
-    pointsEarned = undefined;
-    pointsBalance = undefined;
-  }
-
   const template = getPaymentReceivedTemplate({
-    appUrl,
+    appUrl: getAppUrl(),
     firstName: esc(firstNameOf(customer.fullName)),
     email: customer.email,
     orderNumber: esc(order.orderNumber),
     paymentMethod: paymentMethodLabel(order),
     amount: formatPrice(order.total, order.currency),
-    pointsEarned,
-    pointsBalance,
-    loyaltyUrl: `${appUrl}/account/loyalty`,
     items: itemNames(order),
   });
   await deliver(customer.email, template, "payment received");
-}
-
-/** Acknowledgement immediately after a customer uploads a payment proof. */
-export async function sendPaymentProofReceivedEmail(
-  order: { id: string; orderNumber: string },
-  customer: EmailCustomer,
-  fileName?: string | null,
-): Promise<SendEmailResult> {
-  const template = getPaymentProofReceivedTemplate({
-    appUrl: getAppUrl(),
-    firstName: esc(firstNameOf(customer.fullName)),
-    email: customer.email,
-    orderNumber: esc(order.orderNumber),
-    orderId: order.id,
-    fileName: fileName ? esc(fileName) : null,
-  });
-  return deliver(customer.email, template, "payment proof received");
-}
-
-/** Review, fit-photo, and referral prompt sent a few days after delivery. */
-export async function sendPostDeliveryPromptEmail(input: {
-  order: OrderDetail;
-  customer: EmailCustomer;
-  productName: string;
-  productId: string;
-  productSlug: string;
-  referralCode?: string | null;
-}) {
-  const appUrl = getAppUrl();
-  const template = getPostDeliveryPromptTemplate({
-    appUrl,
-    firstName: esc(firstNameOf(input.customer.fullName)),
-    email: input.customer.email,
-    orderNumber: esc(input.order.orderNumber),
-    orderId: input.order.id,
-    productName: esc(input.productName),
-    reviewUrl: `${appUrl}/product/${input.productId}/${input.productSlug}#reviews`,
-    referralCode: input.referralCode ? esc(input.referralCode) : null,
-  });
-  return deliver(input.customer.email, template, "post delivery prompt");
-}
-
-/** Dormant-customer loyalty balance reminder. Never throws. */
-export async function sendLoyaltyReminderEmail(input: {
-  customer: EmailCustomer;
-  pointsBalance: number;
-  referralCode?: string | null;
-}) {
-  const template = getLoyaltyReminderTemplate({
-    appUrl: getAppUrl(),
-    firstName: esc(firstNameOf(input.customer.fullName)),
-    email: input.customer.email,
-    pointsBalance: input.pointsBalance,
-    pointsValueLabel: formatPrice(input.pointsBalance / 100),
-    referralCode: input.referralCode ? esc(input.referralCode) : null,
-  });
-  return deliver(input.customer.email, template, "loyalty reminder");
 }
 
 export async function sendPaymentRejectedEmail(
@@ -391,57 +286,13 @@ export async function sendOrderShippedEmail(order: OrderDetail, customer: EmailC
 }
 
 export async function sendOrderDeliveredEmail(order: OrderDetail, customer: EmailCustomer) {
-  const appUrl = getAppUrl();
-  const firstItem = order.items[0];
-  // Slug segment is corrected by the canonical product redirect; the
-  // #reviews fragment is preserved by the browser across that redirect.
-  const reviewUrl = firstItem
-    ? `${appUrl}/product/${firstItem.productId}/product#reviews`
-    : undefined;
   const template = getOrderDeliveredTemplate({
-    appUrl,
-    firstName: esc(firstNameOf(customer.fullName)),
-    email: customer.email,
-    orderNumber: esc(order.orderNumber),
-    reviewUrl,
-  });
-  await deliver(customer.email, template, "order delivered");
-}
-
-/**
- * Payment reminder for an unpaid manual-payment order (EARLY at 6h,
- * FINAL at 20h inside the 24h reservation window). Never throws.
- */
-export async function sendPaymentReminderEmail(
-  order: {
-    id: string;
-    orderNumber: string;
-    paymentMethod: string;
-    createdAt: Date | string;
-  },
-  customer: EmailCustomer,
-  stage: PaymentReminderStage,
-) {
-  const created =
-    order.createdAt instanceof Date ? order.createdAt : new Date(order.createdAt);
-  const deadline = new Date(created.getTime() + 24 * 60 * 60 * 1000);
-  const deadlineLabel = new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(deadline);
-  const template = getPaymentReminderTemplate({
     appUrl: getAppUrl(),
     firstName: esc(firstNameOf(customer.fullName)),
     email: customer.email,
     orderNumber: esc(order.orderNumber),
-    orderId: order.id,
-    stage,
-    deadlineLabel,
-    paymentMethodLabel: order.paymentMethod === "PAYPAL" ? "PayPal" : "Cash App",
   });
-  await deliver(customer.email, template, "payment reminder");
+  await deliver(customer.email, template, "order delivered");
 }
 
 export async function sendOrderCancelledEmail(
@@ -475,52 +326,4 @@ export async function sendShippingUpdateEmail(
     items: itemNames(order),
   });
   await deliver(customer.email, template, "shipping update");
-}
-
-/**
- * Back-in-stock alert for one waitlist signup. Never throws. Caller
- * passes already-escaped values where the template inserts them raw.
- */
-export async function sendBackInStockEmail(input: {
-  email: string;
-  productId: string;
-  productSlug: string;
-  productName: string;
-  variantLabel?: string | null;
-}) {
-  const appUrl = getAppUrl();
-  const template = getBackInStockTemplate({
-    appUrl,
-    email: input.email,
-    productName: esc(input.productName),
-    productUrl: `${appUrl}/product/${input.productId}/${input.productSlug}`,
-    variantLabel: input.variantLabel ? esc(input.variantLabel) : null,
-  });
-  await deliver(input.email, template, "back in stock");
-}
-
-/**
- * Abandoned-cart reminder with the saved items listed. Never throws;
- * labels are pre-formatted by the caller (see cart reminders sweep).
- */
-export async function sendCartReminderEmail(
-  customer: EmailCustomer,
-  items: CartReminderItem[],
-  subtotalLabel: string,
-) {
-  const appUrl = getAppUrl();
-  const template = getCartReminderTemplate({
-    appUrl,
-    firstName: esc(firstNameOf(customer.fullName)),
-    email: customer.email,
-    cartUrl: `${appUrl}/cart`,
-    items: items.map((item) => ({
-      name: esc(item.name),
-      variantLabel: esc(item.variantLabel),
-      quantity: item.quantity,
-      lineLabel: esc(item.lineLabel),
-    })),
-    subtotalLabel: esc(subtotalLabel),
-  });
-  await deliver(customer.email, template, "cart reminder");
 }

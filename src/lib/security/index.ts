@@ -26,7 +26,6 @@ export {
   checkUploadRateLimit,
   checkPasswordResetRateLimit,
   checkEmailResendRateLimit,
-  checkStorefrontEventRateLimit,
   resetRateLimit,
   clearInMemoryRateLimits,
   type RateLimitAction,

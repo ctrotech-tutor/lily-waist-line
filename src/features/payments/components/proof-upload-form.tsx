@@ -9,8 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-import { trackStorefrontEvent } from "@/features/observability/client";
-
 import { uploadPaymentProofAction } from "../actions-proof";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -72,11 +70,7 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
         setError(result.error ?? "Upload failed. Please try again.");
         return;
       }
-      trackStorefrontEvent({
-        eventType: "payment_proof_uploaded",
-        metadata: { source: "payment_proof", orderId },
-      });
-      toast.success("Payment proof uploaded. We'll verify it shortly.");
+      toast.success("Payment proof uploaded — we'll verify it shortly.");
       setFileName(null);
       setTransactionRef("");
       if (inputRef.current) inputRef.current.value = "";
@@ -95,13 +89,13 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="flex w-full flex-col items-center gap-2.5 rounded-[1.5rem] border border-dashed border-rose-300 bg-blush/40 px-4 py-7 text-center transition-all duration-200 hover:-translate-y-px hover:border-rose-500 hover:bg-rose-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-400/25"
+          className="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 px-4 py-6 text-center transition-colors hover:border-rose-400 hover:bg-rose-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
         >
-          <span className="flex size-14 items-center justify-center rounded-full bg-neutral-100 text-rose-300 shadow-card"><ImagePlus className="size-6" aria-hidden /></span>
-          <span className="break-all text-sm font-semibold text-neutral-900">
+          <ImagePlus className="size-8 text-neutral-400" aria-hidden />
+          <span className="text-sm font-medium text-neutral-800">
             {fileName ?? "Choose an image"}
           </span>
-          <span className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF, up to 5 MB. Private. Only our team can view it.</span>
+          <span className="text-xs text-neutral-500">JPEG, PNG, WebP, or GIF — up to 5 MB. Private, only our team can view it.</span>
         </button>
         <input
           ref={inputRef}
@@ -116,7 +110,7 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
 
       <div className="space-y-2">
         <Label htmlFor="transaction-ref">
-          Transaction reference <span className="font-normal text-neutral-500">(optional)</span>
+          Transaction reference <span className="font-normal text-neutral-400">(optional)</span>
         </Label>
         <Input
           id="transaction-ref"
@@ -128,7 +122,7 @@ export function ProofUploadForm({ orderId }: ProofUploadFormProps) {
       </div>
 
       {error && (
-        <p className="text-sm font-medium leading-relaxed text-rose-400" role="alert">{error}</p>
+        <p className="text-sm text-rose-600" role="alert">{error}</p>
       )}
 
       <Button type="submit" size="lg" className="w-full" disabled={pending || !fileName}>

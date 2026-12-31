@@ -5,7 +5,7 @@ export const CHECKOUT_SESSION_COOKIE = "lwl-checkout-session";
 
 /**
  * Place-order input. Money is NEVER taken from the client: `expectedTotalCents`
- * is only an integrity check (legacy pattern) - the server recomputes every
+ * is only an integrity check (legacy pattern) — the server recomputes every
  * amount from DB prices, the coupon row and the flat-shipping policy.
  */
 export const placeOrderSchema = z.object({
@@ -17,7 +17,6 @@ export const placeOrderSchema = z.object({
     .max(30)
     .transform((value) => (value ? value.toUpperCase() : undefined))
     .optional(),
-  pointsToRedeem: z.number().int().min(0).max(1_000_000).optional().default(0),
   idempotencyKey: z.string().min(8, "Invalid checkout session").max(120),
   expectedTotalCents: z.number().int().min(0).max(100_000_000),
 });

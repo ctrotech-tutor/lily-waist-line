@@ -12,7 +12,7 @@ const isProduction = process.env.NODE_ENV === "production";
  * Cookie options for the Supabase session.
  * In production the cookie is scoped to `.lilywaistline.com` so it is shared
  * between apex and www; in development it is host-only.
- * Note: `secure` is intentionally NOT forced here - Supabase sets the flags
+ * Note: `secure` is intentionally NOT forced here — Supabase sets the flags
  * it needs, and forcing `secure` locally breaks http://localhost sessions.
  */
 const defaultCookieOptions = isProduction
@@ -22,7 +22,7 @@ const defaultCookieOptions = isProduction
 /**
  * Per-request Supabase client for Server Components, Server Actions and
  * Route Handlers. Always call `auth.getUser()` (never `getSession()`) when
- * the result drives an authorization decision - getUser revalidates the
+ * the result drives an authorization decision — getUser revalidates the
  * token against the Auth server.
  */
 export async function createClient() {

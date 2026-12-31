@@ -50,7 +50,7 @@ export function CartItemControls({ cartItemId, quantity, maxQuantity }: CartItem
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="flex items-center rounded-full border border-neutral-300 bg-neutral-100">
+      <div className="flex items-center rounded-full border border-neutral-300 bg-white">
         <button
           type="button"
           aria-label="Decrease quantity"
@@ -82,7 +82,7 @@ export function CartItemControls({ cartItemId, quantity, maxQuantity }: CartItem
             onClick={() =>
               void run(() => removeCartItemAction({ cartItemId }), "Removed from cart.")
             }
-            className="font-medium text-rose-400 underline-offset-4 hover:underline disabled:opacity-50"
+            className="font-medium text-rose-700 underline-offset-4 hover:underline disabled:opacity-50"
           >
             Confirm remove
           </button>
@@ -101,7 +101,7 @@ export function CartItemControls({ cartItemId, quantity, maxQuantity }: CartItem
           disabled={pending}
           onClick={() => setConfirmRemove(true)}
           className={cn(
-            "inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 underline-offset-4 hover:text-rose-400 hover:underline",
+            "inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 underline-offset-4 hover:text-rose-700 hover:underline",
             "disabled:opacity-50",
           )}
         >

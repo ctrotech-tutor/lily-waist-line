@@ -35,7 +35,7 @@ interface GoogleSignInButtonProps {
   redirectTo?: string;
 }
 
-/** "Continue with Google" - Supabase OAuth, redirects to Google and back via /auth/callback. */
+/** "Continue with Google" — Supabase OAuth, redirects to Google and back via /auth/callback. */
 export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
   const [pending, setPending] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -46,7 +46,7 @@ export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
     try {
       const result = await googleSignInAction(redirectTo);
       // On success the server action redirects (throws NEXT_REDIRECT,
-      // handled by Next) - reaching here means a returned error result.
+      // handled by Next) — reaching here means a returned error result.
       if (result && !result.success) {
         setError(result.error ?? "Google sign-in is unavailable right now.");
         setPending(false);
@@ -61,7 +61,6 @@ export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
       <Button
         type="button"
         variant="outline"
-        size="lg"
         className="w-full"
         onClick={handleClick}
         disabled={pending}
@@ -75,7 +74,7 @@ export function GoogleSignInButton({ redirectTo }: GoogleSignInButtonProps) {
         Continue with Google
       </Button>
       {error && (
-        <p className="text-center text-sm font-medium text-rose-400" role="alert">
+        <p className="text-center text-sm text-rose-600" role="alert">
           {error}
         </p>
       )}

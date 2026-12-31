@@ -5,7 +5,6 @@ import { Package, ShoppingBag } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
 import { CartItemControls } from "@/features/cart/components/cart-item-controls";
 import { getCartDetails } from "@/features/cart/queries";
 import { formatPrice } from "@/features/catalog/pricing";
@@ -14,36 +13,41 @@ import { FLAT_SHIPPING_AMOUNT } from "@/features/checkout/totals";
 import { requireVerifiedUser } from "@/lib/auth";
 import { ROUTES } from "@/lib/config/routes";
 
-export const metadata: Metadata = { title: "Your cart" };
+export const metadata: Metadata = { title: "Your cart — Lily Waist Line" };
 
 export default async function CartPage() {
   const user = await requireVerifiedUser();
   const cart = await getCartDetails(user.id).catch((error) => {
     console.error("[cart] query failed:", error);
-    return { items: [], subtotal: 0, itemCount: 0, bundleDiscount: { totalDiscount: 0, applied: [] } };
+    return { items: [], subtotal: 0, itemCount: 0 };
   });
 
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-neutral-950 sm:text-5xl">Your <em className="italic text-rose-400">cart</em></h1>
+        <h1 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">Your cart</h1>
         <p className="text-sm text-neutral-500">
           {cart.itemCount > 0
-            ? `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"}. Quantities update as soon as you change them.`
+            ? `${cart.itemCount} ${cart.itemCount === 1 ? "item" : "items"} — quantities update instantly.`
             : "Items you add will appear here."}
         </p>
       </div>
 
       {cart.items.length === 0 ? (
-        <EmptyState
-          icon={ShoppingBag}
-          title="Your cart is empty"
-          description="Browse the collection and find a fit that feels right. We will help with sizing if you need it."
-        >
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-16 text-center">
+          <span className="flex size-14 items-center justify-center rounded-full bg-rose-50 text-rose-700">
+            <ShoppingBag className="size-7" aria-hidden />
+          </span>
+          <div className="space-y-1.5">
+            <h2 className="font-serif text-2xl text-neutral-950">Your cart is empty</h2>
+            <p className="mx-auto max-w-sm text-sm text-neutral-500">
+              Discover a trainer that sculpts and supports — your perfect fit is waiting.
+            </p>
+          </div>
           <Link href={ROUTES.SHOP} className={buttonVariants({ size: "lg" })}>
             Start shopping
           </Link>
-        </EmptyState>
+        </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
           <div className="space-y-4">
@@ -60,7 +64,7 @@ export default async function CartPage() {
                         className="object-cover"
                       />
                     ) : (
-                      <span className="flex size-full items-center justify-center text-neutral-500">
+                      <span className="flex size-full items-center justify-center text-neutral-300">
                         <Package className="size-8" aria-hidden />
                       </span>
                     )}
@@ -71,7 +75,7 @@ export default async function CartPage() {
                       <div className="min-w-0">
                         <Link
                           href={`/product/${item.product.id}/${item.product.slug}`}
-                          className="font-medium leading-snug text-neutral-950 hover:text-rose-300"
+                          className="font-medium leading-snug text-neutral-950 hover:text-rose-800"
                         >
                           <span className="line-clamp-2">{item.product.name}</span>
                         </Link>
@@ -79,14 +83,14 @@ export default async function CartPage() {
                           Size {item.variant.size} · {item.variant.compressionLevel}
                           {item.variant.color ? ` · ${item.variant.color}` : ""}
                         </p>
-                        <p className="text-xs text-neutral-500">SKU {item.variant.sku}</p>
+                        <p className="text-xs text-neutral-400">SKU {item.variant.sku}</p>
                       </div>
                       <p className="shrink-0 font-semibold text-neutral-950">
                         {formatPrice(item.lineTotal)}
                       </p>
                     </div>
 
-                    <p className="text-xs text-neutral-500">
+                    <p className="text-xs text-neutral-400">
                       {formatPrice(item.unitPrice)} each
                       {item.variant.stockQuantity <= item.variant.lowStockThreshold && (
                         <span className="ml-2 font-medium text-amber-700">
@@ -115,15 +119,6 @@ export default async function CartPage() {
                     <dt className="text-neutral-500">Subtotal ({cart.itemCount} items)</dt>
                     <dd className="font-medium">{formatPrice(cart.subtotal)}</dd>
                   </div>
-                  {cart.bundleDiscount.applied.map((applied) => (
-                    <div key={applied.bundleId} className="flex justify-between text-emerald-700">
-                      <dt>
-                        Bundle savings: {applied.name}
-                        {applied.sets > 1 ? ` ×${applied.sets}` : ""}
-                      </dt>
-                      <dd className="font-medium">−{formatPrice(applied.discountAmount)}</dd>
-                    </div>
-                  ))}
                   <div className="flex justify-between">
                     <dt className="text-neutral-500">Shipping</dt>
                     <dd className="font-medium">{formatPrice(FLAT_SHIPPING_AMOUNT)} flat</dd>
@@ -131,20 +126,17 @@ export default async function CartPage() {
                   <div className="flex justify-between border-t border-neutral-100 pt-2 text-base">
                     <dt className="font-semibold text-neutral-950">Estimated total</dt>
                     <dd className="font-semibold text-neutral-950">
-                      {formatPrice(
-                        Math.max(0, cart.subtotal - cart.bundleDiscount.totalDiscount) +
-                          FLAT_SHIPPING_AMOUNT,
-                      )}
+                      {formatPrice(cart.subtotal + FLAT_SHIPPING_AMOUNT)}
                     </dd>
                   </div>
                 </dl>
                 <BeginCheckoutButton />
-                <p className="text-center text-xs leading-relaxed text-neutral-500">
+                <p className="text-center text-xs leading-relaxed text-neutral-400">
                   Items are reserved for 15 minutes once you start checkout.
                 </p>
                 <Link
                   href={ROUTES.SHOP}
-                  className="block text-center text-sm font-medium text-rose-400 underline-offset-4 hover:underline"
+                  className="block text-center text-sm font-medium text-rose-700 underline-offset-4 hover:underline"
                 >
                   Continue shopping
                 </Link>

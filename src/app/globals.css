@@ -1,210 +1,29 @@
 @import "tailwindcss";
 
-/*
- * Lily Waist Line design system (Tier 6, gold refresh 2026-12-28)
- * Soft feminine luxury led by the gold script logo: deep black-bronze
- * surfaces, a bronze-gold brand scale, warm espresso ink, elegant
- * serif display type paired with a soft sans.
- *
- * The rose and neutral scales are intentionally redefined here so every
- * existing rose and neutral utility class across the storefront and
- * admin joins the brand palette without per-page rewrites. Token names stay "rose"
- * for compatibility; the values are now the bronze-gold scale (500 is
- * the deep logo gold, 600/700 carry text and button contrast, 950 is
- * the dark bronze ground). --color-gold (#a87f4e) remains the brighter
- * metallic accent for icons and decoration.
- */
-@theme {
-  /* Bronze-gold brand scale (token names kept for utility compatibility) */
-  --color-rose-50: #faf5ec;
-  --color-rose-100: #f4ecda;
-  --color-rose-200: #e9d9bc;
-  --color-rose-300: #dec493;
-  --color-rose-400: #c7a15e;
-  --color-rose-500: #8f6a34;
-  --color-rose-600: #7d5a2c;
-  --color-rose-700: #6e4f27;
-  --color-rose-800: #583f20;
-  --color-rose-900: #44301a;
-  --color-rose-950: #2e2113;
-
-  /*
-   * Warm espresso neutrals, inverted for the black-and-gold theme:
-   * low steps are deep panel surfaces, high steps are light text.
-   * neutral-500 clears WCAG AA for normal text on the dark grounds,
-   * and neutral-400 clears 3:1 for icons and large decoration.
-   */
-  --color-neutral-50: #171209;
-  --color-neutral-100: #211910;
-  --color-neutral-200: #3a2b1d;
-  --color-neutral-300: #54402a;
-  --color-neutral-400: #8a7156;
-  --color-neutral-500: #ab9070;
-  --color-neutral-600: #c3a87e;
-  --color-neutral-700: #d8c39e;
-  --color-neutral-800: #e9dcc0;
-  --color-neutral-900: #f4ecda;
-  --color-neutral-950: #fbf7f1;
-
-  /* Brand surfaces and accents */
-  --color-porcelain: #171209;
-  --color-cream: #1e1712;
-  --color-blush: #332416;
-  --color-gold: #a87f4e;
-  --color-gold-soft: #e3cb9f;
-
-  /* Typography: elegant display serif + soft geometric sans */
-  --font-serif: var(--font-display-loaded), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans-loaded), "Manrope", ui-sans-system, system-ui, sans-serif;
-  --font-display: var(--font-display-loaded), "Cormorant Garamond", Georgia, serif;
-
-  /* Soft luxury shadows tinted toward the brand ink */
-  --shadow-soft: 0 10px 40px -12px rgb(46 33 19 / 0.18);
-  --shadow-lift: 0 24px 60px -16px rgb(46 33 19 / 0.28);
-  --shadow-card: 0 2px 20px -6px rgb(46 33 19 / 0.12);
-
-  /* Phase 5 motion tokens */
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
-
 :root {
-  color-scheme: dark;
-  --background: #171209;
-  --foreground: #f4ecda;
-  --muted: #211910;
-  --muted-foreground: #ab9070;
-  --primary: #6e4f27;
-  --border: #3a2b1d;
-  --radius: 1rem;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --primary: #111827;
+  --border: #e4e4e7;
+  --radius: 0.75rem;
 }
 
 .dark {
-  --background: #171209;
-  --foreground: #faf6f0;
-  --muted: #2e231b;
-  --muted-foreground: #b49f88;
-  --primary: #e9d9bc;
-  --border: #3a2b1d;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --primary: #fafafa;
+  --border: #27272a;
 }
 
-@layer base {
-  * {
-    border-color: var(--border);
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 7.5rem;
-  }
-
-  body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  ::selection {
-    background: var(--color-rose-700);
-    color: #fff7f2;
-  }
-
-  /*
-   * One visible keyboard focus treatment for every interactive element.
-   * Components with their own focus-visible utilities (ring + outline-none)
-   * keep those because utilities layer above base.
-   */
-  :focus-visible {
-    outline: 3px solid rgb(222 196 147 / 0.65);
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-delay: 0ms !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      transition-delay: 0ms !important;
-    }
-  }
+* {
+  border-color: var(--border);
 }
 
-/* Refined diagonal sheen used on brand panels */
-.brand-sheen {
-  background-image:
-    linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 42%),
-    radial-gradient(120% 90% at 85% 0%, rgb(222 196 147 / 0.35), rgb(222 196 147 / 0) 55%);
-}
-
-/* Mobile drawer slide-in and backdrop fade (frozen by the reduced-motion rule) */
-@keyframes drawer-in {
-  from {
-    transform: translateX(2rem);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.animate-drawer-in {
-  animation: drawer-in 0.32s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.24s ease-out;
-}
-
-/* Homepage hero pull-up offset: mirrors the unscrolled sticky header
-   height per breakpoint so the hero photo slides under the transparent
-   bar. Values bias a few px tall so the photo tucks under, never gaps. */
-:root {
-  --hero-under-header: 5rem;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --hero-under-header: 5.75rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --hero-under-header: 6.13rem;
-  }
-}
-
-/* Subtle film grain for the hero photo (SVG turbulence tile, blend overlay) */
-.hero-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
+body {
+  background: var(--background);
+  color: var(--foreground);
 }

@@ -146,11 +146,11 @@ export function AddressForm({ initial, onDone, onCancel }: AddressFormProps) {
 
       <div className="flex flex-wrap gap-x-6 gap-y-2">
         <label className="flex cursor-pointer items-center gap-2.5 text-sm text-neutral-700">
-          <input type="checkbox" className="size-[18px] shrink-0 rounded border-neutral-300 accent-rose-800" {...register("isDefault")} />
+          <input type="checkbox" className="size-4 rounded border-neutral-300 accent-rose-700" {...register("isDefault")} />
           Set as default shipping address
         </label>
         <label className="flex cursor-pointer items-center gap-2.5 text-sm text-neutral-700">
-          <input type="checkbox" className="size-[18px] shrink-0 rounded border-neutral-300 accent-rose-800" {...register("isBilling")} />
+          <input type="checkbox" className="size-4 rounded border-neutral-300 accent-rose-700" {...register("isBilling")} />
           Use as billing address
         </label>
       </div>

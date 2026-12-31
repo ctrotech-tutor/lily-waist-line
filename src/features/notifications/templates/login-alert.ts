@@ -189,7 +189,7 @@ export const getLoginAlertTemplate = (data: LoginAlertData) => {
 
           <div class="footer">
             <div class="gold-accent">© 2026 Lily Waist Line</div>
-            <div>Waist Trainers & Sculptwear</div>
+            <div>Luxury • Confidence • Transformation</div>
           </div>
         </div>
       </body>
@@ -222,7 +222,7 @@ Account Actions:
 This email was sent to ${email}. If you didn't attempt to log in, please secure your account immediately.
 
 © 2026 Lily Waist Line
-Waist Trainers & Sculptwear
+Luxury • Confidence • Transformation
     `,
   };
 };

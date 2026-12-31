@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Shared auth form schemas - used by Server Actions (server) and by the
+ * Shared auth form schemas — used by Server Actions (server) and by the
  * login/signup forms (client, Phase 3) so both sides validate identically.
  * Zod v4 API.
  */
@@ -28,12 +28,6 @@ export const signupSchema = z
     firstName: z.string().trim().min(1, "First name is required").max(50),
     lastName: z.string().trim().min(1, "Last name is required").max(50),
     email: emailSchema,
-    referralCode: z
-      .string()
-      .trim()
-      .max(12)
-      .transform((value) => (value ? value.toUpperCase() : undefined))
-      .optional(),
     password: passwordSchema,
     confirmPassword: z.string(),
     agreeToTerms: z.literal(true, {
